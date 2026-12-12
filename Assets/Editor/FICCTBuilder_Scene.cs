@@ -280,5 +280,6 @@ public static partial class FICCTBuilder
         MakeNpc(root, "Ximena (herida)", new Vector3(9.5f, 8f, 37f), NpcAgent.Role.Trapped, null, 303);
         MakeNpc(root, "Tomás (atrapado)", new Vector3(5f, 12f, 47f), NpcAgent.Role.Trapped, null, 304);
         MakeNpc(root, "Rocío (herida)", new Vector3(-9.5f, 4f, 21f), NpcAgent.Role.Trapped, null, 305);
+        BuildCats(root);
     }
 }
