@@ -37,8 +37,9 @@ Cuando miras algo con lo que puedes interactuar, abajo de la mira te aparece qu�
 
 1. **Activar el pulsador de alarma.** Hay uno en la pared oeste de cada piso, pasando las gradas (una cajita roja que dice ALARMA). Mírala y aprieta **E**.
 2. **Cerrar la puerta del aula en llamas (Aula 23).** Acércate a la puerta y aprieta **E** para cerrarla. Así el humo se queda adentro y el fuego no se pasa al pasillo.
-3. **Salvar a 3 personas atrapadas o heridas.** Están repartidas por el edificio y tienen una marca arriba de la cabeza (**!** las heridas, **?** las que están desorientadas). Acércate, mira a la persona y aprieta **E**: desde ahí te sigue. Llévala hasta el patio sin dejarla botada.
-4. **Llegar al punto de encuentro.** Es la zona verde del patio, adelante del edificio. Para ganar tienes que llegar vivo y haber salvado al menos a 2 personas.
+3. **Apagar el fuego con el extintor.** Recoge un extintor, apunta a la base del fuego y mantén el clic izquierdo: el fuego se achica. Si apagas todos los focos que hay encendidos (y no está por empezar otro), la misión se cumple sola y sale el mensaje "Misión cumplida". Solo sirve con fuegos pequeños: si el fuego ya es grande, no se apaga.
+4. **Salvar a 3 personas atrapadas o heridas.** Están repartidas por el edificio y tienen una marca arriba de la cabeza (**!** las heridas, **?** las que están desorientadas). Acércate, mira a la persona y aprieta **E**: desde ahí te sigue. Llévala hasta el patio sin dejarla botada.
+5. **Llegar al punto de encuentro.** Es la zona verde del patio, adelante del edificio. Para ganar tienes que llegar vivo y haber salvado al menos a 2 personas.
 
 ## El extintor
 

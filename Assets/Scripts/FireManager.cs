@@ -12,6 +12,8 @@ public class FireManager : MonoBehaviour
     public List<IgnitionPoint> points = new List<IgnitionPoint>();
     // Evita encender los fuegos dos veces.
     public bool started;
+    // Momento (Time.time) en que se enciende el próximo fuego; lo usa la misión "Apagar el fuego" para no darse por cumplida si otro está por empezar.
+    public float nextAt = -1f;
     void Awake() { I = this; }
 
     // Inicia la propagación del incendio (una sola vez).
@@ -28,6 +30,7 @@ public class FireManager : MonoBehaviour
         float t0 = Time.time; bool first = true;
         foreach (IgnitionPoint p in points)
         {
+            nextAt = t0 + p.delay;
             while (Time.time - t0 < p.delay) yield return null;
             if (GameManager.I.phase == GameManager.Phase.Terminado) yield break;
             // Si el fuego está dentro de un aula con la puerta cerrada, no se propaga (cerrar la puerta ayuda).

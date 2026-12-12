@@ -42,9 +42,10 @@ public class GameManager : MonoBehaviour
     {
         // Al arrancar: se registra como único GameManager, se repone el tiempo, se arregla el texto 3D y se ajusta el rendimiento.
         I = this; Time.timeScale = 1f; FixTexts(); Perf(); score = startScore;
-        // Las 3 misiones del simulacro.
+        // Las 4 misiones del simulacro.
         missions.Add(new Mission { id = "alarma", text = "Activar el pulsador de alarma" });
         missions.Add(new Mission { id = "puerta", text = "Cerrar la puerta del aula en llamas (Aula 23)" });
+        missions.Add(new Mission { id = "fuego", text = "Apagar el fuego con el extintor" });
         missions.Add(new Mission { id = "salvar", text = "Salvar a 3 personas atrapadas o heridas" });
         // Crea la sirena en bucle, sonido 2D (se oye igual en todo el edificio).
         siren = gameObject.AddComponent<AudioSource>();

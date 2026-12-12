@@ -100,7 +100,7 @@ El ingeniero publicó su proyecto (dos salas y un patio) en https://github.com/k
 |---|---|---|
 | `GestorSimulacion` (Inicio, Normal, Emergencia, Éxito, Fracaso) | `GameManager.cs` | Mismos estados. Éxito y Fracaso están en `Terminado` (el título de resultados dice cuál). |
 | `PulsadorAlarma` | `AlarmButton.cs` | Solo se puede pulsar en estado Normal. |
-| `GestorObjetivos` | Misiones en `GameManager` y `Hud` | 3 misiones en vez de 2. |
+| `GestorObjetivos` | Misiones en `GameManager` y `Hud` | 4 misiones: alarma, cerrar la puerta, apagar el fuego con el extintor (se cumple sola al apagar todos los focos encendidos, en `FireSpot.Die`) y salvar personas. |
 | `RegistroPenalizaciones` (100 puntos) | `GameManager.Penalize` | Mismos −20 por humo y −10 por lento; se agregó −10 si la alarma sonó sola. |
 | `ZonaRiesgo` + `ExposicionJugador` (humo) | `SmokeSystem.cs` + `PlayerController.Smoke` | El humo es una capa por zonas que baja del techo; de pie se pierde vida más rápido. |
 | `ZonaSegura` | `AssemblyPoint.cs` | El punto de encuentro del patio. |

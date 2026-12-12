@@ -76,6 +76,9 @@ public class FireSpot : MonoBehaviour
         Hud.I.Msg("¡Apagaste el fuego!", 2f);
         GetComponent<SphereCollider>().enabled = false;
         All.Remove(this);
+        // Misión "Apagar el fuego con el extintor": si ya no queda ningún fuego y no está por empezar otro (en 10 s), se cumple sola.
+        bool soon = FireManager.I != null && FireManager.I.nextAt > Time.time && FireManager.I.nextAt - Time.time < 10f;
+        if (All.Count == 0 && !soon && GameManager.I != null) GameManager.I.CompleteMission("fuego");
         yield return new WaitForSeconds(3f);
         Destroy(gameObject);
     }
