@@ -59,7 +59,7 @@ Las computadoras tienen su CPU (la torre negra): hay uno sobre el escritorio del
 
 ## Los gatos de la facultad
 
-En la facultad hay dos gatos: **Ingeniero Kevin** (atigrado, con rayas oscuras) y un **gato blanco con la mitad de arriba de las orejas negra**. Viven y pasean tranquilos por la planta baja. Míralos y aprieta **E** para acariciarlos (se quedan quietos y ronronean). Cuando suena la alarma salen corriendo al patio, donde está la gente. No cuentan como personas en el puntaje.
+En la facultad hay dos gatos: **Ingeniero Kevin** (atigrado, con rayas oscuras) y **Blanca**, una gata blanca con la mitad de arriba de las orejas negra. Viven y pasean tranquilos por la planta baja. Míralos y aprieta **E** para acariciarlos (se quedan quietos y ronronean). Cuando suena la alarma salen corriendo al patio, donde está la gente. No cuentan como personas en el puntaje.
 
 ## Cambios de la última versión
 
