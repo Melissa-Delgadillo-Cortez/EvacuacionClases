@@ -64,6 +64,7 @@ public static partial class FICCTBuilder
         if (f >= 1) Rooms(fl, fur, f, y); else Hall(fl, fur, y);
         Lobby(fl, fur, f, y);
         Rest(fl, fur, f, y);
+        Details(fl, fur, f, y);
         if (f > 0) Baths(fl, fur, f, y);
         Elevators(fl, f, y);
         // pasillo / lobby: luces y puntos de ruta

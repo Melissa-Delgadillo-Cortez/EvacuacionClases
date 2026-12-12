@@ -16,6 +16,9 @@ public class NpcAgent : Interactable
     public Transform[] points;
     // El cuerpo 3D (para el balanceo al caminar) y el letrero '!' o '?' sobre su cabeza.
     public Transform bodyRoot; public TextMesh marker;
+    // Brazos, piernas y cabeza de la persona (pivotes que se balancean al caminar).
+    public Transform armL, armR, legL, legR, head;
+    float swing, swingAmp;
     // Verdadero si el jugador la ayudó (cuenta como 'salvada por ti').
     [System.NonSerialized] public bool rescued;
 
@@ -176,5 +179,14 @@ public class NpcAgent : Interactable
         float amp = v > 0.2f ? 0.04f : 0f;
         bodyRoot.localPosition = new Vector3(0, Mathf.Abs(Mathf.Sin(bob)) * amp, 0);
         bodyRoot.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(bob) * (v > 0.2f ? 2.5f : 0f));
+        // Paso: piernas y brazos opuestos; más amplio cuanto más rápido camina; en reposo vuelven a su sitio.
+        swing += Time.deltaTime * (3f + v * 2.5f);
+        swingAmp = Mathf.MoveTowards(swingAmp, v > 0.2f ? Mathf.Clamp(v * 12f, 18f, 42f) : 0f, Time.deltaTime * 120f);
+        float sw = Mathf.Sin(swing) * swingAmp;
+        if (legL) legL.localRotation = Quaternion.Euler(sw, 0, 0);
+        if (legR) legR.localRotation = Quaternion.Euler(-sw, 0, 0);
+        if (armL) armL.localRotation = Quaternion.Euler(-sw * 0.8f, 0, 4f);
+        if (armR) armR.localRotation = Quaternion.Euler(sw * 0.8f, 0, -4f);
+        if (head) head.localRotation = Quaternion.Euler(0, state == St.Waiting && role == Role.Disoriented ? Mathf.Sin(Time.time * 1.3f + bob) * 35f : 0f, 0);
     }
 }

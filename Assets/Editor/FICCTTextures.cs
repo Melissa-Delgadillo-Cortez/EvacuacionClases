@@ -97,12 +97,12 @@ public static class FICCTTextures
     static Texture2D Norm(string n, int size, Func<float, float, float> h, float strength) { return Bake(n + "_N", size, null, true, h, strength); }
 
     // ------------------------------------------------------------ catálogo
-    public class Set { public Texture2D ceramic, ceramicN, ceiling, paint, paintN, paintExt, concrete, concreteN, wood, grass, grassN, paver, paverN, metal, curtain, curtainN, fabric, leaves, laminate; }
+    public class Set { public Texture2D woodN, metalN, ceilingN, fabricN, skin, skinN, denim, denimN, ceramic, ceramicN, ceiling, paint, paintN, paintExt, concrete, concreteN, wood, grass, grassN, paver, paverN, metal, curtain, curtainN, fabric, leaves, laminate; }
 
     public static Set Generate()
     {
         Set s = new Set();
-        const int N = 512;
+        const int N = 1024;
 
         // Cerámica porcelanato gris claro 60x60 cm con juntas (la textura cubre 2x2 piezas = 1.2 m)
         Func<float, float, float> ceramicH = (u, v) =>
@@ -247,6 +247,51 @@ public static class FICCTTextures
             float g = 0.93f + (Rnd((int)(u * N), (int)(v * N), 151) - 0.5f) * 0.02f + (Fbm(u, v, 5, 5, 3, 153) - 0.5f) * 0.025f;
             return Gray(g);
         });
+
+        // ---- relieve y texturas extra (más detalle realista) ----
+        // Relieve de la veta de la madera y poros
+        s.woodN = Norm("Madera", N, (u, v) =>
+        {
+            float warp = Fbm(u, v, 3, 2, 4, 81);
+            float ring = 0.5f + 0.5f * Mathf.Sin((u * 11f + warp * 4.5f) * Mathf.PI * 2f);
+            return ring * 0.5f + Fbm(u, v, 90, 4, 2, 85) * 0.5f;
+        }, 1.6f);
+        // Metal cepillado: rayitas finas
+        s.metalN = Norm("Metal", N, (u, v) => Fbm(u, v, 3, 260, 3, 111) * 0.7f + Rnd((int)(u * N), (int)(v * N), 117) * 0.3f, 0.9f);
+        // Cielo raso: juntas hundidas y micro-perforado
+        s.ceilingN = Norm("CieloRaso", N, (u, v) =>
+        {
+            float fu = Frac(u * 2f), fv = Frac(v * 2f); float d = Mathf.Min(Mathf.Min(fu, 1f - fu), Mathf.Min(fv, 1f - fv));
+            float hole = (Rnd((int)(u * N / 3f), (int)(v * N / 3f), 47) > 0.86f) ? 0f : 0.15f;
+            return Sm(0.002f, 0.014f, d) * 0.8f + hole;
+        }, 3f);
+        // Trama de tejido de la tela
+        s.fabricN = Norm("Tela", N, (u, v) => 0.5f + 0.5f * Mathf.Sin(u * 96f * Mathf.PI * 2f) * Mathf.Sin(v * 96f * Mathf.PI * 2f), 1.2f);
+
+        // Piel: tono casi uniforme con poros y rubor (se tiñe con el color de cada persona)
+        s.skin = Color2("Piel", N, (u, v) =>
+        {
+            float g = 0.93f + (Fbm(u, v, 4, 4, 4, 161) - 0.5f) * 0.10f + (Rnd((int)(u * N), (int)(v * N), 163) - 0.5f) * 0.04f;
+            float pore = Sm(0.78f, 0.92f, Fbm(u, v, 70, 70, 2, 165)) * 0.07f;
+            float blush = Sm(0.45f, 0.75f, Fbm(u, v, 2, 2, 3, 167)) * 0.05f;
+            return new Color(g - pore + blush, g - pore - blush * 0.4f, g - pore - blush * 0.8f, 1f);
+        });
+        s.skinN = Norm("Piel", N, (u, v) => Fbm(u, v, 80, 80, 3, 169), 0.5f);
+
+        // Jean: trama diagonal azul con desgaste
+        Func<float, float, float> denimH = (u, v) =>
+        {
+            float diag = 0.5f + 0.5f * Mathf.Sin((u + v) * 140f * Mathf.PI * 2f);
+            return diag * 0.7f + Fbm(u, v, 20, 20, 2, 171) * 0.3f;
+        };
+        s.denim = Color2("Jean", N, (u, v) =>
+        {
+            float h = denimH(u, v);
+            float wear = Fbm(u, v, 5, 7, 4, 173);
+            float g = 0.78f + h * 0.22f - Sm(0.6f, 0.85f, wear) * 0.18f;
+            return new Color(0.75f * g, 0.85f * g, 1.0f * g, 1f);
+        });
+        s.denimN = Norm("Jean", N, denimH, 1.4f);
 
         AssetDatabase.SaveAssets();
         return s;

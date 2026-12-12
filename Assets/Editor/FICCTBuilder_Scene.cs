@@ -227,20 +227,13 @@ public static partial class FICCTBuilder
         CapsuleCollider cap = g.AddComponent<CapsuleCollider>(); cap.isTrigger = true; cap.radius = 0.35f; cap.height = 1.8f; cap.center = new Vector3(0, 0.9f, 0);
         NavMeshAgent ag = g.AddComponent<NavMeshAgent>(); ag.radius = 0.3f; ag.height = 1.8f; ag.stoppingDistance = 0.3f;
         ag.obstacleAvoidanceType = ObstacleAvoidanceType.LowQualityObstacleAvoidance; ag.enabled = false;
-        Color[] shirts = { new Color(0.8f, 0.2f, 0.2f), new Color(0.2f, 0.4f, 0.8f), new Color(0.2f, 0.6f, 0.3f), new Color(0.9f, 0.7f, 0.1f), new Color(0.5f, 0.2f, 0.6f), new Color(0.9f, 0.5f, 0.1f), new Color(0.15f, 0.15f, 0.2f), new Color(0.85f, 0.85f, 0.85f) };
-        Color[] skins = { new Color(0.85f, 0.65f, 0.5f), new Color(0.7f, 0.5f, 0.35f), new Color(0.55f, 0.38f, 0.28f), new Color(0.93f, 0.78f, 0.65f) };
-        Color[] hair = { new Color(0.05f, 0.04f, 0.04f), new Color(0.2f, 0.12f, 0.06f), new Color(0.4f, 0.3f, 0.15f) };
-        int si = r.Next(shirts.Length), ki = r.Next(skins.Length), hi = r.Next(hair.Length);
         Transform body = Group("Cuerpo", g.transform);
-        Prim(body, PrimitiveType.Capsule, new Vector3(0, 0.45f, 0), new Vector3(0.3f, 0.45f, 0.3f), Mat("Pantalon", new Color(0.12f, 0.14f, 0.25f), 0.1f));
-        Prim(body, PrimitiveType.Capsule, new Vector3(0, 1.1f, 0), new Vector3(0.5f, 0.38f, 0.5f), Mat("Ropa" + si, shirts[si], 0.1f));
-        Prim(body, PrimitiveType.Sphere, new Vector3(0, 1.62f, 0), new Vector3(0.27f, 0.3f, 0.27f), Mat("Piel" + ki, skins[ki], 0.2f));
-        Prim(body, PrimitiveType.Sphere, new Vector3(0, 1.72f, -0.02f), new Vector3(0.29f, 0.2f, 0.29f), Mat("Pelo" + hi, hair[hi], 0.2f));
+        HumanRig hr = BuildHuman(body, r, name, role);
         GameObject mk = new GameObject("Marca"); mk.transform.SetParent(g.transform, false); mk.transform.localPosition = new Vector3(0, 2.25f, 0);
         TextMesh tm = mk.AddComponent<TextMesh>(); tm.font = font; tm.fontSize = 64; tm.characterSize = 0.07f; tm.anchor = TextAnchor.MiddleCenter; tm.alignment = TextAlignment.Center;
         tm.color = role == NpcAgent.Role.Trapped ? new Color(1f, 0.3f, 0.1f) : new Color(1f, 0.9f, 0.2f); tm.text = "!";
         mk.GetComponent<MeshRenderer>().sharedMaterial = font.material; mk.AddComponent<FaceCamera>(); mk.SetActive(role == NpcAgent.Role.Trapped);
-        NpcAgent n = g.AddComponent<NpcAgent>(); n.role = role; n.points = pts; n.displayName = name; n.bodyRoot = body; n.marker = tm;
+        NpcAgent n = g.AddComponent<NpcAgent>(); n.role = role; n.points = pts; n.displayName = name; n.bodyRoot = body; n.marker = tm; n.armL = hr.armL; n.armR = hr.armR; n.legL = hr.legL; n.legR = hr.legR; n.head = hr.head;
         return n;
     }
 

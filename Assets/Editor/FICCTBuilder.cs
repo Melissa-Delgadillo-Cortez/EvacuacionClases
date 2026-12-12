@@ -83,15 +83,15 @@ public static partial class FICCTBuilder
         extM = TexMat("Pared_Ext", T.paintExt, T.paintN, 3f, Color.white, 0.06f);
         slabM = TexMat("Losa", T.concrete, T.concreteN, 2f, new Color(0.88f, 0.88f, 0.88f), 0.1f);
         floorM = TexMat("Piso_Ceramica", T.ceramic, T.ceramicN, 1.2f, Color.white, 0.45f, true);
-        ceilM = TexMat("Cielo_Raso", T.ceiling, null, 1.2f, Color.white, 0.05f);
+        ceilM = TexMat("Cielo_Raso", T.ceiling, T.ceilingN, 1.2f, Color.white, 0.05f);
         stairM = TexMat("Escalera", T.concrete, T.concreteN, 1.5f, new Color(0.95f, 0.95f, 0.93f), 0.12f);
         deskM = TexMat("Mesa_Blanca", T.laminate, null, 0.5f, Color.white, 0.4f, true);
         chairM = TexMat("Silla_Azul", null, null, 1f, new Color(0.08f, 0.28f, 0.8f), 0.55f, true);
         edgeM = TexMat("Borde_Azul", null, null, 1f, new Color(0.1f, 0.25f, 0.75f), 0.4f, true);
-        woodM = TexMat("Madera", T.wood, null, 1f, Color.white, 0.28f, true);
+        woodM = TexMat("Madera", T.wood, T.woodN, 1f, Color.white, 0.28f, true);
         glassM = Trans("Vidrio", new Color(0.6f, 0.8f, 0.95f, 0.25f));
         doorGlassM = Trans("Vidrio_Puerta", new Color(0.65f, 0.85f, 0.95f, 0.35f));
-        metalM = TexMat("Metal", T.metal, null, 1f, Color.white, 0.4f, true);
+        metalM = TexMat("Metal", T.metal, T.metalN, 1f, Color.white, 0.4f, true);
         blackM = Mat("Negro", new Color(0.05f, 0.05f, 0.06f), 0.4f);
         screenM = Mat("Pantalla", new Color(0.2f, 0.45f, 0.9f), 0.5f, true);
         boardM = Mat("Pizarra", new Color(0.97f, 0.97f, 0.97f), 0.7f);
@@ -103,7 +103,7 @@ public static partial class FICCTBuilder
         curtainM = TexMat("Cortina", T.curtain, T.curtainN, 1.2f, Color.white, 0.05f);
         whiteM = Mat("Blanco", Color.white, 0.2f);
         darkM = Mat("Gris_Oscuro", new Color(0.25f, 0.25f, 0.28f), 0.3f);
-        sofaM = TexMat("Sofa", T.fabric, null, 0.4f, new Color(0.42f, 0.2f, 0.15f), 0.1f);
+        sofaM = TexMat("Sofa", T.fabric, T.fabricN, 0.4f, new Color(0.42f, 0.2f, 0.15f), 0.1f);
         tvM = Mat("TV", new Color(0.1f, 0.12f, 0.2f), 0.6f, true);
         lampM = Mat("Lampara_Emerg", new Color(1f, 0.15f, 0.1f), 0.2f, true);
         concreteM = TexMat("Concreto", T.concrete, T.concreteN, 2f, Color.white, 0.08f);
