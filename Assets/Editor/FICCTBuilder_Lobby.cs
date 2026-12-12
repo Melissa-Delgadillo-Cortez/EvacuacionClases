@@ -85,8 +85,9 @@ public static partial class FICCTBuilder
     // ---------------------------------------------------------------- escalera principal
     // Una sola escalera, recta y ancha (8 m). El primer escalón queda frente a los ascensores (z centrada en ellos)
     // y sube hacia el oeste. Cada piso se sube con un solo tramo de 20 escalones (contrahuella 0,20 m, huella 0,30 m).
-    // En los pisos superiores queda una abertura (hueco) donde el tramo atraviesa la losa.
-    const float StairX0 = -1f, StairZ0 = 4.7f, StairZ1 = 12.7f, HoleW = -7f, HoleE = -3.4f, SRise = 0.2f, STread = 0.3f, SSide = 0.25f;
+    // En los pisos superiores queda una abertura (hueco) donde el tramo atraviesa la losa. El hueco empieza en x=-2,5 (escalón 5, 1,0 m)
+    // para dejar >1,9 m libres bajo la losa (altura libre 3,7 m) y que la cabeza del jugador (1,8 m) no choque con el borde.
+    const float StairX0 = -1f, StairZ0 = 4.7f, StairZ1 = 12.7f, HoleW = -7f, HoleE = -2.5f, SRise = 0.2f, STread = 0.3f, SSide = 0.25f;
 
     /// <summary>Colisión invisible (para que nadie se caiga por los costados de la escalera o del hueco).</summary>
     static void InvisibleWall(Transform p, Vector3 topA, Vector3 topB, float height)
@@ -120,7 +121,7 @@ public static partial class FICCTBuilder
         {
             float yb = 4f * f; Transform tr = Group("Tramo_" + f, t);
             // en planta baja se rellena hasta el escalón 14 (el cuarto de llaves queda debajo); en los demás pisos, sobre la losa
-            int solidTo = f == 0 ? 14 : 8;
+            int solidTo = f == 0 ? 14 : 5;
             for (int i = 1; i <= 20; i++)
             {
                 float xa = StairX0 - STread * (i - 1), xb = StairX0 - STread * i, yt = yb + SRise * i;
