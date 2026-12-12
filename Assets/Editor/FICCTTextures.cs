@@ -97,7 +97,7 @@ public static class FICCTTextures
     static Texture2D Norm(string n, int size, Func<float, float, float> h, float strength) { return Bake(n + "_N", size, null, true, h, strength); }
 
     // ------------------------------------------------------------ catálogo
-    public class Set { public Texture2D woodN, metalN, ceilingN, fabricN, skin, skinN, denim, denimN, ceramic, ceramicN, ceiling, paint, paintN, paintExt, concrete, concreteN, wood, grass, grassN, paver, paverN, metal, curtain, curtainN, fabric, leaves, laminate; }
+    public class Set { public Texture2D woodN, metalN, ceilingN, fabricN, skin, skinN, denim, denimN, ceramic, ceramicN, ceiling, paint, paintN, paintExt, concrete, concreteN, wood, grass, grassN, paver, paverN, metal, curtain, curtainN, fabric, leaves, laminate, granite, pilar, greenTile, brick; }
 
     public static Set Generate()
     {
@@ -292,6 +292,47 @@ public static class FICCTTextures
             return new Color(0.75f * g, 0.85f * g, 1.0f * g, 1f);
         });
         s.denimN = Norm("Jean", N, denimH, 1.4f);
+
+        // Granito de la escalera: fondo pardo-grisáceo con granos oscuros, claros y rojizos
+        s.granite = Color2("Granito", N, (u, v) =>
+        {
+            float big = Fbm(u, v, 5, 5, 4, 181);
+            float sp = Rnd((int)(u * N / 2f), (int)(v * N / 2f), 183), sp2 = Rnd((int)(u * N / 3f), (int)(v * N / 3f), 187);
+            Color c = Color.Lerp(new Color(0.46f, 0.41f, 0.33f), new Color(0.62f, 0.58f, 0.50f), big);
+            if (sp > 0.82f) c = Color.Lerp(c, new Color(0.08f, 0.07f, 0.06f), 0.85f);
+            else if (sp2 > 0.86f) c = Color.Lerp(c, new Color(0.92f, 0.90f, 0.84f), 0.8f);
+            else if (sp > 0.70f) c = Color.Lerp(c, new Color(0.32f, 0.20f, 0.12f), 0.5f);
+            c.a = 1f; return c;
+        });
+
+        // Pintura gris oscuro rugosa (pilares de la entrada y pared de los ascensores)
+        s.pilar = Color2("PinturaGris", N, (u, v) =>
+        {
+            float g = 0.30f + (Fbm(u, v, 4, 4, 4, 201) - 0.5f) * 0.06f + (Rnd((int)(u * N), (int)(v * N), 203) - 0.5f) * 0.05f
+                      - Mathf.Pow(Fbm(u, v, 3, 8, 3, 205), 3f) * 0.05f;
+            return new Color(g, g * 1.02f, g * 1.04f, 1f);
+        });
+
+        // Baldosa verde pequeña (camino de la entrada), con desgaste
+        s.greenTile = Color2("BaldosaVerde", N, (u, v) =>
+        {
+            float tu = u * 16f, tv = v * 16f, fu = Frac(tu), fv = Frac(tv);
+            float d = Mathf.Min(Mathf.Min(fu, 1f - fu), Mathf.Min(fv, 1f - fv));
+            float wear = Fbm(u, v, 6, 6, 4, 191), g = 0.8f + 0.2f * Rnd(Mathf.FloorToInt(tu), Mathf.FloorToInt(tv), 193);
+            Color c = new Color(0.13f, 0.50f, 0.26f) * g; c.a = 1f;
+            c = Color.Lerp(c, new Color(0.55f, 0.62f, 0.55f), Sm(0.55f, 0.8f, wear) * 0.5f);
+            return Color.Lerp(c, new Color(0.62f, 0.64f, 0.60f), 1f - Sm(0.03f, 0.12f, d));
+        });
+
+        // Ladrillo terracota en hiladas
+        s.brick = Color2("Ladrillo", N, (u, v) =>
+        {
+            float row = Mathf.Floor(v * 8f), tu = u * 4f + (row % 2f) * 0.5f, fu = Frac(tu), fv = Frac(v * 8f);
+            float d = Mathf.Min(Mathf.Min(fu, 1f - fu) * 2f, Mathf.Min(fv, 1f - fv));
+            float tone = 0.85f + 0.3f * Rnd(Mathf.FloorToInt(tu), (int)row, 211) + (Fbm(u, v, 20, 20, 2, 213) - 0.5f) * 0.1f;
+            Color c = new Color(0.62f, 0.27f, 0.17f) * tone; c.a = 1f;
+            return Color.Lerp(c, new Color(0.66f, 0.62f, 0.55f), 1f - Sm(0.02f, 0.07f, d));
+        });
 
         AssetDatabase.SaveAssets();
         return s;

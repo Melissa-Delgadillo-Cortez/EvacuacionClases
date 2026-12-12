@@ -114,6 +114,7 @@ public static partial class FICCTBuilder
         TexMat("Pantalon", T.fabric, null, 0.25f, new Color(0.12f, 0.14f, 0.25f), 0.1f);
         for (int i = 0; i < ShirtCols.Length; i++) TexMat("Ropa" + i, T.fabric, null, 0.25f, ShirtCols[i], 0.1f);
         font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        MakeRealMaterials();
 
         // texturas y materiales de partículas (Resources)
         Texture2D soft = new Texture2D(64, 64, TextureFormat.RGBA32, false);

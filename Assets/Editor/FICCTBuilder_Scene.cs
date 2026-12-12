@@ -19,7 +19,7 @@ public static partial class FICCTBuilder
         Transform b = Group("Edificio_FICCT");
         BuildSlabs(b);
         for (int f = 0; f <= 4; f++) BuildFloor(b, f);
-        BuildStairs(b); BuildExteriorStairs(b); BuildBalcony(b); BuildSigns(b);
+        BuildStairs(b); BuildExteriorStairs(b); BuildBalcony(b); BuildSigns(b); BuildRealEntrance(b);
         BuildEnvironment();
         Transform pts = Group("Rutas_Personas");
         for (int f = 0; f < 5; f++) foreach (Transform t in floorPts[f]) t.SetParent(pts, true);
@@ -134,7 +134,7 @@ public static partial class FICCTBuilder
     static PlayerController BuildPlayer()
     {
         // Piso 2, frente a los ascensores, mirando hacia el oeste (hacia el primer escalón de la escalera)
-        GameObject p = new GameObject("Jugador"); p.transform.position = new Vector3(6.4f, 8.05f, 8.7f); p.transform.rotation = Quaternion.Euler(0f, 270f, 0f);
+        GameObject p = new GameObject("Jugador"); p.transform.position = new Vector3(6.4f, 8.05f, 7.0f); p.transform.rotation = Quaternion.Euler(0f, 270f, 0f);
         CharacterController cc = p.AddComponent<CharacterController>();
         cc.height = 1.8f; cc.radius = 0.3f; cc.center = new Vector3(0, 0.9f, 0); cc.stepOffset = 0.35f; cc.slopeLimit = 50f;
         PlayerController pc = p.AddComponent<PlayerController>();
@@ -274,7 +274,7 @@ public static partial class FICCTBuilder
                 MakeNpc(root, Names[k % Names.Length], start.position, NpcAgent.Role.Wanderer, roam ? all.ToArray() : pts, 100 + k);
             }
         }
-        MakeNpc(root, "Don Mateo (llaves)", new Vector3(-9.2f, 0f, 11.5f), NpcAgent.Role.Keyholder, floorPts[0].ToArray(), 300);
+        MakeNpc(root, "Don Mateo (llaves)", new Vector3(-8.0f, 0f, 14.2f), NpcAgent.Role.Keyholder, floorPts[0].ToArray(), 300);
         MakeNpc(root, "Fernando", new Vector3(2f, 4f, 10f), NpcAgent.Role.Disoriented, floorPts[1].ToArray(), 301);
         MakeNpc(root, "Beatriz", new Vector3(0f, 16f, 28f), NpcAgent.Role.Disoriented, floorPts[4].ToArray(), 302);
         MakeNpc(root, "Ximena (herida)", new Vector3(9.5f, 8f, 37f), NpcAgent.Role.Trapped, null, 303);

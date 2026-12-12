@@ -25,8 +25,8 @@ public static class FICCTVerify
         foreach (NpcAgent n in Object.FindObjectsByType<NpcAgent>(FindObjectsSortMode.None)) { tot++; if (!Path(n.transform.position, patio, n.name)) bad++; }
         Debug.Log("VERIFY personas sin ruta: " + bad + " de " + tot);
         Path(new Vector3(6.4f, 8.05f, 8.7f), patio, "jugador");
-        Path(new Vector3(6.4f, 8.05f, 8.7f), new Vector3(-9.2f, 0f, 11.5f), "jugador -> cuarto de llaves");
-        Path(new Vector3(-9.2f, 0f, 11.5f), patio, "Don Mateo -> patio");
+        Path(new Vector3(6.4f, 8.05f, 7.0f), new Vector3(-8.0f, 0f, 14.2f), "jugador -> cuarto de llaves");
+        Path(new Vector3(-8.0f, 0f, 14.2f), patio, "Don Mateo -> patio");
         Path(new Vector3(0, 16, 28), new Vector3(0, 12, 12), "P4 -> P3 lobby");
         Path(new Vector3(0, 16, 28), new Vector3(-13.2f, 0, 48), "P4 -> escalera emergencia pie");
         Path(new Vector3(0, 16, 28), new Vector3(0, 0, 4), "P4 -> hall principal");
@@ -44,14 +44,20 @@ public static class FICCTVerify
             (new Vector3(0, 9.6f, 21), new Vector3(0, 9.3f, 44), "pasillo_p2"),
             (new Vector3(3, 5.6f, 33), new Vector3(9, 4.8f, 30), "aula_p1"),
             (new Vector3(3, 17.6f, 33), new Vector3(9, 16.8f, 33), "lab_p4"),
-            (new Vector3(1.5f, 1.7f, 1.5f), new Vector3(-5, 2.2f, 8.7f), "pb_gradas_frente"),
-            (new Vector3(8.0f, 1.7f, 8.7f), new Vector3(-4, 2.5f, 8.7f), "pb_gradas_ascensores"),
-            (new Vector3(-8.0f, 1.7f, 15.8f), new Vector3(-9.2f, 1.3f, 12.7f), "llaves_ventanilla"),
-            (new Vector3(-8.5f, 1.7f, 9.5f), new Vector3(-10.5f, 1.4f, 7.5f), "llaves_dentro"),
-            (new Vector3(-8.0f, 1.7f, 2.0f), new Vector3(-8f, 1.5f, 6f), "llaves_puerta"),
-            (new Vector3(-2.0f, 9.2f, 3.0f), new Vector3(-6f, 8.0f, 8.7f), "hueco_p2"),
-            (new Vector3(-9.5f, 9.4f, 14.5f), new Vector3(-4.5f, 6.5f, 8.7f), "hueco_p2_lado"),
+            (new Vector3(-2.0f, 1.7f, 4.0f), new Vector3(-8f, 1.6f, 8f), "pb_escalera_frente"),
+            (new Vector3(4.0f, 1.7f, 7.0f), new Vector3(-6f, 2.0f, 8.0f), "pb_escalera_desde_ascensores"),
+            (new Vector3(-9.0f, 3.6f, 8.0f), new Vector3(4f, 2.0f, 8.0f), "pb_desde_descanso"),
+            (new Vector3(0f, 1.7f, 18f), new Vector3(-8f, 1.6f, 12f), "llaves"),
+            (new Vector3(-2.0f, 9.0f, 3.0f), new Vector3(-7f, 8.5f, 8.0f), "p2_escalera_llegada"),
+            (new Vector3(3.0f, 9.7f, 14f), new Vector3(-8f, 9.5f, 8f), "p2_lobby_oeste"),
             (new Vector3(0, 5.6f, -3), new Vector3(0, 5f, 8), "balcon"),
+            (new Vector3(0, 1.6f, -8), new Vector3(0, 2.2f, 6), "real_entrada"),
+            (new Vector3(0, 1.6f, -14), new Vector3(0, 3.5f, 0), "real_entrada_lejos"),
+            (new Vector3(-1.5f, 1.6f, 3), new Vector3(-6, 1.3f, 8.7f), "real_escalera"),
+            (new Vector3(3.5f, 1.6f, 9), new Vector3(9, 1.2f, 8.7f), "real_ascensores"),
+            (new Vector3(2.5f, 1.6f, 10), new Vector3(8, 1.5f, 14), "real_caja"),
+            (new Vector3(-2.5f, 1.6f, 15), new Vector3(-7, 1.4f, 17.5f), "real_docentes"),
+            (new Vector3(-2.0f, 9.0f, 8.7f), new Vector3(-6, 8.5f, 8.7f), "real_escalera_p2"),
         };
         RenderTexture rt = new RenderTexture(1280, 720, 24);
         foreach (var s in shots)

@@ -29,11 +29,15 @@ public static partial class FICCTBuilder
             float y = 4f * f; Transform t = Group("Losa_" + f, b);
             if (f == 0) { SlabBox(t, "Losa", -11.3f, y - 0.3f, -0.3f, 11.3f, y, 54.3f, floorM); continue; }
             if (f == 5) { SlabBox(t, "Losa", -11.3f, y - 0.3f, -0.3f, 11.3f, y, 54.3f, concreteM); continue; }
-            // abertura de la escalera principal: x entre HoleW y HoleE, z entre StairZ0 y StairZ1
-            SlabBox(t, "Losa_a", -11.3f, y - 0.3f, -0.3f, 11.3f, y, StairZ0, floorM);
-            SlabBox(t, "Losa_b_O", -11.3f, y - 0.3f, StairZ0, HoleW, y, StairZ1, floorM);
-            SlabBox(t, "Losa_b_E", HoleE, y - 0.3f, StairZ0, 11.3f, y, StairZ1, floorM);
-            SlabBox(t, "Losa_c", -11.3f, y - 0.3f, StairZ1, 11.3f, y, 54.3f, floorM);
+            // abertura de la escalera en U, más grande que los peldaños (margen 0,3 m): sobre el descanso y el tramo A alto (hasta SXH)
+            // y sobre el tramo B y el vacío entre tramos (hasta SXE)
+            float hx0 = SXL0 - 0.3f, hz0 = SZ0 - 0.3f, hz1 = SZ1 + SSide, hz2 = SZ3 + 0.3f;
+            SlabBox(t, "Losa_a", -11.3f, y - 0.3f, -0.3f, 11.3f, y, hz0, floorM);
+            SlabBox(t, "Losa_b1_O", -11.3f, y - 0.3f, hz0, hx0, y, hz1, floorM);
+            SlabBox(t, "Losa_b1_E", SXH, y - 0.3f, hz0, 11.3f, y, hz1, floorM);
+            SlabBox(t, "Losa_b2_O", -11.3f, y - 0.3f, hz1, hx0, y, hz2, floorM);
+            SlabBox(t, "Losa_b2_E", SXE, y - 0.3f, hz1, 11.3f, y, hz2, floorM);
+            SlabBox(t, "Losa_c", -11.3f, y - 0.3f, hz2, 11.3f, y, 54.3f, floorM);
         }
         // parapeto de la azotea
         Transform r = Group("Azotea", b);
@@ -47,10 +51,10 @@ public static partial class FICCTBuilder
         foreach (int s in new[] { -1, 1 })
             foreach (float z in new[] { 1f, 20f, 28f, 36f, 44f, 53f })
                 Cyl(fl, "ColumnaPerimetro", new Vector3(s * 10.9f, y, z), 0.28f, WH, concreteM);
-        foreach (float x in new[] { -10.9f, -5f, 5f, 10.9f }) Cyl(fl, "ColumnaFrente", new Vector3(x, y, 0.3f), 0.28f, WH, concreteM);
+        foreach (float x in new[] { -10.9f, 10.9f }) Cyl(fl, "ColumnaFrente", new Vector3(x, y, 0.3f), 0.28f, WH, concreteM);
         // bancas largas del lobby, mirando a la calle
-        Box(fl, "BancaLargaLobby", -10.2f, y, 1.0f, -5.6f, y + 0.45f, 1.5f, woodM);
-        Box(fl, "BancaLargaLobby", 4.6f, y, 18.0f, 9.0f, y + 0.45f, 18.5f, woodM);
+        Transform bf = Group("Bancas", fl); SetNotWalkable(bf);
+        Bench(bf, 4.6f, 9.0f, 18.25f, y);
     }
 
     static void BuildFloor(Transform b, int f)
@@ -77,11 +81,11 @@ public static partial class FICCTBuilder
             PLight(fl, new Vector3(0, y + 3.3f, z), 9f, 3f, new Color(1f, 0.3f, 0.2f), true);
             Box(fl, "LamparaEmerg", -0.15f, y + 3.5f, z - 0.1f, 0.15f, y + 3.65f, z + 0.1f, lampM, false);
         }
-        // pulsador de alarma
-        if (f == 0) Box(fl, "PilarPulsador", -11.3f, y, 14.4f, -10.95f, y + WH, 15.4f, concreteM);   // en planta baja no hay muro: el pulsador va en un pilar
-        GameObject plate = Box(fl, "Pulsador", -10.95f, y + 1.2f, 14.75f, -10.85f, y + 1.45f, 15.0f, redM, true, false);
+        // pulsador de alarma (pared del pasillo; en planta baja va en un pilar)
+        if (f == 0) Box(fl, "PilarPulsador", -2.4f, y, 20.8f, -2.0f, y + WH, 21.8f, concreteM);
+        GameObject plate = Box(fl, "Pulsador", -2.0f, y + 1.2f, 21.2f, -1.9f, y + 1.45f, 21.45f, redM, true, false);
         plate.AddComponent<AlarmButton>();
-        Label(fl, "ALARMA", new Vector3(-10.85f, y + 1.65f, 14.87f), -90f, 0.04f, Color.red);
+        Label(fl, "ALARMA", new Vector3(-1.88f, y + 1.65f, 21.32f), -90f, 0.04f, Color.red);
         // extintor
         Transform ex = Group("Extintor_P" + f, fl);
         Cyl(ex, "Cuerpo", new Vector3(3.3f, y, 19.5f), 0.12f, 0.5f, redM);
@@ -245,12 +249,19 @@ public static partial class FICCTBuilder
 
     static void Elevators(Transform fl, int f, float y)
     {
-        Box(fl, "Ascensor_Cuerpo", 8.9f, y, 6.2f, 11f, y + WH, 11.2f, metalM);
+        // pared gris oscuro con dos puertas color crema, cartel entre ellas y botón de llamada (como en la facultad)
+        Box(fl, "Ascensor_Cuerpo", 8.9f, y, 6.2f, 11f, y + WH, 11.2f, pilarM);
         foreach (float z0 in new[] { 6.4f, 8.8f })
         {
-            Box(fl, "Ascensor_Puerta", 8.75f, y, z0, 8.9f, y + 2.2f, z0 + 2f, Mat("MetalClaro", new Color(0.8f, 0.82f, 0.85f), 0.7f));
-            Box(fl, "Ascensor_Boton", 8.7f, y + 1.1f, z0 + 2.05f, 8.75f, y + 1.25f, z0 + 2.15f, yellowM, false);
+            Box(fl, "Ascensor_Puerta", 8.75f, y, z0, 8.9f, y + 2.2f, z0 + 2f, elevM);
+            Box(fl, "Ascensor_Marco", 8.73f, y + 2.2f, z0 - 0.08f, 8.9f, y + 2.3f, z0 + 2.08f, blackM, false);
+            Box(fl, "Ascensor_Marco", 8.73f, y, z0 - 0.08f, 8.9f, y + 2.2f, z0, blackM, false);
+            Box(fl, "Ascensor_Marco", 8.73f, y, z0 + 2f, 8.9f, y + 2.2f, z0 + 2.08f, blackM, false);
+            Box(fl, "Ascensor_Junta", 8.72f, y, z0 + 0.99f, 8.75f, y + 2.2f, z0 + 1.01f, blackM, false);
+            Box(fl, "Ascensor_Boton", 8.7f, y + 1.1f, z0 + 2.12f, 8.75f, y + 1.25f, z0 + 2.22f, yellowM, false);
         }
+        Box(fl, "Ascensor_Afiche", 8.84f, y + 1.3f, 8.47f, 8.9f, y + 2.0f, 8.77f, Mat("AficheAscensor", new Color(0.1f, 0.09f, 0.12f), 0.3f), false);
+        Box(fl, "Ascensor_AficheLogo", 8.82f, y + 1.55f, 8.55f, 8.84f, y + 1.8f, 8.69f, Mat("AficheLogo", new Color(0.9f, 0.45f, 0.15f), 0.3f), false);
         Label(fl, "ASCENSORES", new Vector3(8.7f, y + 2.6f, 8.7f), 90f, 0.07f, Color.white);
     }
 }
