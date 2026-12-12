@@ -129,7 +129,7 @@ public class Hud : MonoBehaviour
         Text st = T("TituloInicio", startPanel.transform, C, new Vector2(0, 190), new Vector2(1100, 90), 52, TextAnchor.MiddleCenter, Color.white);
         st.text = "SIMULACRO DE INCENDIO EN LA FICCT";
         Text sd = T("DetalleInicio", startPanel.transform, C, new Vector2(0, 10), new Vector2(950, 300), 26, TextAnchor.MiddleCenter, new Color(0.9f, 0.95f, 1f));
-        sd.text = "Estás en el piso 2. Explora con calma, pero mantente atento:\nen cualquier momento puede empezar un incendio.\n\nBusca el pulsador de alarma (caja roja) y actívalo con E.\nAyuda a las personas atrapadas y sal al punto de encuentro del patio.\n\nMover: W A S D     Mirar: mouse     Correr: Shift     Agacharse: C     Usar: E";
+        sd.text = "Estás en el piso 2. Explora con calma, pero mantente atento:\nen cualquier momento puede empezar un incendio.\n\nBusca el pulsador de alarma (caja roja) y actívalo con E.\nTambién puedes tomar un CPU (E) y lanzarlo al fuego: clic derecho o G (Q lo suelta).\nAyuda a las personas atrapadas y sal al punto de encuentro del patio.\n\nMover: W A S D     Mirar: mouse     Correr: Shift     Agacharse: C     Usar: E";
         Text sb = T("EnterInicio", startPanel.transform, C, new Vector2(0, -230), new Vector2(900, 60), 34, TextAnchor.MiddleCenter, new Color(1f, 0.9f, 0.4f));
         sb.text = "Pulsa ENTER para empezar";
 

@@ -31,6 +31,7 @@
 | `Door.cs` | Las puertas. Se abren y cierran con E (giran desde la bisagra). Las personas las abren solas al pasar. La puerta del Aula 23 completa la misión "cerrar la puerta". |
 | `AlarmButton.cs` | El pulsador rojo de alarma (uno por piso). Al pulsarlo llama a `GameManager.TriggerAlarm`. |
 | `ExtinguisherPickup.cs` | El extintor del suelo (uno por piso). Con E pasa a tu mano. |
+| `CpuPickup.cs` | El **CPU** que se puede tomar (E), cargar en la mano, lanzar (clic derecho o G) o soltar (Q). Si un CPU lanzado cae sobre un fuego, llama a `FireSpot.Feed` (el fuego crece), el CPU se quema y desaparece. |
 
 ### Personas
 | Archivo | Para qué sirve |
@@ -68,6 +69,7 @@ Menú **FICCT** de Unity: **1. Construir escenario completo** y **2. Compilar ej
 | `FICCTBuilder_Scene.cs` | Lo general: el menú, el **patio** y el punto de encuentro, los árboles y la reja, el sol, el **jugador** (dónde empieza), los gestores (`GameManager`, humo, luces...), los **puntos de ignición** y las **29 personas** (nombres, roles y dónde están). |
 | `FICCTBuilder_People.cs` | Arma cada **persona** con todo su detalle: cabeza (ojos, cejas, nariz, boca, orejas, pelo, lentes), cuello, camisa, credencial, brazos, manos, piernas, zapatos y accesorios (mochila, reloj, falda, chaleco y llavero de Don Mateo). Deja brazos, piernas y cabeza en "pivotes" que `NpcAgent.cs` balancea al caminar. |
 | `FICCTBuilder_Details.cs` | Los **detalles del edificio**: zócalos, franja azul, marcos de puerta, apliques de luz, carteleras, reloj, dispensador de agua, plantas, alféizares, cornisas de fachada y los equipos de la azotea (tanque, aires acondicionados, pararrayos). |
+| `FICCTBuilder_Cpu.cs` | Arma cada **CPU** (torre de computadora): caja con colisión y física, más panel frontal, unidad de DVD, botón y luz de encendido. Se coloca en los laboratorios y sobre el escritorio del docente de cada aula (`FICCTBuilder_Floors.cs`). |
 | `FICCTTextures.cs` | Genera las **texturas** (cerámica, pintura, concreto, madera, pasto, pavimento, metal, cortinas, tela...). |
 | `FICCTVerify.cs` | Herramienta de prueba: comprueba que todas las personas tengan ruta al patio y saca capturas de zonas del edificio. |
 

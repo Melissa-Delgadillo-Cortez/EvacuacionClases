@@ -164,6 +164,11 @@ public static partial class FICCTBuilder
         Box(fur, "Pizarra", Mathf.Min(s * 4.4f, s * 8.8f), y + 1f, z0 + 0.1f, Mathf.Max(s * 4.4f, s * 8.8f), y + 2.2f, z0 + 0.14f, boardM, false);
         Box(fur, "Proyector", s * 6.6f - 0.25f, y + 3.2f, z0 + 3.4f, s * 6.6f + 0.25f, y + 3.4f, z0 + 3.75f, darkM, false);
         Box(fur, "EscritorioDocente", Mathf.Min(s * 5.2f, s * 6.8f), y, z0 + 0.7f, Mathf.Max(s * 5.2f, s * 6.8f), y + 0.75f, z0 + 1.3f, woodM);
+        // computadora del docente: monitor y CPU (que el jugador puede tomar y lanzar) sobre su escritorio
+        MakeCpu(fur, "Torre", s * 6.4f - 0.085f, y + 0.75f, z0 + 0.8f, s * 6.4f + 0.085f, y + 1.15f, z0 + 1.2f);
+        Box(fur, "Monitor", s * 5.7f - 0.25f, y + 0.82f, z0 + 0.9f, s * 5.7f + 0.25f, y + 1.12f, z0 + 0.95f, blackM, false);
+        Box(fur, "Pantalla", s * 5.7f - 0.23f, y + 0.84f, z0 + 0.95f, s * 5.7f + 0.23f, y + 1.10f, z0 + 0.962f, screenM, false);
+        Box(fur, "SoporteMonitor", s * 5.7f - 0.04f, y + 0.75f, z0 + 0.88f, s * 5.7f + 0.04f, y + 0.82f, z0 + 0.93f, blackM, false);
         Fan(fur, s * 6.6f, y + WH, z0 + 2.2f); Fan(fur, s * 6.6f, y + WH, z0 + 5.8f);
         foreach (float rz in new[] { z0 + 2.4f, z0 + 4.3f, z0 + 6.2f })
             for (int i = 0; i < 6; i++)
@@ -192,7 +197,7 @@ public static partial class FICCTBuilder
                 float x = s * (3.8f + 1.1f * i);
                 Box(fur, "Monitor", x - 0.25f, y + 0.95f, rz - 0.05f, x + 0.25f, y + 1.25f, rz, blackM, false);
                 Box(fur, "Pantalla", x - 0.23f, y + 0.97f, rz, x + 0.23f, y + 1.23f, rz + 0.012f, screenM, false);
-                Box(fur, "Torre", x + 0.28f, y + 0.77f, rz - 0.25f, x + 0.45f, y + 1.17f, rz + 0.15f, blackM, false);
+                MakeCpu(fur, "Torre", x + 0.28f, y + 0.77f, rz - 0.25f, x + 0.45f, y + 1.17f, rz + 0.15f);
                 Box(fur, "Asiento", x - 0.22f, y + 0.42f, rz + 0.6f, x + 0.22f, y + 0.46f, rz + 1.05f, chairM, false);
                 Box(fur, "Respaldo", x - 0.22f, y + 0.46f, rz + 1.0f, x + 0.22f, y + 0.9f, rz + 1.05f, chairM, false);
             }

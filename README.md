@@ -24,6 +24,9 @@ Ojo con lo siguiente:
 | Agacharme | **C** o **Ctrl** (mantener) |
 | Agarrar / usar / hablar / abrir y cerrar puertas / apretar el pulsador | **E** (mirando el objeto o la persona) |
 | Rociar el extintor | **Clic izquierdo** (mantener, ya con el extintor en la mano) |
+| Tomar un CPU (mirándolo) | **E** |
+| Lanzar el CPU que tengo en la mano (al fuego, por ejemplo) | **Clic derecho** o **G** |
+| Soltar el CPU sin lanzarlo | **Q** |
 | Soltar el mouse del juego | **Esc** (y clic para volver a jugar) |
 | Empezar el simulacro (pantalla de bienvenida) | **Enter** |
 | Reiniciar cuando termina | **R** o el botón de la pantalla de resultados |
@@ -49,6 +52,10 @@ Hay un extintor rojo parado en cada piso, en el lobby, pegado a la pared del pas
 - **Piso 2:** aulas 21 a 26 y las direcciones de carrera (Sistemas, Informática y Redes).
 - **Piso 3:** aulas 31 a 36, Decanato y Vicedecanato.
 - **Piso 4:** los laboratorios 41 a 46 con computadoras, y un auditorio grande. Aquí no hay zona de descanso.
+
+## Tomar y lanzar CPU al fuego
+
+Las computadoras tienen su CPU (la torre negra): hay uno sobre el escritorio del docente de cada aula y uno en cada computadora de los laboratorios del piso 4. Mira un CPU y aprieta **E** para tomarlo (solo puedes cargar uno a la vez; se ve en tu mano). Con **clic derecho** (o **G**) lo lanzas hacia donde miras, y con **Q** lo sueltas sin lanzarlo. Si cae sobre un fuego, **el fuego se hace más grande** (suelta más llamas y humo) y el CPU se quema y desaparece. Un solo CPU agranda el fuego, y con dos el fuego ya es **grande**: el extintor deja de servir y hay que evacuar. Los CPU que no caen en el fuego se quedan en el suelo y los puedes volver a tomar.
 
 ## Cambios de la última versión
 

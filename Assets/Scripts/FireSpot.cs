@@ -46,6 +46,15 @@ public class FireSpot : MonoBehaviour
         return true;
     }
 
+    // Le cae algo combustible (un CPU lanzado por el jugador): el fuego crece de golpe, se recupera y suelta más llamas y humo.
+    public void Feed(float amount)
+    {
+        if (dying) return;
+        size = Mathf.Min(2.4f, size + amount); hp = 1f; Scale();
+        flames.Emit(30); smoke.Emit(20);
+        Hud.I.Msg(Large ? "¡El fuego se hizo enorme! Ya no se puede apagar con el extintor: ¡evacúa!" : "¡El CPU alimentó el fuego! Las llamas crecieron.", 4f);
+    }
+
     // Se apaga: detiene llamas, humo y luz, avisa al jugador y se destruye a los 3 s.
     IEnumerator Die()
     {
