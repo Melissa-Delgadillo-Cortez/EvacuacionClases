@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-8291684167540512959
+--- !u!114 &-7525028560137887585
 MonoBehaviour:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}
@@ -28,7 +28,7 @@ MonoBehaviour:
   rounded:
     m_OverrideState: 1
     m_Value: 0
---- !u!114 &-5150109397827700197
+--- !u!114 &-5745796366848402870
 MonoBehaviour:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}
@@ -69,5 +69,5 @@ MonoBehaviour:
   m_Name: VolumenEmergencia
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
   components:
-  - {fileID: -8291684167540512959}
-  - {fileID: -5150109397827700197}
+  - {fileID: -7525028560137887585}
+  - {fileID: -5745796366848402870}
