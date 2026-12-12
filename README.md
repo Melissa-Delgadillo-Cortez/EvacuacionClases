@@ -46,7 +46,7 @@ Cuando miras algo con lo que puedes interactuar, abajo de la mira te aparece qu�
 
 Cuando el extintor se vacía, aprieta **Q** para tirarlo, o mira otro extintor y aprieta **E** para cambiarlo por ese (el tuyo se descarta).
 
-Hay un extintor rojo parado en cada piso, en el lobby, pegado a la pared del pasillo (cerca de la oficina del CPD). Mírelo y aprieta **E** para recogerlo. Después mantén el clic izquierdo apuntando a la base del fuego. Se gasta con el uso (lo ves abajo a la derecha), así que no lo malgastes.
+Hay un extintor rojo parado en cada piso, en el lobby, pegado a la pared del pasillo (cerca de la oficina del CPD). Mírelo y aprieta **E** para recogerlo. Después mantén el clic izquierdo apuntando a la base del fuego. Se gasta con el uso, así que no lo malgastes. Lo ves abajo a la derecha: una barra con el porcentaje que se vacía de derecha a izquierda y cambia de color, de **celeste** (lleno) a **naranja** (mitad) y a **rojo** (casi vacío), y parpadea cuando queda menos del 25%.
 
 ## Cómo es el edificio (para ubicarte)
 

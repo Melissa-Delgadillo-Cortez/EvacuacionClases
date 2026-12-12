@@ -92,9 +92,10 @@ public class Hud : MonoBehaviour
         txtStatus.rectTransform.pivot = new Vector2(0, 0);
 
         extGroup = new GameObject("Extintor", typeof(RectTransform)); extGroup.transform.SetParent(root, false);
-        RectTransform er = extGroup.GetComponent<RectTransform>(); er.anchorMin = er.anchorMax = BR; er.pivot = BR; er.anchoredPosition = new Vector2(-20, 20); er.sizeDelta = new Vector2(220, 50);
+        RectTransform er = extGroup.GetComponent<RectTransform>(); er.anchorMin = er.anchorMax = BR; er.pivot = BR; er.anchoredPosition = new Vector2(-20, 20); er.sizeDelta = new Vector2(220, 56);
         Image eb = extGroup.AddComponent<Image>(); eb.color = new Color(0, 0, 0, 0.6f);
-        extFill = Img("Carga", extGroup.transform, BL, new Vector2(8, 8), new Vector2(204, 12), new Color(0.9f, 0.9f, 1f));
+        Img("CargaFondo", extGroup.transform, BL, new Vector2(6, 6), new Vector2(208, 22), new Color(0.25f, 0.05f, 0.05f, 0.9f)).rectTransform.pivot = new Vector2(0, 0);   // parte vacía de la barra
+        extFill = Img("Carga", extGroup.transform, BL, new Vector2(8, 8), new Vector2(204, 18), new Color(0.2f, 0.9f, 1f));
         extFill.rectTransform.pivot = new Vector2(0, 0); extFill.type = Image.Type.Filled; extFill.fillMethod = Image.FillMethod.Horizontal;
         txtExt = T("ExtTxt", extGroup.transform, new Vector2(0.5f, 1), new Vector2(0, -4), new Vector2(210, 24), 14, TextAnchor.UpperCenter, Color.white);
         txtExt.text = "EXTINTOR (clic izquierdo)";
@@ -155,7 +156,16 @@ public class Hud : MonoBehaviour
         healthFill.fillAmount = Mathf.Clamp01(p.health / 100f);
         healthFill.color = Color.Lerp(Color.red, Color.green, p.health / 100f);
         extGroup.SetActive(p.hasExtinguisher);
-        if (p.hasExtinguisher) extFill.fillAmount = p.extCharge / 100f;
+        if (p.hasExtinguisher)
+        {
+            // La barra se vacía de derecha a izquierda y cambia de color: cian (lleno) -> naranja (mitad) -> rojo (casi vacío); parpadea con poca carga.
+            float ec = Mathf.Clamp01(p.extCharge / 100f);
+            extFill.fillAmount = ec;
+            Color ecol = ec > 0.5f ? Color.Lerp(new Color(1f, 0.6f, 0.1f), new Color(0.2f, 0.9f, 1f), (ec - 0.5f) / 0.5f) : Color.Lerp(new Color(1f, 0.1f, 0.05f), new Color(1f, 0.6f, 0.1f), ec / 0.5f);
+            if (ec < 0.25f) ecol.a = 0.6f + 0.4f * Mathf.Sin(Time.unscaledTime * 10f);
+            extFill.color = ecol;
+            txtExt.text = ec <= 0f ? "EXTINTOR VACÍO (Q: tirarlo)" : "EXTINTOR  " + Mathf.CeilToInt(p.extCharge) + "%";
+        }
 
         string st = "";
         if (p.crouching) st = "AGACHADO";
