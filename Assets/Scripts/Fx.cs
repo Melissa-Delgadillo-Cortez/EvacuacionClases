@@ -3,8 +3,10 @@ using UnityEngine;
 /// <summary>Efectos de partículas y sonidos generados por código (llamas, humo, polvo del extintor, sirena).</summary>
 public static class Fx
 {
+    // Carga un material de la carpeta Resources/FICCT.
     static Material M(string n) { return Resources.Load<Material>("FICCT/" + n); }
 
+    // Crea un sistema de partículas vacío colgado de un objeto, listo para configurarlo.
     static ParticleSystem Base(Transform parent, string name, Vector3 euler)
     {
         GameObject go = new GameObject(name);
@@ -15,6 +17,7 @@ public static class Fx
         return ps;
     }
 
+    // Arma un degradado de color y transparencia (aparece, se mantiene y se desvanece).
     static Gradient Grad(Color a, Color b, float aa, float bb)
     {
         Gradient g = new Gradient();
@@ -23,6 +26,7 @@ public static class Fx
         return g;
     }
 
+    // Llamas: partículas amarillas que se vuelven rojas y suben, en forma de cono.
     public static ParticleSystem Fire(Transform parent)
     {
         ParticleSystem ps = Base(parent, "Llamas", new Vector3(-90, 0, 0));
@@ -47,6 +51,7 @@ public static class Fx
         return ps;
     }
 
+    // Humo oscuro que sube lento desde el fuego.
     public static ParticleSystem Smoke(Transform parent)
     {
         ParticleSystem ps = Base(parent, "Humo", new Vector3(-90, 0, 0));
@@ -71,6 +76,7 @@ public static class Fx
     }
 
     /// <summary>Chorro del extintor. Se enciende/apaga con Emission.</summary>
+    // Chorro blanco del extintor.
     public static ParticleSystem Spray(Transform parent)
     {
         ParticleSystem ps = Base(parent, "ChorroExtintor", Vector3.zero);
@@ -93,6 +99,7 @@ public static class Fx
         return ps;
     }
 
+    // Genera la sirena con una onda que sube y baja de tono (no usa archivos de audio).
     public static AudioClip Siren()
     {
         int sr = 22050; int n = sr * 2;
@@ -107,6 +114,7 @@ public static class Fx
         AudioClip c = AudioClip.Create("Sirena", n, 1, sr, false); c.SetData(d, 0); return c;
     }
 
+    // Genera el siseo del extintor con ruido aleatorio.
     public static AudioClip Hiss()
     {
         int sr = 22050; int n = sr;
@@ -115,6 +123,7 @@ public static class Fx
         AudioClip c = AudioClip.Create("Chorro", n, 1, sr, false); c.SetData(d, 0); return c;
     }
 
+    // Genera un pitido de la frecuencia y duración pedidas.
     public static AudioClip Beep(float freq, float secs)
     {
         int sr = 22050; int n = Mathf.RoundToInt(sr * secs);
@@ -123,6 +132,7 @@ public static class Fx
         AudioClip c = AudioClip.Create("Beep", n, 1, sr, false); c.SetData(d, 0); return c;
     }
 
+    // Reproduce un pitido en una posición (se usa al cumplir misiones o recoger el extintor).
     public static void PlayBeep(Vector3 pos, float freq = 880f)
     {
         AudioSource.PlayClipAtPoint(Beep(freq, 0.12f), pos, 0.8f);
