@@ -50,6 +50,15 @@ Hay un extintor rojo parado en cada piso, en el lobby, pegado a la pared del pas
 - **Piso 3:** aulas 31 a 36, Decanato y Vicedecanato.
 - **Piso 4:** los laboratorios 41 a 46 con computadoras, y un auditorio grande. Aquí no hay zona de descanso.
 
+## Cambios de la última versión
+
+- **Escalera corregida:** antes el techo de las gradas quedaba muy bajo y el personaje se atoraba con la cabeza al subir. Ahora el hueco de la losa empieza más adelante (`HoleE = -2,5`) y se puede subir y bajar sin trabarse.
+- **Personas realistas:** cada persona ahora tiene cara (ojos con iris y pupila, cejas, nariz, boca, orejas), pelo de distintos estilos, cuello, camisa con cuello y botones, credencial universitaria, brazos con manos, piernas y zapatos. Algunas llevan lentes, bigote, mochila, reloj, falda o jean. Los brazos y las piernas se balancean al caminar, y las personas desorientadas giran la cabeza. Don Mateo (el de las llaves) tiene pelo canoso, lentes, bigote, chaleco y un llavero en el cinturón.
+- **Texturas con más detalle:** ahora son de 1024 px y tienen relieve (madera, metal, cielo raso, tela, concreto, cerámica, pintura). Hay texturas nuevas para la piel y para el jean.
+- **Detalles del edificio:** en los pasillos hay zócalos, una franja azul, marcos de madera en las puertas, apliques de luz, carteleras con avisos, un reloj, un dispensador de agua y plantas en maceta. Las ventanas tienen alféizar, la fachada tiene cornisas en cada piso y la azotea tiene un tanque de agua, aires acondicionados y un pararrayos.
+- **Planta baja abierta:** el hall es abierto hacia la calle, con columnas en el perímetro y bancas.
+- **Video de demostración:** `simulacro-ficct demostraccion - final.mp4` (en la raíz del proyecto) muestra cómo funciona el juego.
+
 ## Puntaje y penalizaciones
 
 El puntaje empieza en 100 y se resta por errores (igual que en el simulacro del video):
