@@ -55,7 +55,7 @@ Hay un extintor rojo parado en cada piso, en el lobby, pegado a la pared del pas
 
 ## Tomar y lanzar CPU al fuego
 
-Las computadoras tienen su CPU (la torre negra): hay uno sobre el escritorio del docente de cada aula y uno en cada computadora de los laboratorios del piso 4. Mira un CPU y aprieta **E** para tomarlo (solo puedes cargar uno a la vez; se ve en tu mano). Con **clic derecho** (o **G**) lo lanzas hacia donde miras, y con **Q** lo sueltas sin lanzarlo. Si cae sobre un fuego, **el fuego se hace más grande** (suelta más llamas y humo) y el CPU se quema y desaparece. Un solo CPU agranda el fuego, y con dos el fuego ya es **grande**: el extintor deja de servir y hay que evacuar. Los CPU que no caen en el fuego se quedan en el suelo y los puedes volver a tomar.
+Las computadoras tienen su CPU (la torre negra): hay uno sobre el escritorio del docente de cada aula y uno en cada computadora de los laboratorios del piso 4. Mira un CPU y aprieta **E** para tomarlo (solo puedes cargar uno a la vez; se ve en tu mano). Con **clic derecho** (o **G**) lo lanzas hacia donde miras, y con **Q** lo sueltas sin lanzarlo. Si cae sobre un fuego, **el fuego se hace más grande y más denso** (más llamas y mucho más humo, que además llena el piso) y el CPU se quema y desaparece. Un solo CPU agranda el fuego, y con dos el fuego ya es **grande**: el extintor deja de servir y hay que evacuar. Los CPU que no caen en el fuego se quedan en el suelo y los puedes volver a tomar.
 
 ## Cambios de la última versión
 
