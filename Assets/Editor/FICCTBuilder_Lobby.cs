@@ -26,15 +26,16 @@ public static partial class FICCTBuilder
     static void Lobby(Transform fl, Transform fur, int f, float y)
     {
         string[] nm = OfficeNames(f);
-        Office(fl, fur, f, y, nm[0], 6f, 11f, 0f, 5.7f, true, false, true);
-        Office(fl, fur, f, y, nm[3], -6.5f, -11f, 15f, 20f, false, true, f == 0);
-        if (f < 4)
+        // En planta baja no hay oficinas cerradas: el hall es abierto y solo quedan los muebles (CIS, cajas, docentes).
+        if (f > 0) Office(fl, fur, f, y, nm[0], 6f, 11f, 0f, 5.7f, true, false, true);
+        if (f > 0) Office(fl, fur, f, y, nm[3], -6.5f, -11f, 15f, 20f, false, true, false);
+        if (f > 0 && f < 4)
         {
             Office(fl, fur, f, y, nm[1], 6f, 11f, 11.6f, 16.2f, true, true, true);
             Office(fl, fur, f, y, nm[2], 4.5f, 11f, 16.2f, 20f, true, false, f == 0);
             WallX(fl, "CPD_S", 16.2f, 0.2f, 4.5f, 6f, y, WH, wallM, null);
         }
-        else Auditorio(fl, fur, y);
+        else if (f == 4) Auditorio(fl, fur, y);
 
         if (f == 0)
         {
@@ -51,6 +52,8 @@ public static partial class FICCTBuilder
             // Sala de docentes
             Box(fur, "SillonDoc", -10.4f, y, 16.0f, -9.4f, y + 0.5f, 18.5f, sofaM); Box(fur, "MesaDoc", -8.6f, y, 16.8f, -7.6f, y + 0.5f, 18.0f, woodM);
             KeyRoom(fl, fur, y);
+            Label(fl, "CAJAS (MATRÍCULAS)", new Vector3(6.0f, y + 2.1f, 13.9f), 90f, 0.05f, new Color(0.1f, 0.2f, 0.6f));
+            WP(0, "CIS", 8f, y, 1.5f); WP(0, "Cajas", 8f, y, 13.5f); WP(0, "Docentes", -9f, y, 18f);
         }
         if (f == 2)
         {
@@ -247,9 +250,8 @@ public static partial class FICCTBuilder
             Sign(t, new Vector3(-2.5f, y + 3.0f, 3.5f), 0f, ExitSign.Exit.Main, "< SALIDA");
             Sign(t, new Vector3(0f, y + 3.0f, 21.5f), 0f, ExitSign.Exit.Emergency, "SALIDA EMERGENCIA");
             Sign(t, new Vector3(0f, y + 3.0f, 43f), 0f, ExitSign.Exit.Emergency, "SALIDA EMERGENCIA");
-            Sign(t, new Vector3(-10.75f, y + 2.7f, 47f), -90f, ExitSign.Exit.Emergency, "SALIDA EMERGENCIA");
+            if (f > 0) Sign(t, new Vector3(-10.75f, y + 2.7f, 47f), -90f, ExitSign.Exit.Emergency, "SALIDA EMERGENCIA");
         }
         Sign(t, new Vector3(0f, 3.1f, 2.5f), 180f, ExitSign.Exit.Main, "SALIDA");
-        Sign(t, new Vector3(0f, 3.1f, -0.6f), 0f, ExitSign.Exit.Main, "SALIDA");
     }
 }

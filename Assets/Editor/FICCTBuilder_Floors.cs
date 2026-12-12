@@ -41,17 +41,30 @@ public static partial class FICCTBuilder
         Box(r, "P3", -11.3f, 20f, 0f, -11f, 21f, 54f, extM); Box(r, "P4", 11f, 20f, 0f, 11.3f, 21f, 54f, extM);
     }
 
+    /// <summary>Planta baja abierta a la calle: solo columnas en el perímetro (sin muros) para que se vea el techo apoyado.</summary>
+    static void OpenGroundFloor(Transform fl, float y)
+    {
+        foreach (int s in new[] { -1, 1 })
+            foreach (float z in new[] { 1f, 20f, 28f, 36f, 44f, 53f })
+                Cyl(fl, "ColumnaPerimetro", new Vector3(s * 10.9f, y, z), 0.28f, WH, concreteM);
+        foreach (float x in new[] { -10.9f, -5f, 5f, 10.9f }) Cyl(fl, "ColumnaFrente", new Vector3(x, y, 0.3f), 0.28f, WH, concreteM);
+        // bancas largas del lobby, mirando a la calle
+        Box(fl, "BancaLargaLobby", -10.2f, y, 1.0f, -5.6f, y + 0.45f, 1.5f, woodM);
+        Box(fl, "BancaLargaLobby", 4.6f, y, 18.0f, 9.0f, y + 0.45f, 18.5f, woodM);
+    }
+
     static void BuildFloor(Transform b, int f)
     {
         float y = 4f * f;
         Transform fl = Group("Piso_" + f, b); Transform fur = Group("Mobiliario_" + f, fl); SetNotWalkable(fur);
         floorPts[f] = new List<Transform>();
-        ExteriorWalls(fl, f, y);
-        CorridorWalls(fl, f, y);
+        // La planta baja es un hall abierto a la calle: sin paredes exteriores, sin paredes de pasillo y sin baños.
+        if (f == 0) OpenGroundFloor(fl, y);
+        else { ExteriorWalls(fl, f, y); CorridorWalls(fl, f, y); }
         if (f >= 1) Rooms(fl, fur, f, y); else Hall(fl, fur, y);
         Lobby(fl, fur, f, y);
         Rest(fl, fur, f, y);
-        Baths(fl, fur, f, y);
+        if (f > 0) Baths(fl, fur, f, y);
         Elevators(fl, f, y);
         // pasillo / lobby: luces y puntos de ruta
         for (int i = 0; i < 3; i++) { float z = 24f + 8f * i; if (i == 1) PLight(fl, new Vector3(0, y + 3.2f, z), 16f, 5f, new Color(1f, 0.97f, 0.9f), false); Panel(fl, 0, y + WH, z, true); WP(f, "Pasillo" + i, 0f, y, z); }
@@ -64,6 +77,7 @@ public static partial class FICCTBuilder
             Box(fl, "LamparaEmerg", -0.15f, y + 3.5f, z - 0.1f, 0.15f, y + 3.65f, z + 0.1f, lampM, false);
         }
         // pulsador de alarma
+        if (f == 0) Box(fl, "PilarPulsador", -11.3f, y, 14.4f, -10.95f, y + WH, 15.4f, concreteM);   // en planta baja no hay muro: el pulsador va en un pilar
         GameObject plate = Box(fl, "Pulsador", -10.95f, y + 1.2f, 14.75f, -10.85f, y + 1.45f, 15.0f, redM, true, false);
         plate.AddComponent<AlarmButton>();
         Label(fl, "ALARMA", new Vector3(-10.85f, y + 1.65f, 14.87f), -90f, 0.04f, Color.red);
@@ -191,6 +205,7 @@ public static partial class FICCTBuilder
             {
                 Cyl(fl, "Columna", new Vector3(s * 6.5f, y, z), 0.25f, WH, concreteM);
                 Box(fur, "BancoHall", s * 9.0f - 0.25f, y, z - 1.2f, s * 9.0f + 0.25f, y + 0.45f, z + 1.2f, woodM);
+                Box(fur, "BancoHallCentro", s * 4.2f - 0.25f, y, z - 1.2f, s * 4.2f + 0.25f, y + 0.45f, z + 1.2f, woodM);
             }
         PLight(fl, new Vector3(0f, y + 3.2f, 30f), 16f, 5f, new Color(1f, 0.97f, 0.9f), false); PLight(fl, new Vector3(0f, y + 3.2f, 40f), 16f, 5f, new Color(1f, 0.97f, 0.9f), false);
         WP(0, "Hall1", -6f, y, 30f); WP(0, "Hall2", 6f, y, 30f); WP(0, "Hall3", -6f, y, 40f); WP(0, "Hall4", 6f, y, 40f);
@@ -204,7 +219,7 @@ public static partial class FICCTBuilder
             Box(fur, "AsientoLateral", Mathf.Min(s * 10.9f, s * 10.4f), y, 45f, Mathf.Max(s * 10.9f, s * 10.4f), y + 0.45f, 49.2f, chairM);
             Box(fur, "AsientoCentral", Mathf.Min(s * 2.9f, s * 2.45f), y, 45f, Mathf.Max(s * 2.9f, s * 2.45f), y + 0.45f, 49f, chairM);
         }
-        Box(fur, "PizarraAcrilica", 10.8f, y + 1f, 45.5f, 10.85f, y + 2.2f, 48.5f, boardM, false);
+        if (f != 0) Box(fur, "PizarraAcrilica", 10.8f, y + 1f, 45.5f, 10.85f, y + 2.2f, 48.5f, boardM, false);
         PLight(fl, new Vector3(0, y + 3.2f, 47f), 14f, 5f, new Color(1f, 0.97f, 0.9f), false); Panel(fl, 0, y + WH, 47f); Panel(fl, 6, y + WH, 47f); Panel(fl, -6, y + WH, 47f);
         WP(f, "Descanso", 0f, y, 47f); WP(f, "DescansoO", -6f, y, 47f); WP(f, "DescansoE", 6f, y, 47f);
     }

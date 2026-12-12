@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: VolumenEmergencia
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
   components:
-  - {fileID: 5717410428682373784}
-  - {fileID: 2072609234586337520}
---- !u!114 &2072609234586337520
+  - {fileID: 5838717675156234829}
+  - {fileID: 397739681220531986}
+--- !u!114 &397739681220531986
 MonoBehaviour:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}
@@ -43,7 +43,7 @@ MonoBehaviour:
   saturation:
     m_OverrideState: 1
     m_Value: -18
---- !u!114 &5717410428682373784
+--- !u!114 &5838717675156234829
 MonoBehaviour:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}
