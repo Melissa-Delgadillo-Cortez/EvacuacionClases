@@ -27,6 +27,7 @@ Ojo con lo siguiente:
 | Tomar un CPU (mirándolo) | **E** |
 | Lanzar el CPU que tengo en la mano (al fuego, por ejemplo) | **Clic derecho** o **G** |
 | Soltar el CPU sin lanzarlo | **Q** |
+| Tirar el extintor cuando ya está vacío | **Q** (o cámbialo por otro lleno mirándolo y apretando **E**) |
 | Soltar el mouse del juego | **Esc** (y clic para volver a jugar) |
 | Empezar el simulacro (pantalla de bienvenida) | **Enter** |
 | Reiniciar cuando termina | **R** o el botón de la pantalla de resultados |
@@ -42,6 +43,8 @@ Cuando miras algo con lo que puedes interactuar, abajo de la mira te aparece qu�
 5. **Llegar al punto de encuentro.** Es la zona verde del patio, adelante del edificio. Para ganar tienes que llegar vivo y haber salvado al menos a 2 personas.
 
 ## El extintor
+
+Cuando el extintor se vacía, aprieta **Q** para tirarlo, o mira otro extintor y aprieta **E** para cambiarlo por ese (el tuyo se descarta).
 
 Hay un extintor rojo parado en cada piso, en el lobby, pegado a la pared del pasillo (cerca de la oficina del CPD). Mírelo y aprieta **E** para recogerlo. Después mantén el clic izquierdo apuntando a la base del fuego. Se gasta con el uso (lo ves abajo a la derecha), así que no lo malgastes.
 

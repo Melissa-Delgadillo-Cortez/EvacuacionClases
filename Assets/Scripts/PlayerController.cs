@@ -81,7 +81,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
         // Cada cuadro, en orden: mirar, caminar, revisar humo, buscar algo que usar con E y manejar el extintor.
-        Look(); Move(); Smoke(); Interact(); Extinguisher();
+        Look(); Move(); Smoke(); Interact(); Extinguisher(); DropEmptyExtinguisher();
         // Red de seguridad: si cae fuera del edificio, vuelve al piso 2.
         if (transform.position.y < -20f) { transform.position = new Vector3(0, 8.2f, 9f); vy = 0; }
     }
@@ -163,13 +163,34 @@ public class PlayerController : MonoBehaviour
         if (best != null && Input.GetKeyDown(KeyCode.E)) best.Interact(this);
     }
 
+    // Q: tira el extintor vacío (sale volando hacia adelante y rueda) para poder agarrar otro con E.
+    void DropEmptyExtinguisher()
+    {
+        if (!hasExtinguisher || extCharge > 0f || !Input.GetKeyDown(KeyCode.Q) || CpuPickup.held != null) return;
+        hasExtinguisher = false;
+        Material red = null;
+        if (extModel != null) { Renderer er = extModel.GetComponentInChildren<Renderer>(true); if (er != null) red = er.sharedMaterial; extModel.SetActive(false); }
+        // el extintor tirado: un cilindro rojo con física (se borra solo a los 15 s)
+        GameObject can = GameObject.CreatePrimitive(PrimitiveType.Cylinder); can.name = "ExtintorVacio";
+        can.transform.localScale = new Vector3(0.26f, 0.25f, 0.26f);
+        can.transform.position = cam.transform.position + cam.transform.forward * 0.6f;
+        if (red != null) can.GetComponent<Renderer>().sharedMaterial = red;
+        Rigidbody rb = can.AddComponent<Rigidbody>(); rb.mass = 3f;
+        Physics.IgnoreCollision(can.GetComponent<Collider>(), cc);
+        rb.linearVelocity = cam.transform.forward * 6f + Vector3.up * 1f;
+        rb.angularVelocity = Random.insideUnitSphere * 5f;
+        Destroy(can, 15f);
+        Fx.PlayBeep(can.transform.position, 250f);
+        Hud.I.Msg("Tiraste el extintor vacío. Busca otro y recógelo con E.", 4f);
+    }
+
     // Extintor: con clic izquierdo rocía, gasta carga y apaga solo fuegos pequeños.
     void Extinguisher()
     {
         bool fire = hasExtinguisher && extCharge > 0f && Input.GetMouseButton(0);
         if (spray != null) { var em = spray.emission; em.enabled = fire; }
         if (hiss != null) { if (fire && !hiss.isPlaying) hiss.Play(); else if (!fire && hiss.isPlaying) hiss.Stop(); }
-        if (hasExtinguisher && extCharge <= 0f && Input.GetMouseButtonDown(0)) Hud.I.Msg("El extintor está vacío.", 2f);
+        if (hasExtinguisher && extCharge <= 0f && Input.GetMouseButtonDown(0)) Hud.I.Msg("El extintor está vacío. Pulsa Q para tirarlo o cámbialo por otro con E.", 3f);
         if (!fire) return;
         // Gasta 8% de carga por segundo.
         extCharge = Mathf.Max(0f, extCharge - 8f * Time.deltaTime);
