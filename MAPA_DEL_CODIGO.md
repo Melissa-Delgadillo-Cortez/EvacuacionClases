@@ -64,7 +64,7 @@ Menú **FICCT** de Unity: **1. Construir escenario completo** y **2. Compilar ej
 |---|---|
 | `FICCTBuilder.cs` | Las herramientas base: materiales, cajas con UV en metros (para que las texturas tengan su escala real), muros con huecos, puertas, luces, textos. |
 | `FICCTBuilder_Floors.cs` | Cada **piso**: losas (con el hueco de la escalera), muros exteriores, paredes del pasillo, **aulas** (pizarra, mesas, sillas, ventiladores), **laboratorios** del piso 4, baños, zona de descanso, ascensores, luces, el pulsador de alarma y el extintor de cada piso. |
-| `FICCTBuilder_Lobby.cs` | El lobby y sus oficinas (CIS, cajas, sala de docentes, CPD, decanato...), el **auditorio**, la **escalera principal**, la **escalera de emergencia exterior**, el balcón, los **letreros de salida** y el **cuarto de llaves**. |
+| `FICCTBuilder_Lobby.cs` | El lobby y sus oficinas (cajas en planta baja, CPD, decanato...), el **auditorio**, la **escalera principal**, la **escalera de emergencia exterior**, el balcón y los **letreros de salida**. La planta baja solo tiene las ventanillas de cajas (sin muros). |
 | `FICCTBuilder_Scene.cs` | Lo general: el menú, el **patio** y el punto de encuentro, los árboles y la reja, el sol, el **jugador** (dónde empieza), los gestores (`GameManager`, humo, luces...), los **puntos de ignición** y las **29 personas** (nombres, roles y dónde están). |
 | `FICCTTextures.cs` | Genera las **texturas** (cerámica, pintura, concreto, madera, pasto, pavimento, metal, cortinas, tela...). |
 | `FICCTVerify.cs` | Herramienta de prueba: comprueba que todas las personas tengan ruta al patio y saca capturas de zonas del edificio. |

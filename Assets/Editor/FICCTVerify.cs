@@ -25,7 +25,7 @@ public static class FICCTVerify
         foreach (NpcAgent n in Object.FindObjectsByType<NpcAgent>(FindObjectsSortMode.None)) { tot++; if (!Path(n.transform.position, patio, n.name)) bad++; }
         Debug.Log("VERIFY personas sin ruta: " + bad + " de " + tot);
         Path(new Vector3(6.4f, 8.05f, 8.7f), patio, "jugador");
-        Path(new Vector3(6.4f, 8.05f, 8.7f), new Vector3(-9.2f, 0f, 11.5f), "jugador -> cuarto de llaves");
+        Path(new Vector3(6.4f, 8.05f, 8.7f), new Vector3(-9.2f, 0f, 11.5f), "jugador -> Don Mateo");
         Path(new Vector3(-9.2f, 0f, 11.5f), patio, "Don Mateo -> patio");
         Path(new Vector3(0, 16, 28), new Vector3(0, 12, 12), "P4 -> P3 lobby");
         Path(new Vector3(0, 16, 28), new Vector3(-13.2f, 0, 48), "P4 -> escalera emergencia pie");
@@ -46,9 +46,8 @@ public static class FICCTVerify
             (new Vector3(3, 17.6f, 33), new Vector3(9, 16.8f, 33), "lab_p4"),
             (new Vector3(1.5f, 1.7f, 1.5f), new Vector3(-5, 2.2f, 8.7f), "pb_gradas_frente"),
             (new Vector3(8.0f, 1.7f, 8.7f), new Vector3(-4, 2.5f, 8.7f), "pb_gradas_ascensores"),
-            (new Vector3(-8.0f, 1.7f, 15.8f), new Vector3(-9.2f, 1.3f, 12.7f), "llaves_ventanilla"),
-            (new Vector3(-8.5f, 1.7f, 9.5f), new Vector3(-10.5f, 1.4f, 7.5f), "llaves_dentro"),
-            (new Vector3(-8.0f, 1.7f, 2.0f), new Vector3(-8f, 1.5f, 6f), "llaves_puerta"),
+            (new Vector3(1.5f, 1.7f, 15.0f), new Vector3(6.4f, 1.6f, 13.9f), "pb_cajas"),
+            (new Vector3(-8.0f, 1.7f, 2.0f), new Vector3(-6f, 1.0f, 8.7f), "pb_bajo_gradas"),
             (new Vector3(-2.0f, 9.2f, 3.0f), new Vector3(-6f, 8.0f, 8.7f), "hueco_p2"),
             (new Vector3(-9.5f, 9.4f, 14.5f), new Vector3(-4.5f, 6.5f, 8.7f), "hueco_p2_lado"),
             (new Vector3(0, 5.6f, -3), new Vector3(0, 5f, 8), "balcon"),

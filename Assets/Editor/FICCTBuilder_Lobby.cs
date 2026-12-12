@@ -26,31 +26,31 @@ public static partial class FICCTBuilder
     static void Lobby(Transform fl, Transform fur, int f, float y)
     {
         string[] nm = OfficeNames(f);
-        Office(fl, fur, f, y, nm[0], 6f, 11f, 0f, 5.7f, true, false, true);
-        Office(fl, fur, f, y, nm[3], -6.5f, -11f, 15f, 20f, false, true, f == 0);
-        if (f < 4)
+        // En planta baja no hay oficinas cerradas: el hall es abierto y solo quedan los muebles (CIS, cajas, docentes).
+        if (f > 0) Office(fl, fur, f, y, nm[0], 6f, 11f, 0f, 5.7f, true, false, true);
+        if (f > 0) Office(fl, fur, f, y, nm[3], -6.5f, -11f, 15f, 20f, false, true, false);
+        if (f > 0 && f < 4)
         {
             Office(fl, fur, f, y, nm[1], 6f, 11f, 11.6f, 16.2f, true, true, true);
             Office(fl, fur, f, y, nm[2], 4.5f, 11f, 16.2f, 20f, true, false, f == 0);
             WallX(fl, "CPD_S", 16.2f, 0.2f, 4.5f, 6f, y, WH, wallM, null);
         }
-        else Auditorio(fl, fur, y);
+        else if (f == 4) Auditorio(fl, fur, y);
 
         if (f == 0)
         {
-            // CIS: sillones, mesa, tele y computadora
-            Box(fur, "Sillon", 6.4f, y, 1.0f, 7.2f, y + 0.5f, 3.5f, sofaM); Box(fur, "SillonRespaldo", 6.4f, y + 0.5f, 1.0f, 6.6f, y + 0.9f, 3.5f, sofaM, false);
-            Box(fur, "SillonB", 8.6f, y, 4.4f, 10.2f, y + 0.5f, 5.2f, sofaM);
-            Box(fur, "MesaCentro", 7.8f, y, 2.0f, 8.5f, y + 0.45f, 3.0f, woodM);
-            Box(fur, "TV_CIS", 10.7f, y + 1.3f, 1.5f, 10.8f, y + 2.2f, 3.5f, tvM, false);
-            Box(fur, "PC_CIS", 10.0f, y + 0.0f, 0.4f, 10.9f, y + 0.75f, 1.0f, woodM); Box(fur, "Monitor_CIS", 10.4f, y + 0.95f, 0.5f, 10.8f, y + 1.25f, 0.9f, blackM, false);
-            // Cajas: ventanilla y tele informativa encima
+            // Planta baja abierta: lo unico que hay son las ventanillas de cajas (la gente va y paga), los ascensores y los asientos.
+            // Cajas: mostrador bajo con 3 ventanillas de vidrio separadas por pilares, sin muros.
             Box(fur, "MostradorCajas", 6.1f, y, 11.8f, 6.7f, y + 1.0f, 16.0f, woodM);
-            Box(fur, "TV_Info", 5.75f, y + 2.4f, 12.4f, 5.9f, y + 3.3f, 15.4f, tvM, false);
-            Label(fl, "FICCT INFORMA", new Vector3(5.7f, y + 3.5f, 13.9f), 90f, 0.05f, Color.white);
-            // Sala de docentes
-            Box(fur, "SillonDoc", -10.4f, y, 16.0f, -9.4f, y + 0.5f, 18.5f, sofaM); Box(fur, "MesaDoc", -8.6f, y, 16.8f, -7.6f, y + 0.5f, 18.0f, woodM);
-            KeyRoom(fl, fur, y);
+            foreach (float zp in new[] { 11.8f, 13.13f, 14.47f, 15.8f })
+                Box(fur, "PilarVentanilla", 6.2f, y + 1.0f, zp, 6.4f, y + 2.3f, zp + 0.2f, metalM);
+            foreach (float zv in new[] { 12.0f, 13.33f, 14.67f })
+                Box(fur, "VidrioVentanilla", 6.29f, y + 1.25f, zv, 6.31f, y + 2.3f, zv + 1.13f, glassM, false);
+            Box(fur, "DinteVentanillas", 6.1f, y + 2.3f, 11.8f, 6.7f, y + 2.45f, 16.0f, metalM);
+            Box(fur, "TV_Info", 5.75f, y + 2.6f, 12.4f, 5.9f, y + 3.4f, 15.4f, tvM, false);
+            Label(fl, "CAJAS (MATRÍCULAS)", new Vector3(5.7f, y + 3.55f, 13.9f), 90f, 0.05f, new Color(0.1f, 0.2f, 0.6f));
+            for (int i = 0; i < 3; i++) Label(fl, "CAJA " + (i + 1), new Vector3(5.95f, y + 2.0f, 12.67f + 1.33f * i), 90f, 0.03f, Color.white);
+            WP(0, "Cajas", 4.5f, y, 13.9f);
         }
         if (f == 2)
         {
@@ -119,8 +119,8 @@ public static partial class FICCTBuilder
         for (int f = 0; f < 4; f++)
         {
             float yb = 4f * f; Transform tr = Group("Tramo_" + f, t);
-            // en planta baja se rellena hasta el escalón 14 (el cuarto de llaves queda debajo); en los demás pisos, sobre la losa
-            int solidTo = f == 0 ? 14 : 8;
+            // en planta baja los escalones son losas delgadas (abierto debajo); en los demás pisos se rellena sobre la losa
+            int solidTo = f == 0 ? 0 : 8;
             for (int i = 1; i <= 20; i++)
             {
                 float xa = StairX0 - STread * (i - 1), xb = StairX0 - STread * i, yt = yb + SRise * i;
@@ -128,6 +128,16 @@ public static partial class FICCTBuilder
                 else Box(tr, "Escalon", xb, yt - 0.3f, StairZ0, xa, yt, StairZ1, stairM);       // sobre el hueco: losa delgada
                 Box(tr, "Zanca_S", xb, yb, StairZ0 - SSide, xa, yt, StairZ0, stairM);
                 Box(tr, "Zanca_N", xb, yb, StairZ1, xa, yt, StairZ1 + SSide, stairM);
+            }
+            // planta baja: debajo de la escalera todo queda abierto; solo se bloquea (sin dibujar nada) la franja donde el techo baja de 2 m,
+            // para que nadie se meta ahi y quede atascado
+            if (f == 0)
+            {
+                GameObject bl = new GameObject("ColisionBajoEscalera"); bl.transform.SetParent(tr, false);
+                float xa = StairX0, xb = StairX0 - STread * 11;
+                bl.transform.position = new Vector3((xa + xb) / 2f, yb + 1.1f, (StairZ0 + StairZ1) / 2f);
+                bl.AddComponent<BoxCollider>().size = new Vector3(xa - xb, 2.2f, StairZ1 - StairZ0 + 2 * SSide);
+                SetNotWalkable(bl.transform);
             }
             // pasamanos inclinados y postes a ambos lados
             foreach (float zs in new[] { StairZ0 - SSide / 2f, StairZ1 + SSide / 2f })
@@ -150,32 +160,6 @@ public static partial class FICCTBuilder
                 RailRun(tr, new Vector3(HoleE + 0.05f, yu, StairZ0), new Vector3(HoleE + 0.05f, yu, StairZ1));
             }
         }
-    }
-
-    // ---------------------------------------------------------------- cuarto de llaves (planta baja, bajo las gradas)
-    // Cuarto cerrado: paredes a los cuatro lados, puerta hacia la entrada y ventanilla con mostrador hacia el lobby.
-    static void KeyRoom(Transform fl, Transform fur, float y)
-    {
-        const float xW = -11.0f, xE = -5.2f, zS = StairZ0, zN = StairZ1;
-        WallX(fl, "Llaves_Sur", zS, 0.2f, xW, HoleW, y, WH, wallM, new List<Gap> { new Gap(-8.4f, -7.4f, 0f, 2.2f, false) });
-        MakeDoorX(fl, "Llaves", zS, -8.4f, -7.4f, y, true, woodM, false);
-        WallX(fl, "Llaves_Norte", zN, 0.2f, xW, HoleW, y, WH, wallM, new List<Gap> { new Gap(-10.1f, -8.5f, 1.0f, 2.3f, false) });
-        Box(fl, "Llaves_Este", xE - 0.05f, y, zS, xE, y + 2.8f, zN, wallM);
-        Box(fl, "CieloLlaves", xW, y + 2.7f, zS, xE, y + 2.76f, zN, ceilM, false);
-        Panel(fl, -8.4f, y + 2.7f, 8.7f);
-        PLight(fl, new Vector3(-8.4f, y + 2.45f, 8.7f), 8f, 4f, new Color(1f, 0.97f, 0.9f), false);
-        // exterior: letrero y mostrador de la ventanilla
-        Label(fl, "LLAVES DE AULAS", new Vector3(-9.3f, y + 2.7f, zN + 0.12f), 180f, 0.05f, new Color(0.1f, 0.2f, 0.6f));
-        Label(fl, "LLAVES", new Vector3(-7.9f, y + 2.5f, zS - 0.12f), 0f, 0.045f, new Color(0.1f, 0.2f, 0.6f));
-        Box(fur, "MostradorLlaves", -10.4f, y, zN + 0.1f, -8.2f, y + 1.0f, zN + 0.7f, woodM);
-        // interior: tablero de llaves, escritorio, estante y silla
-        Box(fur, "TableroLlaves", xW, y + 0.9f, 5.6f, xW + 0.07f, y + 2.0f, 9.6f, darkM, false);
-        for (int r = 0; r < 4; r++) for (int i = 0; i < 14; i++)
-                Box(fur, "Llave", xW + 0.07f, y + 1.1f + 0.22f * r, 5.8f + 0.26f * i, xW + 0.12f, y + 1.18f + 0.22f * r, 5.86f + 0.26f * i, yellowM, false);
-        Box(fur, "EscritorioLlaves", -9.9f, y, 10.0f, -8.4f, y + 0.75f, 11.2f, woodM);
-        Box(fur, "SillaLlaves", -8.0f, y + 0.4f, 10.2f, -7.5f, y + 0.45f, 10.7f, chairM, false);
-        Box(fur, "EstanteLlaves", xW, y, 10.2f, xW + 0.4f, y + 2.0f, 12.5f, metalM);
-        Box(fur, "CajaLlaves", -9.6f, y + 0.75f, 10.3f, -9.0f, y + 0.9f, 10.9f, darkM, false);
     }
 
     static void BuildExteriorStairs(Transform b)
@@ -246,9 +230,8 @@ public static partial class FICCTBuilder
             Sign(t, new Vector3(-2.5f, y + 3.0f, 3.5f), 0f, ExitSign.Exit.Main, "< SALIDA");
             Sign(t, new Vector3(0f, y + 3.0f, 21.5f), 0f, ExitSign.Exit.Emergency, "SALIDA EMERGENCIA");
             Sign(t, new Vector3(0f, y + 3.0f, 43f), 0f, ExitSign.Exit.Emergency, "SALIDA EMERGENCIA");
-            Sign(t, new Vector3(-10.75f, y + 2.7f, 47f), -90f, ExitSign.Exit.Emergency, "SALIDA EMERGENCIA");
+            if (f > 0) Sign(t, new Vector3(-10.75f, y + 2.7f, 47f), -90f, ExitSign.Exit.Emergency, "SALIDA EMERGENCIA");
         }
         Sign(t, new Vector3(0f, 3.1f, 2.5f), 180f, ExitSign.Exit.Main, "SALIDA");
-        Sign(t, new Vector3(0f, 3.1f, -0.6f), 0f, ExitSign.Exit.Main, "SALIDA");
     }
 }

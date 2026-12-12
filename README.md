@@ -44,7 +44,7 @@ Hay un extintor rojo parado en cada piso, en el lobby, pegado a la pared del pas
 ## Cómo es el edificio (para ubicarte)
 
 - **Escalera principal:** es una sola, recta y muy ancha (8 m). Sube hacia el oeste y su primer escalón está justo frente a los dos ascensores. Cada piso se sube con un solo tramo, y en los pisos de arriba queda el hueco por donde pasa la escalera.
-- **Planta baja:** entrada abierta. Debajo de las gradas está el cuarto de las llaves de las aulas: es un cuarto cerrado, con su puerta y una ventanilla con mostrador donde atiende Don Mateo. Del otro lado del lobby, el Centro Interno de Sistemas y las cajas (con la tele informativa arriba), y la sala de docentes.
+- **Planta baja:** totalmente abierta, sin muros ni oficinas. Solo hay columnas, los asientos/bancas, los ascensores, la escalera principal (abierta por debajo) y las ventanillas de cajas (matrículas) con la tele informativa; son las únicas ventanillas de la planta baja.
 - **Piso 1:** aulas 11 a 16, oficinas administrativas, el CPD, el balcón y, al fondo, la zona de descanso con los baños (varones a la izquierda, mujeres a la derecha).
 - **Piso 2:** aulas 21 a 26 y las direcciones de carrera (Sistemas, Informática y Redes).
 - **Piso 3:** aulas 31 a 36, Decanato y Vicedecanato.
