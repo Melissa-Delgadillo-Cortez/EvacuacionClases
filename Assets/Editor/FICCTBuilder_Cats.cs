@@ -5,7 +5,7 @@ using UnityEngine.AI;
 /// Los dos gatos de la facultad, armados con primitivas (igual que las personas):
 ///  - "Ingeniero Kevin": gato atigrado (pelaje café-naranja con rayas oscuras).
 ///  - Gato blanco con la mitad de arriba de las orejas negra.
-/// Caminan por la planta baja y el patio (CatAgent.cs) y huyen al patio cuando suena la alarma.
+/// Viven en la planta baja (CatAgent.cs) y, cuando suena la alarma, corren al patio, donde está la gente.
 /// </summary>
 public static partial class FICCTBuilder
 {
@@ -20,9 +20,10 @@ public static partial class FICCTBuilder
             GameObject g = new GameObject("PuntoGato"); g.transform.SetParent(pr, false); g.transform.position = new Vector3(p.x, 0f, p.y);
             patio.Add(g.transform);
         }
-        System.Collections.Generic.List<Transform> walk = new System.Collections.Generic.List<Transform>(floorPts[0]); walk.AddRange(patio);
-        MakeCat(cats, "Ingeniero Kevin", new Vector3(3f, 0f, 9f), true, walk.ToArray(), patio.ToArray(), 1);
-        MakeCat(cats, "Gato blanco", new Vector3(-8f, 0f, -14f), false, walk.ToArray(), patio.ToArray(), 2);
+        // antes de la alarma pasean solo por la planta baja; los puntos del patio se usan después, cuando huyen donde está la gente
+        Transform[] walk = floorPts[0].ToArray();
+        MakeCat(cats, "Ingeniero Kevin", new Vector3(3f, 0f, 9f), true, walk, patio.ToArray(), 1);
+        MakeCat(cats, "Gato blanco", new Vector3(-6f, 0f, 30f), false, walk, patio.ToArray(), 2);
     }
 
     static CatAgent MakeCat(Transform parent, string name, Vector3 pos, bool tabby, Transform[] pts, Transform[] patio, int id)
