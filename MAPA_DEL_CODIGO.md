@@ -32,6 +32,7 @@
 | `AlarmButton.cs` | El pulsador rojo de alarma (uno por piso). Al pulsarlo llama a `GameManager.TriggerAlarm`. |
 | `ExtinguisherPickup.cs` | El extintor del suelo (uno por piso). Con E pasa a tu mano. |
 | `CpuPickup.cs` | El **CPU** que se puede tomar (E), cargar en la mano, lanzar (clic derecho o G) o soltar (Q). Si un CPU lanzado cae sobre un fuego, llama a `FireSpot.Feed` (el fuego crece), el CPU se quema y desaparece. |
+| `Knockable.cs` | Lo que **cae por un impacto**: se le pone a mesas, monitores y CPU. Están quietos hasta que un cuerpo con física (un CPU lanzado, un extintor tirado, otro objeto que cae) los golpea más fuerte que su `threshold`; entonces salen empujados, vuelcan y las mesas sueltan lo que tienen encima. |
 | `CatAgent.cs` | Los **gatos** de la facultad: viven en la planta baja, se pueden acariciar con E y, al sonar la alarma, corren al patio (donde está la gente). No cuentan como personas en el puntaje. |
 
 ### Personas
@@ -71,6 +72,7 @@ Menú **FICCT** de Unity: **1. Construir escenario completo** y **2. Compilar ej
 | `FICCTBuilder_People.cs` | Arma cada **persona** con todo su detalle: cabeza (ojos, cejas, nariz, boca, orejas, pelo, lentes), cuello, camisa, credencial, brazos, manos, piernas, zapatos y accesorios (mochila, reloj, falda, chaleco y llavero de Don Mateo). Deja brazos, piernas y cabeza en "pivotes" que `NpcAgent.cs` balancea al caminar. |
 | `FICCTBuilder_Details.cs` | Los **detalles del edificio**: zócalos, franja azul, marcos de puerta, apliques de luz, carteleras, reloj, dispensador de agua, plantas, alféizares, cornisas de fachada y los equipos de la azotea (tanque, aires acondicionados, pararrayos). |
 | `FICCTBuilder_Cpu.cs` | Arma cada **CPU** (torre de computadora): caja con colisión y física, más panel frontal, unidad de DVD, botón y luz de encendido. Se coloca en los laboratorios y sobre el escritorio del docente de cada aula (`FICCTBuilder_Floors.cs`). |
+| `FICCTBuilder_Props.cs` | Arma las **mesas** (grupo de piezas) y los **monitores** (con colisión) que reaccionan a los impactos, con `Knockable`. Se usan en las aulas y los laboratorios (`FICCTBuilder_Floors.cs`). |
 | `FICCTBuilder_Cats.cs` | Arma los **dos gatos** con primitivas: "Ingeniero Kevin" (atigrado con rayas y la "M" en la frente) y "Blanca", gata blanca con la mitad de arriba de las orejas negra. Les pone el nombre flotante y los puntos de paseo (planta baja; los del patio se usan al huir). |
 | `FICCTTextures.cs` | Genera las **texturas** (cerámica, pintura, concreto, madera, pasto, pavimento, metal, cortinas, tela...). |
 | `FICCTVerify.cs` | Herramienta de prueba: comprueba que todas las personas tengan ruta al patio y saca capturas de zonas del edificio. |

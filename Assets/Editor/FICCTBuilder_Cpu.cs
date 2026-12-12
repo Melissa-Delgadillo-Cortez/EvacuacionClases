@@ -17,6 +17,7 @@ public static partial class FICCTBuilder
         GameObject g = Box(parent, name, x0, y0, z0, x1, y1, z1, body, true, false);
         Rigidbody rb = g.AddComponent<Rigidbody>(); rb.isKinematic = true; rb.mass = 4f;
         g.AddComponent<CpuPickup>();
+        Knockable kn = g.AddComponent<Knockable>(); kn.threshold = 2f; kn.mass = 4f; kn.tip = 4f;   // si otro objeto lo golpea fuerte, cae
         float cx = (x0 + x1) / 2f, w = x1 - x0, h = y1 - y0;
         Transform t = g.transform;
         Box(t, "Frontal", x0 + 0.01f, y0 + 0.02f, z1, x1 - 0.01f, y1 - 0.02f, z1 + 0.008f, front, false, false);

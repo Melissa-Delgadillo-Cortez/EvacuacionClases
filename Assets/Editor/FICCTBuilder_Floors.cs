@@ -163,20 +163,20 @@ public static partial class FICCTBuilder
     {
         Box(fur, "Pizarra", Mathf.Min(s * 4.4f, s * 8.8f), y + 1f, z0 + 0.1f, Mathf.Max(s * 4.4f, s * 8.8f), y + 2.2f, z0 + 0.14f, boardM, false);
         Box(fur, "Proyector", s * 6.6f - 0.25f, y + 3.2f, z0 + 3.4f, s * 6.6f + 0.25f, y + 3.4f, z0 + 3.75f, darkM, false);
-        Box(fur, "EscritorioDocente", Mathf.Min(s * 5.2f, s * 6.8f), y, z0 + 0.7f, Mathf.Max(s * 5.2f, s * 6.8f), y + 0.75f, z0 + 1.3f, woodM);
+        Transform tbD = MakeTable(fur, "EscritorioDocente", 30f, 6f);
+        Box(tbD, "Escritorio", Mathf.Min(s * 5.2f, s * 6.8f), y, z0 + 0.7f, Mathf.Max(s * 5.2f, s * 6.8f), y + 0.75f, z0 + 1.3f, woodM, true, false);
         // computadora del docente: monitor y CPU (que el jugador puede tomar y lanzar) sobre su escritorio
         MakeCpu(fur, "Torre", s * 6.4f - 0.085f, y + 0.75f, z0 + 0.8f, s * 6.4f + 0.085f, y + 1.15f, z0 + 1.2f);
-        Box(fur, "Monitor", s * 5.7f - 0.25f, y + 0.82f, z0 + 0.9f, s * 5.7f + 0.25f, y + 1.12f, z0 + 0.95f, blackM, false);
-        Box(fur, "Pantalla", s * 5.7f - 0.23f, y + 0.84f, z0 + 0.95f, s * 5.7f + 0.23f, y + 1.10f, z0 + 0.962f, screenM, false);
-        Box(fur, "SoporteMonitor", s * 5.7f - 0.04f, y + 0.75f, z0 + 0.88f, s * 5.7f + 0.04f, y + 0.82f, z0 + 0.93f, blackM, false);
+        MakeMonitor(fur, s * 5.7f, z0 + 0.9f, y + 0.75f, 0.07f);
         Fan(fur, s * 6.6f, y + WH, z0 + 2.2f); Fan(fur, s * 6.6f, y + WH, z0 + 5.8f);
         foreach (float rz in new[] { z0 + 2.4f, z0 + 4.3f, z0 + 6.2f })
             for (int i = 0; i < 6; i++)
             {
                 float x = s * (3.6f + 1.2f * i);
-                Box(fur, "BordeMesa", x - 0.46f, y + 0.70f, rz - 0.31f, x + 0.46f, y + 0.735f, rz + 0.26f, edgeM, false);
-                Box(fur, "MesaTapa", x - 0.45f, y + 0.735f, rz - 0.3f, x + 0.45f, y + 0.775f, rz + 0.25f, deskM);
-                Box(fur, "MesaPata", x - 0.4f, y, rz - 0.02f, x + 0.4f, y + 0.72f, rz + 0.04f, metalM, false);
+                Transform tb = MakeTable(fur, "Mesa", 18f, 5f);
+                Box(tb, "BordeMesa", x - 0.46f, y + 0.70f, rz - 0.31f, x + 0.46f, y + 0.735f, rz + 0.26f, edgeM, false, false);
+                Box(tb, "MesaTapa", x - 0.45f, y + 0.735f, rz - 0.3f, x + 0.45f, y + 0.775f, rz + 0.25f, deskM, true, false);
+                Box(tb, "MesaPata", x - 0.4f, y, rz - 0.02f, x + 0.4f, y + 0.72f, rz + 0.04f, metalM, false, false);
                 Box(fur, "Asiento", x - 0.2f, y + 0.42f, rz + 0.35f, x + 0.2f, y + 0.46f, rz + 0.75f, chairM, false);
                 Box(fur, "Respaldo", x - 0.2f, y + 0.46f, rz + 0.72f, x + 0.2f, y + 0.9f, rz + 0.76f, chairM, false);
             }
@@ -189,14 +189,14 @@ public static partial class FICCTBuilder
         Fan(fur, s * 6.6f, y + WH, z0 + 2.0f); Fan(fur, s * 6.6f, y + WH, z0 + 6.0f);
         foreach (float rz in new[] { z0 + 2.4f, z0 + 4.3f, z0 + 6.2f })
         {
-            Box(fur, "BordeMesaLarga", Mathf.Min(s * 3.15f, s * 10.25f), y + 0.65f, rz - 0.36f, Mathf.Max(s * 3.15f, s * 10.25f), y + 0.7f, rz + 0.36f, edgeM, false);
-            Box(fur, "MesaLarga", Mathf.Min(s * 3.2f, s * 10.2f), y + 0.7f, rz - 0.35f, Mathf.Max(s * 3.2f, s * 10.2f), y + 0.77f, rz + 0.35f, deskM);
-            Box(fur, "MesaPata", Mathf.Min(s * 3.3f, s * 10.1f), y, rz - 0.03f, Mathf.Max(s * 3.3f, s * 10.1f), y + 0.7f, rz + 0.03f, metalM, false);
+            Transform tl = MakeTable(fur, "MesaLarga", 40f, 6f);
+            Box(tl, "BordeMesaLarga", Mathf.Min(s * 3.15f, s * 10.25f), y + 0.65f, rz - 0.36f, Mathf.Max(s * 3.15f, s * 10.25f), y + 0.7f, rz + 0.36f, edgeM, false, false);
+            Box(tl, "MesaLarga", Mathf.Min(s * 3.2f, s * 10.2f), y + 0.7f, rz - 0.35f, Mathf.Max(s * 3.2f, s * 10.2f), y + 0.77f, rz + 0.35f, deskM, true, false);
+            Box(tl, "MesaPata", Mathf.Min(s * 3.3f, s * 10.1f), y, rz - 0.03f, Mathf.Max(s * 3.3f, s * 10.1f), y + 0.7f, rz + 0.03f, metalM, false, false);
             for (int i = 0; i < 6; i++)
             {
                 float x = s * (3.8f + 1.1f * i);
-                Box(fur, "Monitor", x - 0.25f, y + 0.95f, rz - 0.05f, x + 0.25f, y + 1.25f, rz, blackM, false);
-                Box(fur, "Pantalla", x - 0.23f, y + 0.97f, rz, x + 0.23f, y + 1.23f, rz + 0.012f, screenM, false);
+                MakeMonitor(fur, x, rz - 0.05f, y + 0.77f, 0.18f);
                 MakeCpu(fur, "Torre", x + 0.28f, y + 0.77f, rz - 0.25f, x + 0.45f, y + 1.17f, rz + 0.15f);
                 Box(fur, "Asiento", x - 0.22f, y + 0.42f, rz + 0.6f, x + 0.22f, y + 0.46f, rz + 1.05f, chairM, false);
                 Box(fur, "Respaldo", x - 0.22f, y + 0.46f, rz + 1.0f, x + 0.22f, y + 0.9f, rz + 1.05f, chairM, false);

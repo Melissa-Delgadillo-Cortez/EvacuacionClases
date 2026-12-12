@@ -61,6 +61,10 @@ Hay un extintor rojo parado en cada piso, en el lobby, pegado a la pared del pas
 
 Las computadoras tienen su CPU (la torre negra): hay uno sobre el escritorio del docente de cada aula y uno en cada computadora de los laboratorios del piso 4. Mira un CPU y aprieta **E** para tomarlo (solo puedes cargar uno a la vez; se ve en tu mano). Con **clic derecho** (o **G**) lo lanzas hacia donde miras, y con **Q** lo sueltas sin lanzarlo. Si cae sobre un fuego, **el fuego se hace más grande y más denso** (más llamas y mucho más humo, que además llena el piso) y el CPU se quema y desaparece. Un solo CPU agranda el fuego, y con dos el fuego ya es **grande**: el extintor deja de servir y hay que evacuar. Los CPU que no caen en el fuego se quedan en el suelo y los puedes volver a tomar.
 
+### Los impactos mueven las cosas
+
+Lo que lances también golpea los muebles: si un CPU lanzado (o un extintor vacío que tiras) choca fuerte contra **otro CPU, un monitor o una mesa**, ese objeto sale empujado y **cae por el impacto**. Los monitores y los CPU vuelcan y se caen; las mesas se desplazan y sueltan lo que tienen encima, que también cae. Lo que cae puede golpear a su vez a otros objetos (reacción en cadena). Los choques suaves no mueven nada. Esto funciona en las aulas (mesas de alumnos, escritorio del docente) y en los laboratorios.
+
 ## Los gatos de la facultad
 
 En la facultad hay dos gatos: **Ingeniero Kevin** (atigrado, con rayas oscuras) y **Blanca**, una gata blanca con la mitad de arriba de las orejas negra. Viven y pasean tranquilos por la planta baja. Míralos y aprieta **E** para acariciarlos (se quedan quietos y ronronean). Cuando suena la alarma salen corriendo al patio, donde está la gente. No cuentan como personas en el puntaje.
