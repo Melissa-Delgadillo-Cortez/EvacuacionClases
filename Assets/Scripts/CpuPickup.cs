@@ -1,28 +1,21 @@
 using UnityEngine;
 
-/// <summary>
-/// CPU (torre de computadora) que el jugador puede tomar con E, cargar en la mano, lanzar (clic derecho o G) o soltar (Q).
-/// Si un CPU lanzado cae sobre un fuego, el fuego se alimenta y se hace más grande; el CPU se quema y desaparece.
-/// </summary>
+// cpu que se toma con E, se lanza (clic derecho o G) o se suelta (Q). si cae en un fuego lo alimenta y se quema
 public class CpuPickup : Interactable
 {
-    // El CPU que el jugador tiene en la mano ahora (solo puede cargar uno a la vez).
     public static CpuPickup held;
-    // Fuerza con la que se lanza (m/s) y cuánto crece el fuego por cada CPU que le cae.
     const float ThrowSpeed = 11f, FireGrowth = 0.4f;
 
     Rigidbody rb; Collider col;
-    // thrown: el jugador lo lanzó o soltó (solo esos pueden alimentar un fuego). burned: ya cayó al fuego.
+    // thrown: solo los lanzados o soltados pueden alimentar el fuego
     bool thrown, burned; float burnT;
 
     void Awake() { rb = GetComponent<Rigidbody>(); col = GetComponent<Collider>(); }
     void OnDestroy() { if (held == this) held = null; }
 
-    // Se puede tomar si el jugador tiene las manos libres y el CPU no se quemó.
     public override bool CanInteract(PlayerController p) { return held == null && !burned && !p.dead; }
     public override string Prompt(PlayerController p) { return "E: Tomar CPU"; }
 
-    // Al pulsar E: el CPU pasa a la mano del jugador (hijo de la cámara, sin física ni colisión).
     public override void Interact(PlayerController p)
     {
         held = this; thrown = false;
@@ -36,7 +29,6 @@ public class CpuPickup : Interactable
 
     void Update()
     {
-        // Ya quemado: espera unos segundos y desaparece.
         if (burned) { burnT -= Time.deltaTime; if (burnT <= 0f) Destroy(gameObject); return; }
         if (held != this) return;
         PlayerController p = PlayerController.I;
@@ -45,7 +37,6 @@ public class CpuPickup : Interactable
         else if (Input.GetKeyDown(KeyCode.Q)) Release(p, 2f, false);
     }
 
-    // Suelta el CPU de la mano: vuelve a tener física y sale disparado hacia donde mira el jugador.
     void Release(PlayerController p, float speed, bool isThrow)
     {
         held = null; thrown = true;
@@ -55,13 +46,12 @@ public class CpuPickup : Interactable
         col.enabled = true; rb.isKinematic = false; rb.mass = 4f;
         rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         CharacterController cc = p.GetComponent<CharacterController>();
-        if (cc != null) Physics.IgnoreCollision(col, cc);     // que no choque con el propio jugador
+        if (cc != null) Physics.IgnoreCollision(col, cc);  // que no choque con el jugador
         rb.linearVelocity = dir * speed + Vector3.up * (isThrow ? 1.5f : 0f);
         rb.angularVelocity = Random.insideUnitSphere * (isThrow ? 6f : 1f);
         Fx.PlayBeep(transform.position, 300f);
     }
 
-    // Mientras vuela o está en el suelo, comprueba si cayó dentro de un fuego (en el mismo piso).
     void FixedUpdate()
     {
         if (!thrown || burned || held == this) return;
@@ -74,7 +64,6 @@ public class CpuPickup : Interactable
         }
     }
 
-    // El CPU se quema: queda negro, se queda donde cayó y desaparece a los 3 segundos.
     void Burn()
     {
         burned = true; burnT = 3f; rb.isKinematic = true; col.enabled = false;

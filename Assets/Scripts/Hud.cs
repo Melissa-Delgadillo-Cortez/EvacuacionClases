@@ -3,22 +3,16 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
-/// <summary>Interfaz del juego creada por código: vida, misiones, tiempo, mensajes y pantalla de resultados.</summary>
+// toda la interfaz se arma por código, no hay nada en el editor
 public class Hud : MonoBehaviour
 {
-    // Acceso global a la interfaz.
     public static Hud I;
     Font font;
-    // Los textos de la pantalla: misiones, reloj, mensajes, indicación E, estado, resultados.
     Text txtMissions, txtTimer, txtMsg, txtPrompt, txtExt, txtStatus, txtResults, txtTitle;
-    // Barras y capas de color: vida, extintor, oscurecimiento por humo, destello rojo de daño y fundido inicial.
     Image healthFill, extFill, smoke, flash, fade;
-    // Paneles: pantalla de resultados, barra del extintor y pantalla de bienvenida.
     GameObject results, extGroup, startPanel;
-    // Cuánto tiempo queda el mensaje en pantalla y la hora de inicio (para el fundido).
     float msgT, t0;
 
-    // Crea toda la interfaz por código al empezar.
     void Awake()
     {
         I = this;
@@ -27,7 +21,6 @@ public class Hud : MonoBehaviour
         t0 = Time.unscaledTime;
     }
 
-    // Ayudante: crea un objeto de interfaz con su posición y tamaño.
     RectTransform Rt(string n, Transform parent, Vector2 amin, Vector2 amax, Vector2 pivot, Vector2 pos, Vector2 size)
     {
         GameObject g = new GameObject(n, typeof(RectTransform));
@@ -37,7 +30,7 @@ public class Hud : MonoBehaviour
         return r;
     }
 
-    // Ayudante: crea un texto con sombra para que se lea sobre cualquier fondo.
+    // el texto lleva sombra para que se lea sobre cualquier fondo
     Text T(string n, Transform parent, Vector2 anchor, Vector2 pos, Vector2 size, int fs, TextAnchor al, Color c)
     {
         RectTransform r = Rt(n, parent, anchor, anchor, anchor, pos, size);
@@ -49,21 +42,18 @@ public class Hud : MonoBehaviour
         return t;
     }
 
-    // Ayudante: crea un rectángulo de color.
     Image Img(string n, Transform parent, Vector2 anchor, Vector2 pos, Vector2 size, Color c)
     {
         RectTransform r = Rt(n, parent, anchor, anchor, anchor, pos, size);
         Image i = r.gameObject.AddComponent<Image>(); i.color = c; i.raycastTarget = false; return i;
     }
 
-    // Ayudante: crea un rectángulo que cubre toda la pantalla.
     Image Full(string n, Transform parent, Color c)
     {
         RectTransform r = Rt(n, parent, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
         Image i = r.gameObject.AddComponent<Image>(); i.color = c; i.raycastTarget = false; return i;
     }
 
-    // Construye cada elemento: humo, daño, barra de vida, extintor, misiones, reloj, mensajes, mira, resultados, bienvenida y fundido.
     void Build()
     {
         GameObject cg = new GameObject("HUD");
@@ -94,7 +84,7 @@ public class Hud : MonoBehaviour
         extGroup = new GameObject("Extintor", typeof(RectTransform)); extGroup.transform.SetParent(root, false);
         RectTransform er = extGroup.GetComponent<RectTransform>(); er.anchorMin = er.anchorMax = BR; er.pivot = BR; er.anchoredPosition = new Vector2(-20, 20); er.sizeDelta = new Vector2(220, 56);
         Image eb = extGroup.AddComponent<Image>(); eb.color = new Color(0, 0, 0, 0.6f);
-        Img("CargaFondo", extGroup.transform, BL, new Vector2(6, 6), new Vector2(208, 22), new Color(0.25f, 0.05f, 0.05f, 0.9f)).rectTransform.pivot = new Vector2(0, 0);   // parte vacía de la barra
+        Img("CargaFondo", extGroup.transform, BL, new Vector2(6, 6), new Vector2(208, 22), new Color(0.25f, 0.05f, 0.05f, 0.9f)).rectTransform.pivot = new Vector2(0, 0);
         extFill = Img("Carga", extGroup.transform, BL, new Vector2(8, 8), new Vector2(204, 18), new Color(0.2f, 0.9f, 1f));
         extFill.rectTransform.pivot = new Vector2(0, 0);
         txtExt = T("ExtTxt", extGroup.transform, new Vector2(0.5f, 1), new Vector2(0, -4), new Vector2(210, 24), 14, TextAnchor.UpperCenter, Color.white);
@@ -122,8 +112,6 @@ public class Hud : MonoBehaviour
         bt.text = "REINICIAR (tecla R)";
         results.SetActive(false);
 
-        // Pantalla de bienvenida (estado Inicio).
-        // pantalla de bienvenida (estado Inicio): se oculta al pulsar Enter
         startPanel = new GameObject("Inicio", typeof(RectTransform)); startPanel.transform.SetParent(root, false);
         RectTransform sr = startPanel.GetComponent<RectTransform>(); sr.anchorMin = Vector2.zero; sr.anchorMax = Vector2.one; sr.offsetMin = sr.offsetMax = Vector2.zero;
         startPanel.AddComponent<Image>().color = new Color(0, 0, 0, 0.78f);
@@ -137,15 +125,12 @@ public class Hud : MonoBehaviour
         fade = Full("Fundido", root, Color.black);
     }
 
-    // Oculta la bienvenida al pulsar Enter.
     public void HideStart() { if (startPanel != null) startPanel.SetActive(false); }
 
-    // Muestra un mensaje grande arriba por unos segundos.
     public void Msg(string s, float secs = 4f) { txtMsg.text = s; msgT = secs; }
-    // Muestra el texto de ayuda 'E: ...' en el centro.
     public void Prompt(string s) { txtPrompt.text = s; }
 
-    // Cada cuadro actualiza lo que se ve: vida, extintor, humo, misiones y el reloj (cuenta regresiva tras la alarma). R reinicia al terminar.
+    // R reinicia cuando ya terminó
     void Update()
     {
         GameManager gm = GameManager.I; PlayerController p = PlayerController.I;
@@ -158,7 +143,7 @@ public class Hud : MonoBehaviour
         extGroup.SetActive(p.hasExtinguisher);
         if (p.hasExtinguisher)
         {
-            // La barra se vacía de derecha a izquierda y cambia de color: cian (lleno) -> naranja (mitad) -> rojo (casi vacío); parpadea con poca carga.
+            // la barra se achica y cambia de color: cian, naranja, rojo; parpadea con poca carga
             float ec = Mathf.Clamp01(p.extCharge / 100f);
             extFill.rectTransform.localScale = new Vector3(ec, 1f, 1f);
             Color ecol = ec > 0.5f ? Color.Lerp(new Color(1f, 0.6f, 0.1f), new Color(0.2f, 0.9f, 1f), (ec - 0.5f) / 0.5f) : Color.Lerp(new Color(1f, 0.1f, 0.05f), new Color(1f, 0.6f, 0.1f), ec / 0.5f);
@@ -184,10 +169,8 @@ public class Hud : MonoBehaviour
         if (gm.phase == GameManager.Phase.Terminado && Input.GetKeyDown(KeyCode.R)) Restart();
     }
 
-    // Convierte segundos a formato mm:ss.
     public static string Fmt(float s) { int i = Mathf.FloorToInt(s); return (i / 60).ToString("00") + ":" + (i % 60).ToString("00"); }
 
-    // Muestra la pantalla final: título verde si fue exitoso o rojo si falló, con el resumen.
     public void ShowResults(bool ok, string reason, string body)
     {
         results.SetActive(true);
@@ -197,7 +180,6 @@ public class Hud : MonoBehaviour
         Prompt("");
     }
 
-    // Recarga la escena para empezar de nuevo.
     public void Restart()
     {
         Time.timeScale = 1f;

@@ -1,12 +1,9 @@
 using UnityEngine;
 
-/// <summary>
-/// Detalles finos del edificio: zócalos, franjas de color, marcos de puerta, alféizares, apliques de pared, reloj,
-/// cartelera con avisos, plantas, dispensador de agua, cornisas de fachada y equipos de la azotea.
-/// </summary>
+// detalles del edificio: zócalos, marcos de puerta, carteleras, plantas, cornisas y azotea
 public static partial class FICCTBuilder
 {
-    // Tramos de pared de pasillo entre puertas (z) donde caben zócalos y decoración.
+    // tramos de pared libres entre puertas (z) donde entra la decoración
     static readonly float[][] CorrSegs = { new[] { 20f, 23.2f }, new[] { 24.8f, 31.2f }, new[] { 32.8f, 39.2f }, new[] { 40.8f, 44f } };
 
     static void Details(Transform fl, Transform fur, int f, float y)
@@ -18,7 +15,7 @@ public static partial class FICCTBuilder
         Material frame = Mat("MarcoCartelera", new Color(0.35f, 0.24f, 0.14f), 0.3f);
         Material water = Mat("Bidon", new Color(0.55f, 0.78f, 0.95f), 0.45f);
 
-        // fachada: cornisas a la altura de cada losa, que dan volumen a la fachada
+        // cornisas a la altura de cada losa para dar volumen
         if (f >= 1)
         {
             Material cor = Mat("Cornisa", new Color(0.80f, 0.78f, 0.70f), 0.1f);
@@ -29,7 +26,6 @@ public static partial class FICCTBuilder
         }
         if (f < 1) return;
 
-        // alféizares (repisas de ventana) en las ventanas grandes
         float sill = f == 4 ? 0.9f : 1.1f;
         foreach (float zc in new[] { 24f, 32f, 40f })
         {
@@ -40,13 +36,11 @@ public static partial class FICCTBuilder
         foreach (int s in new[] { -1, 1 })
         {
             float xw = s * 2.0f, xo = s * 1.975f;   // cara de la pared del pasillo y 2,5 cm hacia el pasillo
-            // zócalo y franja azul a lo largo del pasillo
             foreach (float[] sg in CorrSegs)
             {
                 Box(fl, "Zocalo", Mathf.Min(xw, xo), y, sg[0], Mathf.Max(xw, xo), y + 0.11f, sg[1], zoc, false);
                 Box(fl, "FranjaAzul", Mathf.Min(xw, s * 1.99f), y + 0.95f, sg[0], Mathf.Max(xw, s * 1.99f), y + 1.05f, sg[1], stripe, false);
             }
-            // marcos de madera alrededor de cada puerta
             foreach (float zc in new[] { 24f, 32f, 40f })
             {
                 float xa = s * 1.985f, xb = s * 2.215f, x0 = Mathf.Min(xa, xb), x1 = Mathf.Max(xa, xb);
@@ -54,7 +48,6 @@ public static partial class FICCTBuilder
                 Box(fl, "MarcoPuerta", x0, y, zc + 0.8f, x1, y + 2.27f, zc + 0.87f, woodM, false);
                 Box(fl, "MarcoPuerta", x0, y + 2.2f, zc - 0.87f, x1, y + 2.27f, zc + 0.87f, woodM, false);
             }
-            // apliques de pared (luz cálida) entre puertas
             foreach (float z in new[] { 29.5f, 37.5f })
             {
                 Box(fl, "AplaquePlaca", Mathf.Min(xw, s * 1.96f), y + 2.28f, z - 0.05f, Mathf.Max(xw, s * 1.96f), y + 2.34f, z + 0.05f, metalM, false);
@@ -62,7 +55,6 @@ public static partial class FICCTBuilder
             }
         }
 
-        // cartelera de corcho con avisos (pared este) y otra en la pared oeste
         System.Random r = new System.Random(f * 31 + 7);
         foreach (int s in new[] { 1, -1 })
         {
@@ -80,7 +72,6 @@ public static partial class FICCTBuilder
             }
         }
 
-        // reloj de pared (oeste) y dispensador de agua (este) entre puertas
         Box(fl, "RelojMarco", -2.0f, y + 2.42f, 35.82f, -1.975f, y + 2.78f, 36.18f, blackM, false);
         Box(fl, "RelojCara", -1.975f, y + 2.45f, 35.85f, -1.96f, y + 2.75f, 36.15f, whiteM, false);
         Box(fl, "RelojHora", -1.96f, y + 2.6f, 35.995f, -1.95f, y + 2.7f, 36.005f, blackM, false);
@@ -89,15 +80,12 @@ public static partial class FICCTBuilder
         Cyl(fur, "Bidon", new Vector3(1.75f, y + 0.95f, 35.0f), 0.14f, 0.45f, water, false);
         Box(fur, "DispensadorGrifo", 1.5f, y + 0.72f, 34.95f, 1.56f, y + 0.78f, 35.05f, blackM, false);
 
-        // plantas en el pasillo
         Plant(fur, -1.55f, y, 21.8f, 1.0f, f * 5);
         Plant(fur, 1.55f, y, 42.2f, 1.1f, f * 5 + 1);
 
-        // azotea: tanque de agua y equipos de aire acondicionado
         if (f == 4) RoofEquipment(fl, y + 4f);
     }
 
-    /// <summary>Planta en maceta: tiesto de barro, tierra, tallos y hojas alargadas.</summary>
     static void Plant(Transform p, float x, float y, float z, float scale, int seed)
     {
         System.Random r = new System.Random(seed + 11);

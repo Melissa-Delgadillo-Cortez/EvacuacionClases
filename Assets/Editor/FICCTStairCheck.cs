@@ -17,13 +17,11 @@ public static class FICCTStairCheck
         for (int f = 0; f < 4; f++)
         {
             float yb = 4f * f, zA = (SZ0 + SZ1) / 2f, zB = (SZ2 + SZ3) / 2f;
-            // puntos del camino: tramo A, descanso, tramo B, llegada
             for (int i = 0; i <= 10; i++) hits += Test(new Vector3(SXE - 0.3f * (i - 0.5f), yb + 0.2f * i + 0.02f, zA), r, h, "P" + f + " A" + i);
             for (float x = SXL1 - 0.2f; x >= SXL0 + 0.4f; x -= 0.3f) { hits += Test(new Vector3(x, yb + 2.02f, zA), r, h, "P" + f + " desc"); }
             for (float z = zA; z <= zB; z += 0.3f) hits += Test(new Vector3(SXL0 + 0.6f, yb + 2.02f, z), r, h, "P" + f + " desc-giro z" + z.ToString("0.0"));
             for (int j = 0; j <= 10; j++) hits += Test(new Vector3(SXL1 + 0.3f * (j - 0.5f), yb + 2f + 0.2f * j + 0.02f, zB), r, h, "P" + f + " B" + j);
         }
-        // barrido por todo el ancho de cada tramo y las zonas de llegada (pisos 1..4) y de salida
         for (int f = 0; f < 4; f++)
         {
             float yb = 4f * f;
@@ -33,7 +31,6 @@ public static class FICCTStairCheck
                 for (int i = 0; i <= 10; i++) hits += Test(new Vector3(SXE - 0.3f * (i - 0.5f), yb + 0.2f * i + 0.02f, zA), r, h, "ancho P" + f + " A" + i + " z" + zA.ToString("0.00"));
                 for (int j = 0; j <= 10; j++) hits += Test(new Vector3(SXL1 + 0.3f * (j - 0.5f), yb + 2f + 0.2f * j + 0.02f, zB), r, h, "ancho P" + f + " B" + j + " z" + zB.ToString("0.00"));
             }
-            // llegada al piso siguiente y salida del piso (a pie, sobre la losa)
             for (float x = SXE - 0.6f; x <= SXE + 1.5f; x += 0.3f) hits += Test(new Vector3(x, yb + 4.02f, (SZ2 + SZ3) / 2f), r, h, "llegada P" + (f + 1) + " x" + x.ToString("0.0"));
             for (float x = SXE + 1.5f; x >= SXE - 0.6f; x -= 0.3f) hits += Test(new Vector3(x, yb + 0.02f, (SZ0 + SZ1) / 2f), r, h, "salida P" + f + " x" + x.ToString("0.0"));
         }

@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
 
-/// <summary>Construye por código todo el escenario de la FICCT (menú FICCT).</summary>
+// arma todo el escenario de la FICCT por código (menú FICCT)
 public static partial class FICCTBuilder
 {
     const float WH = 3.7f;
@@ -21,11 +21,11 @@ public static partial class FICCTBuilder
     static Material panelOn, panelOff, signMat;
     static Dictionary<string, Door> doors = new Dictionary<string, Door>();
     static List<Transform>[] floorPts = new List<Transform>[5];
-    static Transform fx; // raíz de ignición
+    static Transform fx;
     static float[] RoomZ = { 20f, 28f, 36f, 44f };
     static FICCTTextures.Set T;
 
-    // ---------------------------------------------------------------- materiales
+    // materiales
     static Material Mat(string n, Color c, float smooth = 0.15f, bool emissive = false)
     {
         Material m;
@@ -40,7 +40,7 @@ public static partial class FICCTBuilder
         mats[n] = m; return m;
     }
 
-    /// <summary>Material URP/Lit con textura (y normal map opcional). tile = metros que cubre una repetición de la textura.</summary>
+    // tile = cuántos metros cubre una repetición de la textura
     static Material TexMat(string n, Texture2D alb, Texture2D nrm, float tile, Color tint, float smooth, bool spec = false)
     {
         Material m;
@@ -116,7 +116,6 @@ public static partial class FICCTBuilder
         font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         MakeRealMaterials();
 
-        // texturas y materiales de partículas (Resources)
         Texture2D soft = new Texture2D(64, 64, TextureFormat.RGBA32, false);
         for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++)
             {
@@ -141,8 +140,8 @@ public static partial class FICCTBuilder
         AssetDatabase.CreateAsset(signMat, "Assets/Materiales/Gen/Mat_Senal.mat");
     }
 
-    // ---------------------------------------------------------------- geometría con UV en metros
-    // Orden de caras: +x, -x, +y, -y, +z, -z
+    // geometría con UV en metros
+    // orden de caras: +x, -x, +y, -y, +z, -z
     static readonly Vector3[] FaceN = { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back };
 
     static Mesh BoxMesh(float sx, float sy, float sz, int[] map, int subs)
@@ -176,7 +175,7 @@ public static partial class FICCTBuilder
         }
         m.SetVertices(vs); m.SetNormals(ns); m.SetUVs(0, uvs); m.subMeshCount = subs;
         for (int i = 0; i < subs; i++) m.SetTriangles(tris[i], i);
-        // tangentes para los normal maps (u = +tangente)
+        // tangentes para que funcionen los normal maps
         Vector4[] tg = new Vector4[vs.Count];
         for (int f = 0; f < 6; f++)
         {
@@ -188,7 +187,6 @@ public static partial class FICCTBuilder
         meshCache[key] = m; return m;
     }
 
-    /// <summary>Caja con un material por cara (orden +x,-x,+y,-y,+z,-z). Las UV están en metros.</summary>
     static GameObject MeshBox(Transform p, string n, float x0, float y0, float z0, float x1, float y1, float z1, Material[] faceMats, bool col = true, bool stat = true)
     {
         float sx = Mathf.Max(0.001f, Mathf.Abs(x1 - x0)), sy = Mathf.Max(0.001f, Mathf.Abs(y1 - y0)), sz = Mathf.Max(0.001f, Mathf.Abs(z1 - z0));
@@ -214,19 +212,17 @@ public static partial class FICCTBuilder
         return MeshBox(p, n, x0, y0, z0, x1, y1, z1, new[] { m, m, m, m, m, m }, col, stat);
     }
 
-    // ---------------------------------------------------------------- primitivas
     static GameObject Box(Transform p, string n, float x0, float y0, float z0, float x1, float y1, float z1, Material m, bool col = true, bool stat = true)
     {
         return MeshBox(p, n, x0, y0, z0, x1, y1, z1, m, col, stat);
     }
 
-    /// <summary>Losa: cantos de concreto, tapa de piso y cara inferior de cielo raso.</summary>
+    // losa con cantos de concreto, piso arriba y cielo raso abajo
     static GameObject SlabBox(Transform p, string n, float x0, float y0, float z0, float x1, float y1, float z1, Material top)
     {
         return MeshBox(p, n, x0, y0, z0, x1, y1, z1, new[] { slabM, slabM, top, ceilM, slabM, slabM });
     }
 
-    /// <summary>Barra inclinada entre dos puntos (pasamanos).</summary>
     static GameObject Bar(Transform p, string n, Vector3 a, Vector3 b, float th, Material m)
     {
         Vector3 d = b - a;
@@ -275,7 +271,6 @@ public static partial class FICCTBuilder
         panels.Add(g.GetComponent<Renderer>());
     }
 
-    /// <summary>Ventilador de techo (como en las aulas de la facultad).</summary>
     static void Fan(Transform p, float x, float yCeil, float z)
     {
         Transform f = Group("Ventilador", p);
@@ -292,7 +287,6 @@ public static partial class FICCTBuilder
     // paredes con huecos
     struct Gap { public float a, b, y0, y1; public bool glass; public Gap(float a, float b, float y0, float y1, bool glass) { this.a = a; this.b = b; this.y0 = y0; this.y1 = y1; this.glass = glass; } }
 
-    /// <summary>Material por cara de un muro: la cara interior lleva m y la exterior (si hay) lleva outer.</summary>
     static Material[] WallFaces(Material m, Material outer, int axis, int innerSign)
     {
         Material[] f = { m, m, m, m, m, m };
@@ -300,7 +294,7 @@ public static partial class FICCTBuilder
         return f;
     }
 
-    // muro a lo largo de Z (plano x = xc). innerSign: lado (+1/-1 en x) donde está el interior del edificio.
+    // muro a lo largo de Z. innerSign = de qué lado (en x) queda el interior
     static void WallZ(Transform p, string n, float xc, float t, float z0, float z1, float yb, float h, Material m, List<Gap> gaps, Material outer = null, int innerSign = 0)
     {
         float x0 = xc - t / 2f, x1 = xc + t / 2f; float cur = z0;
@@ -318,7 +312,6 @@ public static partial class FICCTBuilder
         if (cur < z1) MeshBox(p, n, x0, yb, cur, x1, yb + h, z1, fm);
     }
 
-    // muro a lo largo de X (plano z = zc)
     static void WallX(Transform p, string n, float zc, float t, float x0, float x1, float yb, float h, Material m, List<Gap> gaps, Material outer = null, int innerSign = 0)
     {
         float z0 = zc - t / 2f, z1 = zc + t / 2f; float cur = x0;
@@ -336,7 +329,7 @@ public static partial class FICCTBuilder
         if (cur < x1) MeshBox(p, n, cur, yb, z0, x1, yb + h, z1, fm);
     }
 
-    // hoja + pivote de una puerta cuyo origen (root) ya está colocado; el ancho va en el eje x local del root
+    // el ancho va en el eje x local del root
     static Door FinishDoor(GameObject root, string name, float w, Material leafM, bool fire)
     {
         GameObject pivot = new GameObject("Pivote"); pivot.transform.SetParent(root.transform, false);
@@ -344,7 +337,6 @@ public static partial class FICCTBuilder
         leaf.transform.localPosition = new Vector3(w / 2f, 1.05f, 0f); leaf.transform.localRotation = Quaternion.identity;
         if (leafM == woodM)
         {
-            // las dos ranuras de vidrio de las puertas de aula
             foreach (float dx in new[] { -0.17f, 0.17f })
             {
                 GameObject gl = MeshBox(leaf.transform, "Visor", 0, 0, 0, 0.12f, 1.1f, 0.056f, doorGlassM, false, false);
@@ -358,7 +350,6 @@ public static partial class FICCTBuilder
         return d;
     }
 
-    // puerta en un muro a lo largo de Z (abre hacia +x si swingEast)
     static Door MakeDoor(Transform p, string name, float xWall, float zMin, float zMax, float yb, bool swingEast, Material leafM, bool fire)
     {
         GameObject root = new GameObject("Puerta_" + name);
@@ -368,7 +359,6 @@ public static partial class FICCTBuilder
         return FinishDoor(root, name, zMax - zMin, leafM, fire);
     }
 
-    // puerta en un muro a lo largo de X (abre hacia +z si swingNorth)
     static Door MakeDoorX(Transform p, string name, float zWall, float xMin, float xMax, float yb, bool swingNorth, Material leafM, bool fire)
     {
         GameObject root = new GameObject("Puerta_" + name);

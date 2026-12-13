@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-/// <summary>Camina la escalera con el CharacterController real del jugador y avisa dónde se atora.</summary>
+// camina la escalera con el CharacterController real y avisa dónde se atora
 public static class FICCTWalkTest
 {
     static string Flags(CollisionFlags f) { return ((f & CollisionFlags.Above) != 0 ? "ARRIBA " : "") + ((f & CollisionFlags.Sides) != 0 ? "LADOS " : "") + ((f & CollisionFlags.Below) != 0 ? "SUELO" : ""); }
@@ -45,14 +45,12 @@ public static class FICCTWalkTest
             for (int f = 4; f >= 1; f--)
             {
                 float y = 4f * f + 0.05f;
-                // bajar: desde el lobby del piso f, por B hacia el oeste, giro en el descanso, y por A hacia el este
                 Walk(cc, "BAJAR piso " + f + " z" + zoff, new Vector3(-3.5f, y, zB + zoff), new[] { new Vector3(SXL0 + 0.7f, 0, zB + zoff), new Vector3(SXL0 + 0.7f, 0, zA + zoff), new Vector3(-3.5f, 0, zA + zoff) });
             }
         foreach (float zoff in new[] { 0f, -0.8f, 0.8f })
             for (int f = 0; f < 4; f++)
             {
                 float y = 4f * f + 0.05f;
-                // subir: desde el lobby, por A hacia el oeste, giro, y por B hacia el este
                 Walk(cc, "SUBIR piso " + f + " z" + zoff, new Vector3(-3.5f, y, zA + zoff), new[] { new Vector3(SXL0 + 0.7f, 0, zA + zoff), new Vector3(SXL0 + 0.7f, 0, zB + zoff), new Vector3(-3.5f, 0, zB + zoff) });
             }
     }

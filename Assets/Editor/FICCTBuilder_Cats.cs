@@ -1,18 +1,13 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>
-/// Los dos gatos de la facultad, armados con primitivas (igual que las personas):
-///  - "Ingeniero Kevin": gato atigrado (pelaje café-naranja con rayas oscuras).
-///  - "Blanca": gata blanca con la mitad de arriba de las orejas negra.
-/// Viven en la planta baja (CatAgent.cs) y, cuando suena la alarma, corren al patio, donde está la gente.
-/// </summary>
+// los dos gatos de la facultad, armados con primitivas como las personas:
+// Kevin (atigrado) y Blanca (blanca con puntas de orejas negras)
 public static partial class FICCTBuilder
 {
     static void BuildCats(Transform root)
     {
         Transform cats = Group("Gatos", root);
-        // puntos de paseo en el patio (el punto de encuentro está allí)
         Transform pr = Group("Rutas_Gatos", cats);
         System.Collections.Generic.List<Transform> patio = new System.Collections.Generic.List<Transform>();
         foreach (Vector2 p in new[] { new Vector2(-10, -12), new Vector2(10, -12), new Vector2(0, -20), new Vector2(-15, -30), new Vector2(15, -30), new Vector2(0, -38), new Vector2(-5, -25), new Vector2(8, -25) })
@@ -20,7 +15,7 @@ public static partial class FICCTBuilder
             GameObject g = new GameObject("PuntoGato"); g.transform.SetParent(pr, false); g.transform.position = new Vector3(p.x, 0f, p.y);
             patio.Add(g.transform);
         }
-        // antes de la alarma pasean solo por la planta baja; los puntos del patio se usan después, cuando huyen donde está la gente
+        // antes de la alarma solo andan por planta baja, los puntos del patio son para cuando huyen
         Transform[] walk = floorPts[0].ToArray();
         MakeCat(cats, "Ingeniero Kevin", new Vector3(3f, 0f, 9f), true, walk, patio.ToArray(), 1);
         MakeCat(cats, "Blanca", new Vector3(-6f, 0f, 30f), false, walk, patio.ToArray(), 2);
@@ -35,7 +30,6 @@ public static partial class FICCTBuilder
         ag.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance; ag.enabled = false;
         CatAgent cat = g.AddComponent<CatAgent>(); cat.displayName = name; cat.id = id; cat.points = pts; cat.patioPoints = patio;
 
-        // ---- materiales ----
         string tag = tabby ? "T" : "B";
         Material fur = HCloth("GatoPelo" + tag, T.fabric, T.fabricN, tabby ? new Color(0.60f, 0.38f, 0.16f) : new Color(0.95f, 0.95f, 0.93f), 0.1f);
         Material dark = tabby ? HCloth("GatoRayas", T.fabric, T.fabricN, new Color(0.17f, 0.09f, 0.04f), 0.1f) : HCloth("GatoNegro", T.fabric, T.fabricN, new Color(0.05f, 0.05f, 0.06f), 0.1f);
@@ -45,7 +39,6 @@ public static partial class FICCTBuilder
         Material whisk = HMat("GatoBigote", new Color(0.95f, 0.95f, 0.95f), 0.3f);
         Transform m = Group("Modelo", g.transform);
 
-        // ---- cuerpo: tronco, pecho, cadera y panza ----
         Part(m, PrimitiveType.Capsule, new Vector3(0, 0.25f, 0), new Vector3(0.2f, 0.24f, 0.2f), fur, new Vector3(90, 0, 0));
         Part(m, PrimitiveType.Sphere, new Vector3(0, 0.255f, 0.17f), Vector3.one * 0.215f, fur);
         Part(m, PrimitiveType.Sphere, new Vector3(0, 0.25f, -0.15f), new Vector3(0.22f, 0.23f, 0.22f), fur);
@@ -58,7 +51,6 @@ public static partial class FICCTBuilder
                 Part(m, PrimitiveType.Sphere, new Vector3(0, 0.347f, z), new Vector3(0.07f, 0.014f, 0.04f), dark);
             }
 
-        // ---- patas (pivote en el hombro/cadera) con almohadillas claras ----
         for (int i = 0; i < 4; i++)
         {
             bool front = i < 2; float sx = (i % 2 == 0) ? -1f : 1f;
@@ -68,7 +60,6 @@ public static partial class FICCTBuilder
             if (i == 0) cat.legFL = leg; else if (i == 1) cat.legFR = leg; else if (i == 2) cat.legBL = leg; else cat.legBR = leg;
         }
 
-        // ---- cola en dos tramos (se balancea) ----
         Transform tail = Pivot(m, "Cola", new Vector3(0, 0.3f, -0.27f)); cat.tail = tail;
         Part(tail, PrimitiveType.Capsule, new Vector3(0, 0.13f, 0), new Vector3(0.045f, 0.13f, 0.045f), fur);
         Transform tail2 = Pivot(tail, "ColaPunta", new Vector3(0, 0.26f, 0)); cat.tail2 = tail2;
@@ -76,7 +67,6 @@ public static partial class FICCTBuilder
         Part(tail2, PrimitiveType.Sphere, new Vector3(0, 0.2f, 0), Vector3.one * 0.042f, tabby ? dark : fur);
         if (tabby) { Part(tail, PrimitiveType.Sphere, new Vector3(0, 0.08f, 0), new Vector3(0.05f, 0.015f, 0.05f), dark); Part(tail, PrimitiveType.Sphere, new Vector3(0, 0.17f, 0), new Vector3(0.05f, 0.015f, 0.05f), dark); }
 
-        // ---- cabeza: cráneo, mejillas, hocico, nariz, ojos con pupila vertical, orejas y bigotes ----
         Transform head = Pivot(m, "Cabeza", new Vector3(0, 0.37f, 0.27f)); cat.head = head;
         Part(head, PrimitiveType.Sphere, Vector3.zero, new Vector3(0.17f, 0.15f, 0.15f), fur);
         Part(head, PrimitiveType.Sphere, new Vector3(-0.04f, -0.03f, 0.03f), Vector3.one * 0.09f, light);
@@ -87,7 +77,7 @@ public static partial class FICCTBuilder
         {
             Part(head, PrimitiveType.Sphere, new Vector3(s * 0.04f, 0.015f, 0.068f), new Vector3(0.034f, 0.04f, 0.02f), eye);
             Part(head, PrimitiveType.Sphere, new Vector3(s * 0.04f, 0.015f, 0.0785f), new Vector3(0.007f, 0.032f, 0.008f), blackM);
-            // oreja: rombo del pelaje; en el gato blanco la mitad de arriba es negra; por dentro rosada
+            // oreja: la de Blanca lleva la punta negra
             Part(head, PrimitiveType.Cube, new Vector3(s * 0.055f, 0.085f, -0.005f), new Vector3(0.05f, 0.05f, 0.022f), fur, new Vector3(0, 0, 45));
             if (!tabby) Part(head, PrimitiveType.Cube, new Vector3(s * 0.055f, 0.106f, -0.0045f), new Vector3(0.034f, 0.034f, 0.024f), dark, new Vector3(0, 0, 45));
             Part(head, PrimitiveType.Cube, new Vector3(s * 0.055f, 0.08f, 0.006f), new Vector3(0.026f, 0.026f, 0.01f), pink, new Vector3(0, 0, 45));
@@ -101,7 +91,6 @@ public static partial class FICCTBuilder
             Part(head, PrimitiveType.Sphere, new Vector3(0.022f, 0.062f, 0.045f), new Vector3(0.01f, 0.028f, 0.006f), dark, new Vector3(0, 0, 10));
         }
 
-        // ---- nombre flotante ----
         GameObject mk = new GameObject("Nombre"); mk.transform.SetParent(g.transform, false); mk.transform.localPosition = new Vector3(0, 0.78f, 0);
         TextMesh tm = mk.AddComponent<TextMesh>(); tm.font = font; tm.fontSize = 64; tm.characterSize = 0.045f; tm.anchor = TextAnchor.MiddleCenter; tm.alignment = TextAlignment.Center;
         tm.color = new Color(1f, 0.95f, 0.6f); tm.text = name;

@@ -1,13 +1,9 @@
 using UnityEngine;
 
-/// <summary>
-/// Muebles que reaccionan a los impactos (ver Knockable.cs): mesas y monitores. Cada uno es un grupo con sus piezas
-/// dentro, un Rigidbody quieto (kinemático) y el componente Knockable. Al golpearlos con un CPU lanzado caen o se mueven.
-/// Las piezas se crean NO estáticas (un objeto estático no se puede mover).
-/// </summary>
+// muebles que reaccionan a los impactos (ver Knockable.cs)
+// las piezas NO pueden ser estáticas, si no, no se mueven
 public static partial class FICCTBuilder
 {
-    /// <summary>Crea el grupo de una mesa; las piezas se agregan después como hijos (con colisión y sin ser estáticas).</summary>
     static Transform MakeTable(Transform parent, string name, float mass, float threshold)
     {
         GameObject g = new GameObject(name); g.transform.SetParent(parent, false);
@@ -16,10 +12,7 @@ public static partial class FICCTBuilder
         return g.transform;
     }
 
-    /// <summary>
-    /// Monitor sobre un escritorio: carcasa negra, pantalla azul y pie, con una caja de colisión y física.
-    /// cx = centro en x; zBack = cara de atrás; deskY = altura de la mesa; lift = qué tan arriba de la mesa queda la carcasa.
-    /// </summary>
+    // cx = centro en x, zBack = cara de atrás, lift = qué tan arriba de la mesa queda la carcasa
     static GameObject MakeMonitor(Transform parent, float cx, float zBack, float deskY, float lift)
     {
         GameObject g = new GameObject("Monitor"); g.transform.SetParent(parent, false);

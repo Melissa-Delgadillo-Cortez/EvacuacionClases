@@ -48,7 +48,7 @@
 | `FireManager.cs` | Una **corrutina** que va encendiendo los fuegos según el tiempo de cada `IgnitionPoint`: así el incendio se propaga a aulas, pasillos y pisos nuevos. |
 | `FireSpot.cs` | Un foco de fuego. Crece con el tiempo. Pequeño: se apaga con el extintor. Grande: ya no se apaga, hace más daño y bloquea el paso (NavMeshObstacle con carve). |
 | `SmokeSystem.cs` | El humo por zonas (piso × tramo del edificio): una capa gris que baja desde el techo según los fuegos cercanos. Una puerta cerrada contiene el humo. |
-| `Fx.cs` | Efectos creados por código: llamas, humo, chorro del extintor, la sirena, el siseo y los pitidos. |
+| `Fx.cs` | Efectos creados por código: llamas, humo, chorro del extintor y los sonidos (sirena, siseo, pitidos, portazo, murmullo, crepitar del fuego, estruendo de caída). Los pasos usan los `.wav` de `Assets/Resources/FICCT`. |
 
 ### Salidas, letreros y luces
 | Archivo | Para qué sirve |
@@ -67,15 +67,17 @@ Menú **FICCT** de Unity: **1. Construir escenario completo** y **2. Compilar ej
 |---|---|
 | `FICCTBuilder.cs` | Las herramientas base: materiales, cajas con UV en metros (para que las texturas tengan su escala real), muros con huecos, puertas, luces, textos. |
 | `FICCTBuilder_Floors.cs` | Cada **piso**: losas (con el hueco de la escalera), muros exteriores, paredes del pasillo, **aulas** (pizarra, mesas, sillas, ventiladores), **laboratorios** del piso 4, baños, zona de descanso, ascensores, luces, el pulsador de alarma y el extintor de cada piso. |
-| `FICCTBuilder_Lobby.cs` | El lobby y sus oficinas (CIS, cajas, sala de docentes, CPD, decanato...), el **auditorio**, la **escalera principal**, la **escalera de emergencia exterior**, el balcón, los **letreros de salida** y el **cuarto de llaves**. |
+| `FICCTBuilder_Lobby.cs` | El lobby y sus oficinas (CIS, cajas, sala de docentes, CPD, decanato...), el **auditorio**, la **escalera principal en U**, la **escalera de emergencia exterior**, el balcón, los **letreros de salida** y el **cuarto de llaves**. |
 | `FICCTBuilder_Scene.cs` | Lo general: el menú, el **patio** y el punto de encuentro, los árboles y la reja, el sol, el **jugador** (dónde empieza), los gestores (`GameManager`, humo, luces...), los **puntos de ignición** y las **29 personas** (nombres, roles y dónde están). |
 | `FICCTBuilder_People.cs` | Arma cada **persona** con todo su detalle: cabeza (ojos, cejas, nariz, boca, orejas, pelo, lentes), cuello, camisa, credencial, brazos, manos, piernas, zapatos y accesorios (mochila, reloj, falda, chaleco y llavero de Don Mateo). Deja brazos, piernas y cabeza en "pivotes" que `NpcAgent.cs` balancea al caminar. |
 | `FICCTBuilder_Details.cs` | Los **detalles del edificio**: zócalos, franja azul, marcos de puerta, apliques de luz, carteleras, reloj, dispensador de agua, plantas, alféizares, cornisas de fachada y los equipos de la azotea (tanque, aires acondicionados, pararrayos). |
 | `FICCTBuilder_Cpu.cs` | Arma cada **CPU** (torre de computadora): caja con colisión y física, más panel frontal, unidad de DVD, botón y luz de encendido. Se coloca en los laboratorios y sobre el escritorio del docente de cada aula (`FICCTBuilder_Floors.cs`). |
 | `FICCTBuilder_Props.cs` | Arma las **mesas** (grupo de piezas) y los **monitores** (con colisión) que reaccionan a los impactos, con `Knockable`. Se usan en las aulas y los laboratorios (`FICCTBuilder_Floors.cs`). |
 | `FICCTBuilder_Cats.cs` | Arma los **dos gatos** con primitivas: "Ingeniero Kevin" (atigrado con rayas y la "M" en la frente) y "Blanca", gata blanca con la mitad de arriba de las orejas negra. Les pone el nombre flotante y los puntos de paseo (planta baja; los del patio se usan al huir). |
+| `FICCTBuilder_Real.cs` | Lo que se rehizo con las fotos de la facultad: la **entrada** (pilares, caminito verde, bancas, lámparas), las **cajas**, el cartel de **Docentes**, los basureros y los materiales nuevos (granito, caoba, crema de los ascensores...). |
 | `FICCTTextures.cs` | Genera las **texturas** (cerámica, pintura, concreto, madera, pasto, pavimento, metal, cortinas, tela...). |
 | `FICCTVerify.cs` | Herramienta de prueba: comprueba que todas las personas tengan ruta al patio y saca capturas de zonas del edificio. |
+| `FICCTStairCheck.cs`, `FICCTWalkTest.cs` | Pruebas de la escalera: una revisa choques con una cápsula y la otra la camina con el controlador real (sube y baja desde cada piso). |
 
 ---
 

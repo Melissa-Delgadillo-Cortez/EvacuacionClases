@@ -1,27 +1,20 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>
-/// Gato de la facultad. Camina tranquilo por el edificio y el patio, se puede acariciar con E y,
-/// cuando suena la alarma, sale corriendo al punto de encuentro (el patio). No cuenta como persona en el puntaje.
-/// </summary>
+// el gato de la facultad: pasea, se deja acariciar y en la alarma corre al patio (no cuenta en el puntaje)
 public class CatAgent : Interactable
 {
-    // Nombre que se muestra al mirarlo y número para variar su comportamiento.
     public string displayName = "Gato"; public int id;
-    // Puntos por donde pasea y puntos del patio (donde se queda después de la alarma).
     public Transform[] points, patioPoints;
-    // Partes que se mueven: patas, cola (dos tramos) y cabeza.
     public Transform legFL, legFR, legBL, legBR, tail, tail2, head;
 
     NavMeshAgent agent;
-    // waitT: espera antes de ir a otro punto. petT: tiempo que se queda quieto al acariciarlo. swing/swingAmp: paso de las patas.
+    // waitT = espera antes del siguiente punto, petT = tiempo quieto al acariciarlo
     float waitT, petT, swing, swingAmp; bool fleeing;
 
     void OnEnable() { GameManager.OnAlarm += HandleAlarm; }
     void OnDisable() { GameManager.OnAlarm -= HandleAlarm; }
 
-    // Lo coloca sobre el piso navegable y activa su agente (igual que las personas).
     void Start()
     {
         agent = GetComponent<NavMeshAgent>(); agent.enabled = false;
@@ -31,7 +24,6 @@ public class CatAgent : Interactable
         waitT = Random.Range(0f, 3f);
     }
 
-    // Alarma: corre hacia un lugar del patio y desde entonces solo pasea por el patio.
     void HandleAlarm()
     {
         if (agent == null || !agent.isOnNavMesh) return;
@@ -43,7 +35,6 @@ public class CatAgent : Interactable
     public override bool CanInteract(PlayerController p) { return !fleeing; }
     public override string Prompt(PlayerController p) { return "E: Acariciar a " + displayName; }
 
-    // Al acariciarlo se queda quieto un rato y ronronea.
     public override void Interact(PlayerController p)
     {
         petT = 3.5f;
@@ -58,7 +49,7 @@ public class CatAgent : Interactable
         if (petT > 0f) { petT -= Time.deltaTime; return; }
         if (fleeing)
         {
-            // al llegar al patio se calma y vuelve a pasear
+            // en el patio se calma y vuelve a pasear
             if (!agent.pathPending && agent.remainingDistance < 0.7f) { fleeing = false; agent.speed = 0.9f; waitT = Random.Range(2f, 5f); }
             return;
         }
@@ -75,7 +66,6 @@ public class CatAgent : Interactable
         }
     }
 
-    // Animación: las patas se mueven en diagonal al caminar, la cola se balancea y la cabeza gira un poco al estar quieto.
     void LateUpdate()
     {
         if (agent == null) return;

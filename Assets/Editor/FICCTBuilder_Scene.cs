@@ -24,7 +24,7 @@ public static partial class FICCTBuilder
         Transform pts = Group("Rutas_Personas");
         for (int f = 0; f < 5; f++) foreach (Transform t in floorPts[f]) t.SetParent(pts, true);
 
-        // Navegación (antes de agregar derrumbe y personas)
+        // el NavMesh se hornea antes de meter el derrumbe y la gente
         GameObject ns = new GameObject("NavMesh");
         NavMeshSurface surf = ns.AddComponent<NavMeshSurface>();
         surf.collectObjects = CollectObjects.All; surf.useGeometry = NavMeshCollectGeometry.RenderMeshes;
@@ -53,10 +53,7 @@ public static partial class FICCTBuilder
         Debug.Log("FICCT: escenario construido. Luces normales: " + normalLights.Count + ", emergencia: " + emergLights.Count);
     }
 
-    /// <summary>
-    /// Escenario.unity es la escena que Unity abre por defecto: aquí queda el edificio completo también.
-    /// La escena original (puerta y pisos de prueba) se conserva una sola vez como Escenario_Prototipo.unity.
-    /// </summary>
+    // Escenario.unity es la que abre Unity por defecto; la vieja queda como Escenario_Prototipo
     static void PublishToEscenario()
     {
         const string esc = "Assets/Scenes/Escenario.unity", backup = "Assets/Scenes/Escenario_Prototipo.unity";
@@ -79,7 +76,7 @@ public static partial class FICCTBuilder
 
     public static void BatchBuildScene() { BuildScene(); }
 
-    // ---------------------------------------------------------------- exterior
+    // exterior
     static void BuildEnvironment()
     {
         Transform t = Group("Exterior");
@@ -88,7 +85,6 @@ public static partial class FICCTBuilder
         Box(t, "Vereda", -6f, -0.3f, -6f, 6f, 0f, -0.3f, paveM);
         Box(t, "CaminoOeste", -30f, -0.3f, -6f, -12f, 0f, 64f, paveM);
         Box(t, "CaminoPatio", -30f, -0.3f, -46f, -12f, 0f, -6f, paveM);
-        // zona de encuentro
         Box(t, "MarcaEncuentro", -11f, 0f, -34f, 11f, 0.03f, -18f, greenM, false);
         Box(t, "CartelPoste1", -5.1f, 0f, -17.1f, -4.9f, 3.4f, -16.9f, metalM); Box(t, "CartelPoste2", 4.9f, 0f, -17.1f, 5.1f, 3.4f, -16.9f, metalM);
         Box(t, "CartelEncuentro", -5.5f, 2.2f, -17.1f, 5.5f, 3.6f, -16.95f, greenM, false);
@@ -98,7 +94,6 @@ public static partial class FICCTBuilder
         foreach (float x in new[] { -16f, 0f, 16f }) Box(t, "BancoPatio", x - 1f, 0f, -42f, x + 1f, 0.45f, -41.5f, woodM);
         Label(t, "FICCT", new Vector3(0, 18.3f, -0.5f), 0f, 0.6f, new Color(0.1f, 0.2f, 0.6f));
         Label(t, "FACULTAD DE CIENCIAS Y TECNOLOGIA", new Vector3(0, 16.9f, -0.5f), 0f, 0.14f, new Color(0.1f, 0.2f, 0.6f));
-        // árboles
         System.Random r = new System.Random(5);
         for (int i = 0; i < 26; i++)
         {
@@ -109,7 +104,7 @@ public static partial class FICCTBuilder
             c.transform.position = new Vector3(x, 4.2f, z); c.transform.localScale = Vector3.one * 3.6f; c.GetComponent<Renderer>().sharedMaterial = Mat("Hojas", new Color(0.15f, 0.4f, 0.15f), 0.05f);
             Object.DestroyImmediate(c.GetComponent<Collider>()); c.isStatic = true;
         }
-        // perímetro: reja visible + paredes invisibles (no se sale del escenario)
+        // reja visible + paredes invisibles para que no se salga
         float X = 60f, Z0 = -52f, Z1 = 95f;
         Box(t, "Reja_N", -X, 0.8f, Z1 - 0.05f, X, 0.9f, Z1, metalM, false); Box(t, "Reja_N2", -X, 1.8f, Z1 - 0.05f, X, 1.9f, Z1, metalM, false);
         Box(t, "Reja_S", -X, 0.8f, Z0, X, 0.9f, Z0 + 0.05f, metalM, false); Box(t, "Reja_S2", -X, 1.8f, Z0, X, 1.9f, Z0 + 0.05f, metalM, false);
@@ -121,7 +116,6 @@ public static partial class FICCTBuilder
         foreach (float[] w in new[] { new[] { -X - 1f, -2f, Z0 - 1f, X + 1f, 12f, Z0 }, new[] { -X - 1f, -2f, Z1, X + 1f, 12f, Z1 + 1f }, new[] { -X - 1f, -2f, Z0, -X, 12f, Z1 }, new[] { X, -2f, Z0, X + 1f, 12f, Z1 } })
         { GameObject g = Box(inv, "Limite", w[0], w[1], w[2], w[3], w[4], w[5], grassM); Object.DestroyImmediate(g.GetComponent<MeshRenderer>()); }
 
-        // luz del sol y cielo
         GameObject sun = new GameObject("Sol"); sun.transform.rotation = Quaternion.Euler(52f, 35f, 0f);
         Light l = sun.AddComponent<Light>(); l.type = LightType.Directional; l.intensity = 1.1f; l.color = new Color(1f, 0.96f, 0.88f); l.shadows = LightShadows.Hard;
         RenderSettings.sun = l;
@@ -130,17 +124,17 @@ public static partial class FICCTBuilder
         RenderSettings.skybox = sky; RenderSettings.ambientMode = AmbientMode.Flat; RenderSettings.ambientLight = new Color(0.55f, 0.55f, 0.6f);
     }
 
-    // ---------------------------------------------------------------- jugador y gestores
+    // jugador y gestores
     static PlayerController BuildPlayer()
     {
-        // Piso 2, frente a los ascensores, mirando hacia el oeste (hacia el primer escalón de la escalera)
+        // piso 2, frente a los ascensores, mirando al oeste
         GameObject p = new GameObject("Jugador"); p.transform.position = new Vector3(6.4f, 8.05f, 7.0f); p.transform.rotation = Quaternion.Euler(0f, 270f, 0f);
         CharacterController cc = p.AddComponent<CharacterController>();
         cc.height = 1.8f; cc.radius = 0.3f; cc.center = new Vector3(0, 0.9f, 0); cc.stepOffset = 0.35f; cc.slopeLimit = 50f;
         PlayerController pc = p.AddComponent<PlayerController>();
         GameObject cam = new GameObject("Camara"); cam.tag = "MainCamera"; cam.transform.SetParent(p.transform, false); cam.transform.localPosition = new Vector3(0, 1.62f, 0.05f);
         Camera c = cam.AddComponent<Camera>(); c.fieldOfView = 72f; c.nearClipPlane = 0.05f; c.farClipPlane = 400f; c.clearFlags = CameraClearFlags.Skybox;
-        c.GetUniversalAdditionalCameraData().renderPostProcessing = true;   // necesario para el Volume de emergencia
+        c.GetUniversalAdditionalCameraData().renderPostProcessing = true;  // sin esto no se ve el Volume de emergencia
         cam.AddComponent<AudioListener>(); pc.cam = c;
         GameObject em = new GameObject("ExtintorMano"); em.transform.SetParent(cam.transform, false); em.transform.localPosition = new Vector3(0.3f, -0.42f, 0.55f);
         GameObject body = GameObject.CreatePrimitive(PrimitiveType.Cylinder); body.name = "Cuerpo"; body.transform.SetParent(em.transform, false);
@@ -161,7 +155,7 @@ public static partial class FICCTBuilder
         el.normalLights = normalLights.ToArray(); el.emergencyLights = emergLights.ToArray(); el.panels = panels.ToArray(); el.panelOn = panelOn; el.panelOff = panelOff;
         el.sun = RenderSettings.sun; el.emergencyVolume = MakeEmergencyVolume();
 
-        // derrumbe en la salida principal (inactivo hasta el bloqueo)
+        // el derrumbe arranca inactivo hasta que se bloquea la salida
         GameObject d = new GameObject("Derrumbe_SalidaPrincipal");
         System.Random r = new System.Random(11);
         for (int i = 0; i < 14; i++)
@@ -175,7 +169,6 @@ public static partial class FICCTBuilder
         NavMeshObstacle ob = d.AddComponent<NavMeshObstacle>(); ob.shape = NavMeshObstacleShape.Box; ob.center = new Vector3(0, 1.3f, 1.4f); ob.size = new Vector3(6.4f, 2.6f, 2.6f); ob.carving = true;
         BlockedRoute br = m.AddComponent<BlockedRoute>(); br.debris = d; d.SetActive(false);
 
-        // puntos de ignición
         Transform ign = Group("Ignicion");
         Door a23 = doors["Aula 23"];
         AddIgn(ign, fm, 0f, "el Aula 23 (Piso 2)", new Vector3(5f, 8f, 31.6f), a23, false, true);
@@ -190,7 +183,7 @@ public static partial class FICCTBuilder
         AddIgn(ign, fm, 155f, "el pasillo del Piso 3", new Vector3(0f, 12f, 34f), null, false, false);
     }
 
-    /// <summary>Volume global de posproceso que entra poco a poco en la emergencia: viñeta roja y tono cálido apagado.</summary>
+    // posproceso que sube en la emergencia: viñeta roja y colores apagados
     static Volume MakeEmergencyVolume()
     {
         const string path = "Assets/Settings/VolumenEmergencia.asset";
@@ -215,7 +208,7 @@ public static partial class FICCTBuilder
         fm.points.Add(ip);
     }
 
-    // ---------------------------------------------------------------- personas
+    // personas
     static readonly string[] Names = { "Ana", "Luis", "Carla", "Pedro", "Rosa", "Diego", "Mariana", "Jorge", "Lucía", "Andrés", "Paola", "Sergio", "Valeria", "Marcos", "Daniela", "Rafael", "Camila", "Iván", "Elena", "Hugo", "Sofía", "Pablo", "Noelia", "Óscar", "Gabriela", "Raúl", "Tania", "Julio", "Mónica", "Bruno", "Alicia" };
 
     static NpcAgent MakeNpc(Transform parent, string name, Vector3 pos, NpcAgent.Role role, Transform[] pts, int seed)
@@ -254,7 +247,7 @@ public static partial class FICCTBuilder
     static void BuildNpcs()
     {
         Transform root = Group("Personas");
-        // se descartan los puntos de ruta que no estén conectados al resto del piso
+        // quita los puntos que quedaron aislados del resto del piso
         for (int f = 0; f < 5; f++)
         {
             Vector3 refP = new Vector3(0, 4f * f, 11f);

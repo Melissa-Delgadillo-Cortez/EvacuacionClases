@@ -29,8 +29,7 @@ public static partial class FICCTBuilder
             float y = 4f * f; Transform t = Group("Losa_" + f, b);
             if (f == 0) { SlabBox(t, "Losa", -11.3f, y - 0.3f, -0.3f, 11.3f, y, 54.3f, floorM); continue; }
             if (f == 5) { SlabBox(t, "Losa", -11.3f, y - 0.3f, -0.3f, 11.3f, y, 54.3f, concreteM); continue; }
-            // abertura de la escalera en U, más grande que los peldaños (margen 0,3 m): sobre el descanso y el tramo A alto (hasta SXH)
-            // y sobre el tramo B y el vacío entre tramos (hasta SXE)
+            // hueco de la escalera en U, con 0,3 m de margen respecto a los peldaños
             float hx0 = SXL0 - 0.3f, hz0 = SZ0 - 0.3f, hz1 = SZ1 + SSide, hz2 = SZ3 + 0.3f;
             SlabBox(t, "Losa_a", -11.3f, y - 0.3f, -0.3f, 11.3f, y, hz0, floorM);
             SlabBox(t, "Losa_b1_O", -11.3f, y - 0.3f, hz0, hx0, y, hz1, floorM);
@@ -39,20 +38,18 @@ public static partial class FICCTBuilder
             SlabBox(t, "Losa_b2_E", SXE, y - 0.3f, hz1, 11.3f, y, hz2, floorM);
             SlabBox(t, "Losa_c", -11.3f, y - 0.3f, hz2, 11.3f, y, 54.3f, floorM);
         }
-        // parapeto de la azotea
         Transform r = Group("Azotea", b);
         Box(r, "P1", -11.3f, 20f, -0.3f, 11.3f, 21f, 0f, extM); Box(r, "P2", -11.3f, 20f, 54f, 11.3f, 21f, 54.3f, extM);
         Box(r, "P3", -11.3f, 20f, 0f, -11f, 21f, 54f, extM); Box(r, "P4", 11f, 20f, 0f, 11.3f, 21f, 54f, extM);
     }
 
-    /// <summary>Planta baja abierta a la calle: solo columnas en el perímetro (sin muros) para que se vea el techo apoyado.</summary>
+    // planta baja abierta a la calle, solo columnas en el perímetro
     static void OpenGroundFloor(Transform fl, float y)
     {
         foreach (int s in new[] { -1, 1 })
             foreach (float z in new[] { 1f, 20f, 28f, 36f, 44f, 53f })
                 Cyl(fl, "ColumnaPerimetro", new Vector3(s * 10.9f, y, z), 0.28f, WH, concreteM);
         foreach (float x in new[] { -10.9f, 10.9f }) Cyl(fl, "ColumnaFrente", new Vector3(x, y, 0.3f), 0.28f, WH, concreteM);
-        // bancas largas del lobby, mirando a la calle
         Transform bf = Group("Bancas", fl); SetNotWalkable(bf);
         Bench(bf, 4.6f, 9.0f, 18.25f, y);
     }
@@ -62,7 +59,7 @@ public static partial class FICCTBuilder
         float y = 4f * f;
         Transform fl = Group("Piso_" + f, b); Transform fur = Group("Mobiliario_" + f, fl); SetNotWalkable(fur);
         floorPts[f] = new List<Transform>();
-        // La planta baja es un hall abierto a la calle: sin paredes exteriores, sin paredes de pasillo y sin baños.
+        // hall abierto: sin paredes exteriores, sin paredes de pasillo y sin baños
         if (f == 0) OpenGroundFloor(fl, y);
         else { ExteriorWalls(fl, f, y); CorridorWalls(fl, f, y); }
         if (f >= 1) Rooms(fl, fur, f, y); else Hall(fl, fur, y);
@@ -71,22 +68,19 @@ public static partial class FICCTBuilder
         Details(fl, fur, f, y);
         if (f > 0) Baths(fl, fur, f, y);
         Elevators(fl, f, y);
-        // pasillo / lobby: luces y puntos de ruta
         for (int i = 0; i < 3; i++) { float z = 24f + 8f * i; if (i == 1) PLight(fl, new Vector3(0, y + 3.2f, z), 16f, 5f, new Color(1f, 0.97f, 0.9f), false); Panel(fl, 0, y + WH, z, true); WP(f, "Pasillo" + i, 0f, y, z); }
         PLight(fl, new Vector3(0, y + 3.2f, 10f), 16f, 5f, new Color(1f, 0.97f, 0.9f), false); Panel(fl, 0, y + WH, 6f); Panel(fl, 0, y + WH, 14f);
         WP(f, "Lobby1", 0f, y, 11f); WP(f, "Lobby2", 2f, y, 4f); WP(f, "Lobby3", -2f, y, 16f);
-        // emergencia
         foreach (float z in new[] { 17f, 47f })
         {
             PLight(fl, new Vector3(0, y + 3.3f, z), 9f, 3f, new Color(1f, 0.3f, 0.2f), true);
             Box(fl, "LamparaEmerg", -0.15f, y + 3.5f, z - 0.1f, 0.15f, y + 3.65f, z + 0.1f, lampM, false);
         }
-        // pulsador de alarma (pared del pasillo; en planta baja va en un pilar)
+        // en planta baja el pulsador va en un pilar
         if (f == 0) Box(fl, "PilarPulsador", -2.4f, y, 20.8f, -2.0f, y + WH, 21.8f, concreteM);
         GameObject plate = Box(fl, "Pulsador", -2.0f, y + 1.2f, 21.2f, -1.9f, y + 1.45f, 21.45f, redM, true, false);
         plate.AddComponent<AlarmButton>();
         Label(fl, "ALARMA", new Vector3(-1.88f, y + 1.65f, 21.32f), -90f, 0.04f, Color.red);
-        // extintor
         Transform ex = Group("Extintor_P" + f, fl);
         Cyl(ex, "Cuerpo", new Vector3(3.3f, y, 19.5f), 0.12f, 0.5f, redM);
         Cyl(ex, "Cuello", new Vector3(3.3f, y + 0.5f, 19.5f), 0.04f, 0.15f, blackM, false);
@@ -109,7 +103,7 @@ public static partial class FICCTBuilder
         w.Add(new Gap(10f, 14f, 1.1f, 2.7f, true)); w.Add(new Gap(16f, 19f, 1.1f, 2.7f, true));
         w.Add(new Gap(46.2f, 47.8f, 0f, 2.3f, false));
         e.Add(new Gap(1.5f, 4.5f, 1.1f, 2.7f, true)); e.Add(new Gap(12f, 15.5f, 1.1f, 2.7f, true)); e.Add(new Gap(17f, 19.5f, 1.1f, 2.7f, true));
-        // interior pintado de blanco, exterior crema (innerSign = lado del edificio)
+        // interior blanco, exterior crema
         WallZ(fl, "Muro_O", -11.15f, 0.3f, -0.3f, 54.3f, y, WH, wallM, w, extM, 1);
         WallZ(fl, "Muro_E", 11.15f, 0.3f, -0.3f, 54.3f, y, WH, wallM, e, extM, -1);
         List<Gap> fg = new List<Gap>();
@@ -134,7 +128,6 @@ public static partial class FICCTBuilder
             if (f == 4 && s < 0) g.Add(new Gap(45.5f, 48.5f, 0f, 2.4f, false));
             WallZ(fl, "Pasillo", s * 2.1f, 0.2f, zs, 54f, y, WH, wallM, g);
         }
-        // paredes que separan el descanso de los baños
         WallX(fl, "Div_50", 50f, 0.2f, -11f, -2.2f, y, WH, wallM, null);
         WallX(fl, "Div_50", 50f, 0.2f, 2.2f, 11f, y, WH, wallM, null);
         if (f >= 1)
@@ -169,7 +162,7 @@ public static partial class FICCTBuilder
         Box(fur, "Proyector", s * 6.6f - 0.25f, y + 3.2f, z0 + 3.4f, s * 6.6f + 0.25f, y + 3.4f, z0 + 3.75f, darkM, false);
         Transform tbD = MakeTable(fur, "EscritorioDocente", 30f, 6f);
         Box(tbD, "Escritorio", Mathf.Min(s * 5.2f, s * 6.8f), y, z0 + 0.7f, Mathf.Max(s * 5.2f, s * 6.8f), y + 0.75f, z0 + 1.3f, woodM, true, false);
-        // computadora del docente: monitor y CPU (que el jugador puede tomar y lanzar) sobre su escritorio
+        // monitor y CPU del docente (el CPU se puede tomar y lanzar)
         MakeCpu(fur, "Torre", s * 6.4f - 0.085f, y + 0.75f, z0 + 0.8f, s * 6.4f + 0.085f, y + 1.15f, z0 + 1.2f);
         MakeMonitor(fur, s * 5.7f, z0 + 0.9f, y + 0.75f, 0.07f);
         Fan(fur, s * 6.6f, y + WH, z0 + 2.2f); Fan(fur, s * 6.6f, y + WH, z0 + 5.8f);
@@ -249,7 +242,7 @@ public static partial class FICCTBuilder
 
     static void Elevators(Transform fl, int f, float y)
     {
-        // pared gris oscuro con dos puertas color crema, cartel entre ellas y botón de llamada (como en la facultad)
+        // pared gris con dos puertas crema, cartel y botón de llamada
         Box(fl, "Ascensor_Cuerpo", 8.9f, y, 6.2f, 11f, y + WH, 11.2f, pilarM);
         foreach (float z0 in new[] { 6.4f, 8.8f })
         {

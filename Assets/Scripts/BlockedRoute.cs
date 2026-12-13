@@ -1,17 +1,13 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>Derrumbe que bloquea la salida principal (NavMeshObstacle con carve). Obliga a recalcular rutas.</summary>
+// derrumbe que tapa la salida principal (NavMeshObstacle con carve) y obliga a recalcular rutas
 public class BlockedRoute : MonoBehaviour
 {
-    // Acceso global a la ruta bloqueable.
     public static BlockedRoute I;
-    // Los escombros que cierran la salida (empiezan ocultos).
     public GameObject debris;
-    // Se registra y esconde los escombros.
     void Awake() { I = this; if (debris != null) debris.SetActive(false); }
 
-    // Derrumbe: muestra los escombros, pone la señal de la salida principal en 'BLOQUEADA', avisa a las personas que recalculen y muestra un mensaje.
     public void Block()
     {
         if (debris == null) return;

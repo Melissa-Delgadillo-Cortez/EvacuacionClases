@@ -16,7 +16,7 @@ public static partial class FICCTBuilder
         float cx = (xWall + xFar) / 2f;
         Panel(fl, cx, y + WH, mid);
         WP(f, "Of_" + name, xWall + (east ? 1.4f : -1.4f), y, mid);
-        // mobiliario genérico: escritorio al fondo, silla y computadora
+        // escritorio al fondo, silla y compu
         float fx = east ? xFar - 0.8f : xFar + 0.8f; int sg = east ? 1 : -1;
         Box(fur, "Escritorio", Mathf.Min(fx - 0.4f * sg, fx + 0.4f * sg), y, mid - 1.0f, Mathf.Max(fx - 0.4f * sg, fx + 0.4f * sg), y + 0.75f, mid + 1.0f, woodM);
         Box(fur, "Monitor", fx - 0.2f, y + 0.95f, mid - 0.3f, fx + 0.2f, y + 1.25f, mid + 0.3f, blackM, false);
@@ -26,7 +26,7 @@ public static partial class FICCTBuilder
     static void Lobby(Transform fl, Transform fur, int f, float y)
     {
         string[] nm = OfficeNames(f);
-        // Pisos altos: las oficinas van junto a los ascensores (lado este); al oeste solo una, al fondo
+        // pisos altos: oficinas junto a los ascensores (este), al oeste solo una al fondo
         if (f > 0) Office(fl, fur, f, y, nm[0], 6f, 11f, 0f, 5.7f, true, false, true);
         if (f > 0) Office(fl, fur, f, y, nm[3], -6.5f, -11f, 15f, 20f, false, true, false);
         if (f > 0 && f < 4)
@@ -39,15 +39,13 @@ public static partial class FICCTBuilder
 
         if (f == 0)
         {
-            // CIS: sillones, mesa, tele y computadora
             Box(fur, "Sillon", 6.4f, y, 1.0f, 7.2f, y + 0.5f, 3.5f, sofaM); Box(fur, "SillonRespaldo", 6.4f, y + 0.5f, 1.0f, 6.6f, y + 0.9f, 3.5f, sofaM, false);
             Box(fur, "SillonB", 8.6f, y, 4.4f, 10.2f, y + 0.5f, 5.2f, sofaM);
             Box(fur, "MesaCentro", 7.8f, y, 2.0f, 8.5f, y + 0.45f, 3.0f, woodM);
             Box(fur, "TV_CIS", 10.7f, y + 1.3f, 1.5f, 10.8f, y + 2.2f, 3.5f, tvM, false);
             Box(fur, "PC_CIS", 10.0f, y + 0.0f, 0.4f, 10.9f, y + 0.75f, 1.0f, woodM); Box(fur, "Monitor_CIS", 10.4f, y + 0.95f, 0.5f, 10.8f, y + 1.25f, 0.9f, blackM, false);
-            // Caja (este, frente a la escalera): ventanilla de vidrio con barrotes, mostrador de granito y tele encima
             Cajas(fl, fur, y);
-            // Sala de Docentes: a la DERECHA al bajar la escalera (lado frontal-oeste), cuarto cerrado con puerta caoba y cartel azul
+            // la Sala de Docentes queda a la derecha al bajar la escalera
             Office(fl, fur, 0, y, nm[3], -6f, -11f, 0.2f, 5.4f, false, true, true);
             DocentesSign(fl, y);
             Box(fur, "SillonDoc", -10.4f, y, 0.3f, -8.4f, y + 0.5f, 1.0f, sofaM);
@@ -61,7 +59,6 @@ public static partial class FICCTBuilder
             Label(fl, "ANUNCIOS", new Vector3(5.7f, y + 2.4f, 4.65f), 90f, 0.04f, Color.black);
             Box(fur, "AsientoAnuncios", 5.0f, y, 3.9f, 5.5f, y + 0.45f, 5.4f, chairM);
         }
-        // bancas en el lobby (todas las plantas)
         Box(fur, "BancaLobby", -3.8f, y, 14.2f, -3.3f, y + 0.45f, 16.2f, chairM);
     }
 
@@ -85,17 +82,13 @@ public static partial class FICCTBuilder
         WP(4, "Auditorio", 4.0f, y, 15.2f);
     }
 
-    // ---------------------------------------------------------------- escalera principal (en U, dos tramos uno al lado del otro)
-    // Cada tramo mide 3,4 m de ancho (SZ0-SZ1 el A, SZ2-SZ3 el B), con 0,8 m de vacío entre ambos.
-    // La losa se abre MÁS que los peldaños (margen de 0,3 m) para que la cabeza no roce el canto al caminar cerca de un borde.
-    // Cada piso (4 m) se sube con dos tramos de 10 contrahuellas (0,20 m) unidos por un descanso a media altura (2 m):
-    //  - Tramo A: nace en el lobby (x=SXE) y sube hacia el oeste, del lado frontal (z entre SZ0 y SZ1).
-    //  - Descanso: al fondo (oeste), ocupa todo el ancho.
-    //  - Tramo B: vuelve hacia el este por el lado de atrás (z entre SZ2 y SZ3) y llega al piso siguiente en x=SXE.
-    // Al bajar, la Sala de Docentes queda a la derecha (lado frontal). La losa de cada piso se abre sobre el descanso y el tramo B.
+    // ---- escalera principal (en U) ----
+    // dos tramos de 10 peldaños (0,20 m) por piso, unidos por un descanso a media altura
+    // el tramo A sube al oeste por el lado frontal y el B vuelve al este por atrás
+    // la losa se abre 0,3 m más que los peldaños, si no uno se pega la cabeza en el canto
     const float SXE = -5.5f, SXL1 = -8.2f, SXL0 = -10.6f, SXH = -7.0f, SZ0 = 6.1f, SZ1 = 9.5f, SZ2 = 10.3f, SZ3 = 13.7f, SRise = 0.2f, STread = 0.3f, SSide = 0.25f;
 
-    /// <summary>Colisión invisible (para que nadie se caiga por los costados de la escalera o del hueco).</summary>
+    // colisión invisible para que nadie se caiga por los costados
     static void InvisibleWall(Transform p, Vector3 topA, Vector3 topB, float height)
     {
         Vector3 d = topB - topA;
@@ -105,7 +98,6 @@ public static partial class FICCTBuilder
         g.AddComponent<BoxCollider>().size = new Vector3(d.magnitude, height, 0.06f);
     }
 
-    /// <summary>Baranda horizontal: pasamanos, barra intermedia y postes cada ~1,2 m.</summary>
     static void RailRun(Transform p, Vector3 a, Vector3 b)
     {
         Vector3 up = Vector3.up * 1.0f;
@@ -120,7 +112,6 @@ public static partial class FICCTBuilder
         InvisibleWall(p, a + up, b + up, 1.0f);
     }
 
-    /// <summary>Pasamanos de madera (inclinado o recto) con postes metálicos delgados.</summary>
     static void StairRail(Transform p, Vector3 a, Vector3 b)
     {
         Bar(p, "Pasamanos", a, b, 0.09f, railM);
@@ -142,7 +133,6 @@ public static partial class FICCTBuilder
         {
             float yb = 4f * f; Transform tr = Group("Tramo_" + f, t); bool ground = f == 0;
             float zA = SZ0 - SSide / 2f, zB = SZ3 + SSide / 2f, zAi = SZ1 + SSide / 2f, zBi = SZ2 - SSide / 2f;
-            // tramo A: sube hacia el oeste
             for (int i = 1; i <= 9; i++)
             {
                 float xa = SXE - STread * (i - 1), xb = SXE - STread * i, yt = yb + SRise * i;
@@ -152,14 +142,12 @@ public static partial class FICCTBuilder
                 Box(tr, "ZancaA_Ext", xb, thin ? yt - 0.45f : yb, SZ0 - SSide, xa, yt, SZ0, wallM);
                 Box(tr, "ZancaA_Int", xb, thin ? yt - 0.45f : yb, SZ1, xa, yt, SZ1 + SSide, wallM);
             }
-            // descanso
             float ly = yb + 2f;
             if (ground) MeshBox(tr, "Descanso", SXL0, yb, SZ0, SXL1, ly, SZ3, solidTop);
             else MeshBox(tr, "Descanso", SXL0, ly - 0.3f, SZ0, SXL1, ly, SZ3, thinFaces);
             Box(tr, "Zanca_Descanso_O", SXL0 - SSide, yb, SZ0 - SSide, SXL0, ly, SZ3 + SSide, wallM);
             Box(tr, "Zanca_Descanso_S", SXL0, yb, SZ0 - SSide, SXL1, ly, SZ0, wallM);
             Box(tr, "Zanca_Descanso_N", SXL0, yb, SZ3, SXL1, ly, SZ3 + SSide, wallM);
-            // tramo B: vuelve hacia el este por el lado de atrás
             for (int j = 1; j <= 9; j++)
             {
                 float xa = SXL1 + STread * (j - 1), xb = SXL1 + STread * j, yt = ly + SRise * j;
@@ -171,7 +159,7 @@ public static partial class FICCTBuilder
                 }
                 Box(tr, "ZancaB_Ext", xa, ground ? yb : yt - 0.45f, SZ3, xb, yt, SZ3 + SSide, wallM);
             }
-            // pasamanos de madera: A por fuera, descanso, B por fuera, y uno interior por tramo (zigzag como en la facultad)
+            // pasamanos de madera en zigzag como en la facultad
             StairRail(tr, new Vector3(SXE, yb + 0.9f, zA), new Vector3(SXE - 3f, yb + 2.9f, zA));
             StairRail(tr, new Vector3(SXE - 3f, yb + 2.9f, zA), new Vector3(SXL0 - SSide / 2f, yb + 2.9f, zA));
             StairRail(tr, new Vector3(SXL0 - SSide / 2f, yb + 2.9f, zA), new Vector3(SXL0 - SSide / 2f, yb + 2.9f, zB));
@@ -179,11 +167,10 @@ public static partial class FICCTBuilder
             StairRail(tr, new Vector3(SXE - 3f, yb + 2.9f, zB), new Vector3(SXE, yb + 4.9f, zB));
             StairRail(tr, new Vector3(SXE, yb + 0.9f, zAi), new Vector3(SXE - 3f, yb + 2.9f, zAi));
             StairRail(tr, new Vector3(SXE - 3f, yb + 2.9f, zBi), new Vector3(SXE, yb + 4.9f, zBi));
-            // franja de granito en el borde de llegada del piso siguiente y puerta marrón bajo la escalera (planta baja)
             Box(tr, "BordeGranito", SXE, yb + 4f, SZ2, SXE + 0.3f, yb + 4.012f, SZ3, graniteM, false);
             if (ground) Box(tr, "PuertaBajoEscalera", SXE - 0.02f, 0f, 11.3f, SXE + 0.03f, 2.0f, 12.7f, doorM, false);
         }
-        // piso 4: el hueco queda abierto (llega el último tramo): baranda por los lados, justo fuera del borde
+        // piso 4: el hueco queda abierto, baranda por los lados
         Transform tr4 = Group("Baranda_Hueco_P4", t); float yu = 16f; const float e = 0.05f;
         float hx0 = SXL0 - 0.3f - e, hz0 = SZ0 - 0.3f - e, hz1 = SZ1 + SSide - e, hz2 = SZ3 + 0.3f + e;
         RailRun(tr4, new Vector3(SXE, yu, hz2), new Vector3(hx0, yu, hz2));
@@ -193,8 +180,7 @@ public static partial class FICCTBuilder
         RailRun(tr4, new Vector3(SXH + e, yu, hz1), new Vector3(SXE, yu, hz1));
     }
 
-    // ---------------------------------------------------------------- cuarto de llaves (planta baja, lado oeste)
-    // Cuarto cerrado: ventanilla con mostrador y puerta hacia el lobby (cara este).
+    // ---- cuarto de llaves (planta baja, oeste) ----
     static void KeyRoom(Transform fl, Transform fur, float y)
     {
         const float xW = -11.0f, xE = -5.2f, zS = 14.6f, zN = 18.2f;
@@ -230,7 +216,6 @@ public static partial class FICCTBuilder
                 float t2 = yk - 2f - 0.2f * (i + 1);
                 Box(t, "PeldanoE2", -13.2f, t2 - 0.2f, 53f - 0.3f * (i + 1), -11.4f, t2, 53f - 0.3f * i, metalM);
             }
-            // barandas
             Box(t, "Baranda_O", -15.3f, yk - 2f, 44f, -15.2f, yk + 1.1f, 56f, metalM);
             Box(t, "Baranda_S", -15.3f, yk - 2f, 55.9f, -11.3f, yk - 0.9f, 56f, metalM);
             Box(t, "Baranda_N", -15.3f, yk, 43.9f, -11.3f, yk + 1.1f, 44f, metalM);

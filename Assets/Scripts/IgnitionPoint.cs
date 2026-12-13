@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-/// <summary>Punto donde puede empezar un fuego: cuándo (delay), dónde (label) y qué puerta lo afecta. Lo lee FireManager.</summary>
+// punto donde puede empezar un fuego, lo lee FireManager
 public class IgnitionPoint : MonoBehaviour
 {
     public float delay; public string label; public Door door; public bool needsOpenDoor, inRoom;

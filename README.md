@@ -50,8 +50,10 @@ Hay un extintor rojo parado en cada piso, en el lobby, pegado a la pared del pas
 
 ## Cómo es el edificio (para ubicarte)
 
-- **Escalera principal:** es una sola, recta y muy ancha (8 m). Sube hacia el oeste y su primer escalón está justo frente a los dos ascensores. Cada piso se sube con un solo tramo, y en los pisos de arriba queda el hueco por donde pasa la escalera.
-- **Planta baja:** entrada abierta. Debajo de las gradas está el cuarto de las llaves de las aulas: es un cuarto cerrado, con su puerta y una ventanilla con mostrador donde atiende Don Mateo. Del otro lado del lobby, el Centro Interno de Sistemas y las cajas (con la tele informativa arriba), y la sala de docentes.
+- **Entrada:** con fotos de la facultad de verdad rehicimos la entrada lo más parecida posible: dos pilares grandes gris oscuro, el caminito de baldosa verde con borde de ladrillo, bancas, lámparas de domo y el balcón del segundo piso con su baranda de madera.
+- **Escalera principal:** ahora es una escalera **en U** como la de la facultad, con granito, zancas blancas y pasamanos de madera oscura. Un tramo sube hacia el oeste, hay un descanso al fondo y el otro tramo vuelve hacia el lobby, uno al lado del otro (ya no están uno encima del otro). Cada tramo mide 3,4 m de ancho. Si bajas, la Sala de Docentes te queda a la derecha.
+- **Planta baja:** a la derecha de la escalera (según bajas) está la Sala de Docentes, con su puerta de madera oscura y el cartel azul. Del otro lado del lobby están el Centro Interno de Sistemas y las cajas (ventanilla de vidrio con barrotes, mostrador de granito y la tele arriba). Al fondo está el cuarto de las llaves, un cuarto cerrado con su puerta y una ventanilla con mostrador donde atiende Don Mateo. Entre los ascensores (crema, sobre pared gris oscura) y la escalera hay basureros azul y naranja.
+- **Pisos de arriba:** las oficinas van pegadas a los ascensores (lado este). Al lado oeste, junto a la escalera, no hay nada.
 - **Piso 1:** aulas 11 a 16, oficinas administrativas, el CPD, el balcón y, al fondo, la zona de descanso con los baños (varones a la izquierda, mujeres a la derecha).
 - **Piso 2:** aulas 21 a 26 y las direcciones de carrera (Sistemas, Informática y Redes).
 - **Piso 3:** aulas 31 a 36, Decanato y Vicedecanato.
@@ -69,9 +71,23 @@ Lo que lances también golpea los muebles: si un CPU lanzado (o un extintor vac�
 
 En la facultad hay dos gatos: **Ingeniero Kevin** (atigrado, con rayas oscuras) y **Blanca**, una gata blanca con la mitad de arriba de las orejas negra. Viven y pasean tranquilos por la planta baja. Míralos y aprieta **E** para acariciarlos (se quedan quietos y ronronean). Cuando suena la alarma salen corriendo al patio, donde está la gente. No cuentan como personas en el puntaje.
 
-## Cambios de la última versión
+## Cambios de hoy
 
-- **Escalera corregida:** antes el techo de las gradas quedaba muy bajo y el personaje se atoraba con la cabeza al subir. Ahora el hueco de la losa empieza más adelante (`HoleE = -2,5`) y se puede subir y bajar sin trabarse.
+- **Edificio rediseñado con fotos reales:** entrada, escalera en U, ascensores, ventanilla de cajas, sala de docentes y basureros. Los materiales nuevos (granito, pilar gris, baldosa verde, ladrillo, caoba) se generan por código en `FICCTTextures.cs` y `FICCTBuilder_Real.cs`.
+- **Escalera más ancha:** los tramos pasaron de 2,6 m a 3,4 m, y se corrió el cuarto de llaves para que todo entre bien.
+- **Sonidos nuevos:**
+  - un portazo cuando se cierra una puerta;
+  - un murmullo de fondo, como gente hablando, desde que empieza el juego;
+  - pasos al caminar, correr o ir agachado, con grabaciones reales de pisadas sobre baldosa (CC0, de Red Library en archive.org), guardadas en `Assets/Resources/FICCT/Paso0..5.wav`. Van marcados por distancia recorrida, no por tiempo;
+  - el crepitar de cada fuego, que se oye más fuerte mientras más cerca estés;
+  - un estruendo cuando un monitor, CPU o mesa cae por un golpe, y un golpecito en cada rebote contra el piso.
+  
+  El portazo, el murmullo, el crepitar y el estruendo se generan por código en `Fx.cs` (sin archivos de audio), igual que la sirena.
+- **Comentarios del código:** se limpiaron para dejar solo los importantes.
+
+## Cambios de la versión anterior
+
+- **Escalera corregida:** antes el techo de las gradas quedaba muy bajo y el personaje se atoraba con la cabeza al subir. Ahora el hueco de la losa es más grande que la escalera (0,3 m de margen por lado) y se puede subir y bajar sin trabarse. Para comprobarlo hay dos herramientas en `Assets/Editor`: `FICCTStairCheck` (revisa choques con una cápsula) y `FICCTWalkTest` (camina la escalera con el controlador real, subiendo y bajando desde todos los pisos).
 - **Personas realistas:** cada persona ahora tiene cara (ojos con iris y pupila, cejas, nariz, boca, orejas), pelo de distintos estilos, cuello, camisa con cuello y botones, credencial universitaria, brazos con manos, piernas y zapatos. Algunas llevan lentes, bigote, mochila, reloj, falda o jean. Los brazos y las piernas se balancean al caminar, y las personas desorientadas giran la cabeza. Don Mateo (el de las llaves) tiene pelo canoso, lentes, bigote, chaleco y un llavero en el cinturón.
 - **Texturas con más detalle:** ahora son de 1024 px y tienen relieve (madera, metal, cielo raso, tela, concreto, cerámica, pintura). Hay texturas nuevas para la piel y para el jean.
 - **Detalles del edificio:** en los pasillos hay zócalos, una franja azul, marcos de madera en las puertas, apliques de luz, carteleras con avisos, un reloj, un dispensador de agua y plantas en maceta. Las ventanas tienen alféizar, la fachada tiene cornisas en cada piso y la azotea tiene un tanque de agua, aires acondicionados y un pararrayos.

@@ -3,27 +3,20 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Máquina de estados del simulacro (como el GestorSimulacion del video): Inicio -> Normal -> Alarma -> Terminado.
-/// También lleva las misiones, el reloj, el puntaje con penalizaciones y los resultados.
-/// </summary>
+// maneja las fases del simulacro (Inicio, Normal, Alarma, Terminado), misiones, reloj y puntaje
 public class GameManager : MonoBehaviour
 {
-    // Acceso global: cualquier script puede usar GameManager.I para consultar o avisar al simulacro.
+    // singleton, para llamarlo desde cualquier script
     public static GameManager I;
-    // Las 4 etapas del simulacro, en orden.
     public enum Phase { Inicio, Normal, Alarma, Terminado }
-    // Una misión de la lista: un id interno, el texto que ve el jugador y si ya se cumplió.
     public class Mission { public string id, text; public bool done; }
 
-    public Phase phase = Phase.Inicio;   // arranca en la pantalla de bienvenida: Enter para empezar
-    // Tiempos en segundos: cuándo empieza el fuego, cuándo suena sola la alarma y cuándo se bloquea la ruta tras la alarma.
+    public Phase phase = Phase.Inicio;
+    // tiempos en segundos
     public float fireStartDelay = 12f, autoAlarmDelay = 80f, blockDelay = 25f;
-    public float timeLimitAfterAlarm = 330f;   // si se acaba, la evacuación falla
-    public float idealTime = 150f;             // si se tarda más en llegar al patio, se penaliza
-    // Puntaje: empieza en 100 y cada error resta estos puntos.
+    public float timeLimitAfterAlarm = 330f;   // si se acaba, pierdes
+    public float idealTime = 150f;   // más que esto y te penalizan
     public int startScore = 100, smokePenalty = 20, slowPenalty = 10, autoAlarmPenalty = 10;
-    // Cuántas personas debe salvar el jugador para que el simulacro cuente como éxito.
     public int minSavedForSuccess = 2;
     [NonSerialized] public int score;
     public List<string> penalties = new List<string>();
@@ -31,23 +24,19 @@ public class GameManager : MonoBehaviour
     [NonSerialized] public float elapsed, alarmAt = -1f;
     [NonSerialized] public int savedByPlayer, evacuatedNpc, totalNpc;
     public List<Mission> missions = new List<Mission>();
-    // Evento: los demás scripts (personas, letreros) se suscriben para reaccionar cuando suena la alarma.
+    // los npc y los letreros se enganchan acá
     public static event Action OnAlarm;
-    // Sirena de alarma (se crea por código, sin archivos de audio).
     AudioSource siren;
-    // Evita que se procese dos veces la llegada del jugador al patio.
+    // para no contar dos veces la llegada al patio
     bool arriving;
 
     void Awake()
     {
-        // Al arrancar: se registra como único GameManager, se repone el tiempo, se arregla el texto 3D y se ajusta el rendimiento.
         I = this; Time.timeScale = 1f; FixTexts(); Perf(); score = startScore;
-        // Las 4 misiones del simulacro.
         missions.Add(new Mission { id = "alarma", text = "Activar el pulsador de alarma" });
         missions.Add(new Mission { id = "puerta", text = "Cerrar la puerta del aula en llamas (Aula 23)" });
         missions.Add(new Mission { id = "fuego", text = "Apagar el fuego con el extintor" });
         missions.Add(new Mission { id = "salvar", text = "Salvar a 3 personas atrapadas o heridas" });
-        // Crea la sirena en bucle, sonido 2D (se oye igual en todo el edificio).
         siren = gameObject.AddComponent<AudioSource>();
         siren.clip = Fx.Siren(); siren.loop = true; siren.volume = 0.3f; siren.spatialBlend = 0f;
     }
@@ -55,7 +44,7 @@ public class GameManager : MonoBehaviour
     static Material textMat;
     static void Perf()
     {
-        // Ajustes de calidad para que corra fluido: sombras cortas, sin MSAA y resolución al 90%.
+        // bajo un poco la calidad para que corra fluido
         Application.runInBackground = true;
         try
         {
@@ -64,7 +53,7 @@ public class GameManager : MonoBehaviour
         }
         catch (System.Exception e) { Debug.LogWarning("Ajustes de rendimiento: " + e.Message); }
     }
-    /// <summary>Los carteles 3D usan un shader con prueba de profundidad (no se ven a través de las paredes).</summary>
+    // los carteles 3D con un shader que respeta la profundidad, si no se ven a través de las paredes
     public static void FixTexts()
     {
         Material src = Resources.Load<Material>("FICCT/Mat_Texto");
@@ -79,14 +68,12 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        // Cuenta cuántas personas hay en el edificio (para mostrar 'evacuados X/29').
         totalNpc = FindObjectsByType<NpcAgent>(FindObjectsSortMode.None).Length;
-        // Lanza la secuencia automática del simulacro (fuego -> alarma sola).
         StartCoroutine(Flow());
-        if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-godmode") >= 0) { StartSimulation(); StartCoroutine(Heartbeat()); }   // pruebas automáticas: sin pantalla de inicio
+        if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-godmode") >= 0) { StartSimulation(); StartCoroutine(Heartbeat()); }   // con -godmode se salta la pantalla de inicio (pruebas)
     }
 
-    // Solo para pruebas automáticas (-godmode): imprime cada 15 s cómo va la simulación.
+    // solo para pruebas (-godmode), imprime cómo va todo cada 15 s
     IEnumerator Heartbeat()
     {
         while (phase != Phase.Terminado)
@@ -98,20 +85,17 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    /// <summary>Se llama al pulsar Enter en la pantalla de bienvenida: empieza el estado Normal.</summary>
-    // Pasa de Inicio a Normal. Se llama al pulsar Enter en la pantalla de bienvenida.
     public void StartSimulation()
     {
         if (phase != Phase.Inicio) return;
         phase = Phase.Normal;
-        AudioSource mm = gameObject.AddComponent<AudioSource>();   // murmullo de gente de fondo
+        AudioSource mm = gameObject.AddComponent<AudioSource>();
         mm.clip = Fx.Murmur(); mm.loop = true; mm.volume = 0.25f; mm.spatialBlend = 0f; mm.Play();
         Hud.I.HideStart();
         Hud.I.Msg("Simulacro de incendio FICCT. Explora con calma... pero mantente atento.", 6f);
     }
 
-    /// <summary>Anota un error del jugador y lo resta del puntaje (como RegistroPenalizaciones del video).</summary>
-    // Resta puntos y los anota en la lista de penalizaciones. Solo cuenta mientras el simulacro está en marcha.
+    // solo resta mientras el simulacro está corriendo
     public void Penalize(string reason, int points)
     {
         if (phase != Phase.Normal && phase != Phase.Alarma) return;
@@ -120,7 +104,7 @@ public class GameManager : MonoBehaviour
         Hud.I.Msg("-" + points + " puntos: " + reason, 3.5f);
     }
 
-    // Guion del simulacro: espera Enter, enciende el fuego a los fireStartDelay s y, si el jugador no pulsa la alarma, la activa sola a los autoAlarmDelay s.
+    // primero el fuego y, si nadie pulsa la alarma, suena sola
     IEnumerator Flow()
     {
         while (phase == Phase.Inicio) yield return null;
@@ -132,45 +116,42 @@ public class GameManager : MonoBehaviour
 
     void OnDestroy() { OnAlarm = null; Font.textureRebuilt -= OnRebuilt; }
 
-    // Da la alarma (la llama el pulsador, o el guion si nadie lo hace). Solo funciona una vez y estando en estado Normal.
+    // la llama el pulsador o el guion si nadie lo hace; solo vale una vez
     public void TriggerAlarm(bool byPlayer)
     {
         if (phase != Phase.Normal) return;
         phase = Phase.Alarma; alarmAt = elapsed;
         if (!byPlayer) Penalize("La alarma sonó sola: nadie la activó a tiempo", autoAlarmPenalty);
         if (FireManager.I != null) FireManager.I.StartFires();
-        // Efectos de la alarma: suena la sirena, se cortan las luces normales y se avisa a todos con el evento OnAlarm.
         siren.Play();
         if (EmergencyLighting.I != null) EmergencyLighting.I.SetEmergency();
         if (byPlayer) CompleteMission("alarma");
         Hud.I.Msg(byPlayer ? "¡Activaste la alarma! Evacúa el edificio y ayuda a los demás." : "¡Suena la alarma de incendio! Nadie la activó a tiempo.", 6f);
         if (OnAlarm != null) OnAlarm();
-        // Programa el bloqueo de una ruta (escombros) unos segundos después.
+        // el derrumbe llega unos segundos después
         StartCoroutine(BlockLater());
     }
 
-    // Espera blockDelay segundos y cierra la ruta principal para que las personas tengan que buscar otro camino.
     IEnumerator BlockLater()
     {
         yield return new WaitForSeconds(blockDelay);
         if (BlockedRoute.I != null && phase == Phase.Alarma) BlockedRoute.I.Block();
     }
 
-    // Marca una misión como cumplida (una sola vez) y avisa con mensaje y pitido.
     public void CompleteMission(string id)
     {
         foreach (Mission m in missions)
             if (m.id == id && !m.done) { m.done = true; Hud.I.Msg("Misión cumplida: " + m.text, 4f); Fx.PlayBeep(Camera.main.transform.position, 1200f); }
     }
 
-    // Una persona llegó al patio: se cuenta como evacuada, y como 'salvada por ti' si el jugador la había ayudado.
+    // llegó al patio: evacuada, y salvada por ti si la habías ayudado
     public void NpcSafe(NpcAgent n)
     {
         evacuatedNpc++;
         if (n.rescued) { savedByPlayer++; if (savedByPlayer >= 3) CompleteMission("salvar"); }
     }
 
-    // Cada cuadro: avanza el reloj y revisa las dos formas de perder (morir o agotar el tiempo).
+    // las dos formas de perder: morir o que se acabe el tiempo
     void Update()
     {
         if (phase == Phase.Inicio)
@@ -185,7 +166,6 @@ public class GameManager : MonoBehaviour
         else if (phase == Phase.Alarma && elapsed - alarmAt > timeLimitAfterAlarm) Finish(false, "Se acabó el tiempo: el fuego dominó el edificio.");
     }
 
-    // El jugador llegó al punto de encuentro: se mide su tiempo y, si fue lento, se penaliza.
     public void PlayerArrived()
     {
         if (phase != Phase.Alarma || arriving) return;
@@ -195,7 +175,7 @@ public class GameManager : MonoBehaviour
         StartCoroutine(Arrive());
     }
 
-    // Espera hasta 8 s a que las personas que lo seguían terminen de llegar, y luego decide éxito o fracaso.
+    // espera máximo 8 s a los que lo siguen
     IEnumerator Arrive()
     {
         float t = 0f; PlayerController p = PlayerController.I;
@@ -205,7 +185,6 @@ public class GameManager : MonoBehaviour
         else Finish(false, "Llegaste al punto de encuentro, pero dejaste atrás a demasiadas personas (mínimo " + minSavedForSuccess + ").");
     }
 
-    // Cierra el simulacro: arma el resumen (tiempo, personas, misiones, puntaje), lo muestra y congela el juego.
     public void Finish(bool ok, string reason)
     {
         if (phase == Phase.Terminado) return;
@@ -220,7 +199,7 @@ public class GameManager : MonoBehaviour
                       (penalties.Count == 0 ? "Sin penalizaciones" : string.Join("\n", penalties));
         Hud.I.ShowResults(ok, reason, body);
         Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
-        // Congela el juego para que nada se siga moviendo detrás de la pantalla de resultados.
+        // congelo todo para que nada se mueva detrás de los resultados
         Time.timeScale = 0f;
         if (siren != null) siren.Stop();
     }

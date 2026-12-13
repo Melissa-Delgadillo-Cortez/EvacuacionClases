@@ -3,16 +3,12 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>
-/// Texturas procedurales (sin imágenes externas): se generan por código, se guardan como PNG en
-/// Assets/Texturas/Gen y se importan con los ajustes correctos (sRGB, normal map, mipmaps, anisotropía).
-/// Todas son repetibles (tileables) y se usan con UV en metros, así que el tamaño real lo da el tiling del material.
-/// </summary>
+// texturas procedurales: se generan por código y se guardan como PNG en Assets/Texturas/Gen
+// todas repetibles, el tamaño real lo da el tiling del material
 public static class FICCTTextures
 {
     const string Dir = "Assets/Texturas/Gen/";
 
-    // ------------------------------------------------------------ ruido repetible
     static int Hash(int x, int y, int seed)
     {
         unchecked
@@ -24,7 +20,6 @@ public static class FICCTTextures
     }
     static float Rnd(int x, int y, int seed) { return (Hash(x, y, seed) & 0xFFFFFF) / 16777215f; }
 
-    /// <summary>Ruido de valor repetible: u,v en [0,1), px/py = celdas en cada eje.</summary>
     static float VNoise(float u, float v, int px, int py, int seed)
     {
         float x = u * px, y = v * py;
@@ -51,7 +46,6 @@ public static class FICCTTextures
     static float Sm(float a, float b, float x) { float t = Mathf.Clamp01((x - a) / (b - a)); return t * t * (3f - 2f * t); }
     static Color Gray(float g, float tint = 0f) { return new Color(g + tint, g + tint * 0.6f, g, 1f); }
 
-    // ------------------------------------------------------------ escritura
     static Texture2D Bake(string name, int size, Func<float, float, Color> f, bool normal, Func<float, float, float> height, float strength)
     {
         Directory.CreateDirectory(Dir);
@@ -96,7 +90,6 @@ public static class FICCTTextures
     static Texture2D Color2(string n, int size, Func<float, float, Color> f) { return Bake(n, size, f, false, null, 0f); }
     static Texture2D Norm(string n, int size, Func<float, float, float> h, float strength) { return Bake(n + "_N", size, null, true, h, strength); }
 
-    // ------------------------------------------------------------ catálogo
     public class Set { public Texture2D woodN, metalN, ceilingN, fabricN, skin, skinN, denim, denimN, ceramic, ceramicN, ceiling, paint, paintN, paintExt, concrete, concreteN, wood, grass, grassN, paver, paverN, metal, curtain, curtainN, fabric, leaves, laminate, granite, pilar, greenTile, brick; }
 
     public static Set Generate()
@@ -104,7 +97,6 @@ public static class FICCTTextures
         Set s = new Set();
         const int N = 1024;
 
-        // Cerámica porcelanato gris claro 60x60 cm con juntas (la textura cubre 2x2 piezas = 1.2 m)
         Func<float, float, float> ceramicH = (u, v) =>
         {
             float tu = Frac(u * 2f), tv = Frac(v * 2f);
@@ -128,7 +120,6 @@ public static class FICCTTextures
         });
         s.ceramicN = Norm("Ceramica", N, ceramicH, 6f);
 
-        // Cielo raso: placas 60x60 blancas con juntas finas y micro-perforado
         s.ceiling = Color2("CieloRaso", N, (u, v) =>
         {
             float fu = Frac(u * 2f), fv = Frac(v * 2f); float d = Mathf.Min(Mathf.Min(fu, 1f - fu), Mathf.Min(fv, 1f - fv));
@@ -138,7 +129,6 @@ public static class FICCTTextures
             return Gray(Mathf.Lerp(g - hole, 0.78f, line * 0.8f));
         });
 
-        // Pintura blanca de interior (yeso con leve manchado)
         s.paint = Color2("PinturaBlanca", N, (u, v) =>
         {
             float g = 0.935f + (Fbm(u, v, 3, 3, 4, 51) - 0.5f) * 0.022f + (Rnd((int)(u * N), (int)(v * N), 53) - 0.5f) * 0.008f
@@ -147,7 +137,6 @@ public static class FICCTTextures
         });
         s.paintN = Norm("PinturaBlanca", N, (u, v) => Fbm(u, v, 48, 48, 3, 59), 0.25f);
 
-        // Pared exterior: pintura crema con chorreados de suciedad y poros
         s.paintExt = Color2("PinturaExterior", N, (u, v) =>
         {
             float streak = Mathf.Pow(Fbm(u, v, 14, 2, 4, 61), 2.2f) * 0.16f;
@@ -155,7 +144,6 @@ public static class FICCTTextures
             return new Color(g * 0.98f, g * 0.94f, g * 0.80f, 1f);
         });
 
-        // Concreto visto
         Func<float, float, float> concH = (u, v) => Fbm(u, v, 24, 24, 5, 71) * 0.8f + (Rnd((int)(u * N), (int)(v * N), 73) * 0.2f);
         s.concrete = Color2("Concreto", N, (u, v) =>
         {
@@ -165,7 +153,6 @@ public static class FICCTTextures
         });
         s.concreteN = Norm("Concreto", N, concH, 2.2f);
 
-        // Madera (veta vertical, tono nogal)
         s.wood = Color2("Madera", N, (u, v) =>
         {
             float warp = Fbm(u, v, 3, 2, 4, 81);
@@ -178,7 +165,6 @@ public static class FICCTTextures
             return c;
         });
 
-        // Pasto
         s.grass = Color2("Pasto", N, (u, v) =>
         {
             float a = Fbm(u, v, 5, 5, 4, 91), b = Rnd((int)(u * N), (int)(v * N), 93), blade = Fbm(u, v, 120, 120, 2, 95);
@@ -206,7 +192,6 @@ public static class FICCTTextures
         });
         s.paverN = Norm("Pavimento", N, paverH, 4f);
 
-        // Metal cepillado
         s.metal = Color2("Metal", N, (u, v) =>
         {
             float streak = Fbm(u, v, 3, 220, 3, 111);
@@ -214,7 +199,6 @@ public static class FICCTTextures
             return Gray(g, -0.01f);
         });
 
-        // Cortina azul marino con pliegues verticales y trama de tela
         Func<float, float, float> curtH = (u, v) => 0.5f + 0.5f * Mathf.Sin((u * 8f + (Fbm(u, v, 2, 1, 3, 121) - 0.5f) * 0.9f) * Mathf.PI * 2f);
         s.curtain = Color2("Cortina", N, (u, v) =>
         {
@@ -225,7 +209,7 @@ public static class FICCTTextures
         });
         s.curtainN = Norm("Cortina", N, curtH, 3.2f);
 
-        // Tela genérica en escala de gris (se tiñe con el color del material): ropa, sillones
+        // en gris para teñirla con el color del material
         s.fabric = Color2("Tela", N, (u, v) =>
         {
             float w = 0.88f + 0.12f * Mathf.Sin(u * 96f * Mathf.PI * 2f) * Mathf.Sin(v * 96f * Mathf.PI * 2f);
@@ -233,7 +217,6 @@ public static class FICCTTextures
             return Gray(g);
         });
 
-        // Hojas de árbol
         s.leaves = Color2("Hojas", N, (u, v) =>
         {
             float a = Fbm(u, v, 8, 8, 4, 141), b = Fbm(u, v, 40, 40, 3, 143);
@@ -241,31 +224,25 @@ public static class FICCTTextures
             return new Color(0.10f * g, 0.30f * g, 0.08f * g, 1f);
         });
 
-        // Laminado de mesa (blanco hueso, casi liso)
         s.laminate = Color2("Laminado", N, (u, v) =>
         {
             float g = 0.93f + (Rnd((int)(u * N), (int)(v * N), 151) - 0.5f) * 0.02f + (Fbm(u, v, 5, 5, 3, 153) - 0.5f) * 0.025f;
             return Gray(g);
         });
 
-        // ---- relieve y texturas extra (más detalle realista) ----
-        // Relieve de la veta de la madera y poros
         s.woodN = Norm("Madera", N, (u, v) =>
         {
             float warp = Fbm(u, v, 3, 2, 4, 81);
             float ring = 0.5f + 0.5f * Mathf.Sin((u * 11f + warp * 4.5f) * Mathf.PI * 2f);
             return ring * 0.5f + Fbm(u, v, 90, 4, 2, 85) * 0.5f;
         }, 1.6f);
-        // Metal cepillado: rayitas finas
         s.metalN = Norm("Metal", N, (u, v) => Fbm(u, v, 3, 260, 3, 111) * 0.7f + Rnd((int)(u * N), (int)(v * N), 117) * 0.3f, 0.9f);
-        // Cielo raso: juntas hundidas y micro-perforado
         s.ceilingN = Norm("CieloRaso", N, (u, v) =>
         {
             float fu = Frac(u * 2f), fv = Frac(v * 2f); float d = Mathf.Min(Mathf.Min(fu, 1f - fu), Mathf.Min(fv, 1f - fv));
             float hole = (Rnd((int)(u * N / 3f), (int)(v * N / 3f), 47) > 0.86f) ? 0f : 0.15f;
             return Sm(0.002f, 0.014f, d) * 0.8f + hole;
         }, 3f);
-        // Trama de tejido de la tela
         s.fabricN = Norm("Tela", N, (u, v) => 0.5f + 0.5f * Mathf.Sin(u * 96f * Mathf.PI * 2f) * Mathf.Sin(v * 96f * Mathf.PI * 2f), 1.2f);
 
         // Piel: tono casi uniforme con poros y rubor (se tiñe con el color de cada persona)
@@ -278,7 +255,6 @@ public static class FICCTTextures
         });
         s.skinN = Norm("Piel", N, (u, v) => Fbm(u, v, 80, 80, 3, 169), 0.5f);
 
-        // Jean: trama diagonal azul con desgaste
         Func<float, float, float> denimH = (u, v) =>
         {
             float diag = 0.5f + 0.5f * Mathf.Sin((u + v) * 140f * Mathf.PI * 2f);
@@ -305,7 +281,6 @@ public static class FICCTTextures
             c.a = 1f; return c;
         });
 
-        // Pintura gris oscuro rugosa (pilares de la entrada y pared de los ascensores)
         s.pilar = Color2("PinturaGris", N, (u, v) =>
         {
             float g = 0.30f + (Fbm(u, v, 4, 4, 4, 201) - 0.5f) * 0.06f + (Rnd((int)(u * N), (int)(v * N), 203) - 0.5f) * 0.05f
@@ -313,7 +288,6 @@ public static class FICCTTextures
             return new Color(g, g * 1.02f, g * 1.04f, 1f);
         });
 
-        // Baldosa verde pequeña (camino de la entrada), con desgaste
         s.greenTile = Color2("BaldosaVerde", N, (u, v) =>
         {
             float tu = u * 16f, tv = v * 16f, fu = Frac(tu), fv = Frac(tv);
@@ -324,7 +298,6 @@ public static class FICCTTextures
             return Color.Lerp(c, new Color(0.62f, 0.64f, 0.60f), 1f - Sm(0.03f, 0.12f, d));
         });
 
-        // Ladrillo terracota en hiladas
         s.brick = Color2("Ladrillo", N, (u, v) =>
         {
             float row = Mathf.Floor(v * 8f), tu = u * 4f + (row % 2f) * 0.5f, fu = Frac(tu), fv = Frac(v * 8f);

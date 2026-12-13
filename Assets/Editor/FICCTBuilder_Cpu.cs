@@ -1,10 +1,6 @@
 using UnityEngine;
 
-/// <summary>
-/// CPU (torre de computadora) que el jugador puede tomar y lanzar: caja con colisión y física (CpuPickup) más
-/// detalles visuales (panel frontal, unidad de DVD, botón de encendido, luz verde y rejillas de ventilación).
-/// El frente de la torre mira hacia +z.
-/// </summary>
+// CPU que el jugador puede tomar y lanzar. El frente mira a +z
 public static partial class FICCTBuilder
 {
     static GameObject MakeCpu(Transform parent, string name, float x0, float y0, float z0, float x1, float y1, float z1)
@@ -13,11 +9,11 @@ public static partial class FICCTBuilder
         Material front = Mat("CPU_Frontal", new Color(0.22f, 0.22f, 0.25f), 0.3f);
         Material led = Mat("CPU_Led", new Color(0.1f, 1f, 0.25f), 0.2f, true);
         Material bay = Mat("CPU_Unidad", new Color(0.55f, 0.56f, 0.58f), 0.3f);
-        // la caja principal es el objeto que se toma: colisión, no estático (se mueve) y física apagada hasta que se lance
+        // no es estático y la física queda apagada hasta que se lanza
         GameObject g = Box(parent, name, x0, y0, z0, x1, y1, z1, body, true, false);
         Rigidbody rb = g.AddComponent<Rigidbody>(); rb.isKinematic = true; rb.mass = 4f;
         g.AddComponent<CpuPickup>();
-        Knockable kn = g.AddComponent<Knockable>(); kn.threshold = 2f; kn.mass = 4f; kn.tip = 4f;   // si otro objeto lo golpea fuerte, cae
+        Knockable kn = g.AddComponent<Knockable>(); kn.threshold = 2f; kn.mass = 4f; kn.tip = 4f;  // si otro objeto lo golpea fuerte, cae
         float cx = (x0 + x1) / 2f, w = x1 - x0, h = y1 - y0;
         Transform t = g.transform;
         Box(t, "Frontal", x0 + 0.01f, y0 + 0.02f, z1, x1 - 0.01f, y1 - 0.02f, z1 + 0.008f, front, false, false);

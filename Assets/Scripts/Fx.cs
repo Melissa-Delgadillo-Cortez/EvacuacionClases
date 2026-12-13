@@ -1,12 +1,10 @@
 using UnityEngine;
 
-/// <summary>Efectos de partículas y sonidos generados por código (llamas, humo, polvo del extintor, sirena).</summary>
+// efectos de particulas y sonidos hechos por codigo
 public static class Fx
 {
-    // Carga un material de la carpeta Resources/FICCT.
     static Material M(string n) { return Resources.Load<Material>("FICCT/" + n); }
 
-    // Crea un sistema de partículas vacío colgado de un objeto, listo para configurarlo.
     static ParticleSystem Base(Transform parent, string name, Vector3 euler)
     {
         GameObject go = new GameObject(name);
@@ -17,7 +15,6 @@ public static class Fx
         return ps;
     }
 
-    // Arma un degradado de color y transparencia (aparece, se mantiene y se desvanece).
     static Gradient Grad(Color a, Color b, float aa, float bb)
     {
         Gradient g = new Gradient();
@@ -26,7 +23,6 @@ public static class Fx
         return g;
     }
 
-    // Llamas: partículas amarillas que se vuelven rojas y suben, en forma de cono.
     public static ParticleSystem Fire(Transform parent)
     {
         ParticleSystem ps = Base(parent, "Llamas", new Vector3(-90, 0, 0));
@@ -51,7 +47,6 @@ public static class Fx
         return ps;
     }
 
-    // Humo oscuro que sube lento desde el fuego.
     public static ParticleSystem Smoke(Transform parent)
     {
         ParticleSystem ps = Base(parent, "Humo", new Vector3(-90, 0, 0));
@@ -75,8 +70,7 @@ public static class Fx
         return ps;
     }
 
-    /// <summary>Chorro del extintor. Se enciende/apaga con Emission.</summary>
-    // Chorro blanco del extintor.
+    // chorro del extintor, se prende y apaga con emission
     public static ParticleSystem Spray(Transform parent)
     {
         ParticleSystem ps = Base(parent, "ChorroExtintor", Vector3.zero);
@@ -99,7 +93,7 @@ public static class Fx
         return ps;
     }
 
-    // Genera la sirena con una onda que sube y baja de tono (no usa archivos de audio).
+    // la sirena es una onda que sube y baja de tono, sin archivos de audio
     public static AudioClip Siren()
     {
         int sr = 22050; int n = sr * 2;
@@ -114,7 +108,6 @@ public static class Fx
         AudioClip c = AudioClip.Create("Sirena", n, 1, sr, false); c.SetData(d, 0); return c;
     }
 
-    // Genera el siseo del extintor con ruido aleatorio.
     public static AudioClip Hiss()
     {
         int sr = 22050; int n = sr;
@@ -123,7 +116,6 @@ public static class Fx
         AudioClip c = AudioClip.Create("Chorro", n, 1, sr, false); c.SetData(d, 0); return c;
     }
 
-    // Genera un pitido de la frecuencia y duración pedidas.
     public static AudioClip Beep(float freq, float secs)
     {
         int sr = 22050; int n = Mathf.RoundToInt(sr * secs);
@@ -134,7 +126,6 @@ public static class Fx
 
     static AudioClip slam, step, crash;
 
-    // Portazo: golpe grave y corto de madera.
     public static AudioClip Slam()
     {
         if (slam != null) return slam;
@@ -147,28 +138,27 @@ public static class Fx
         slam = AudioClip.Create("Portazo", n, 1, sr, false); slam.SetData(d, 0); return slam;
     }
 
-    // Un paso de zapato sobre piso duro, hecho solo con ruido filtrado (sin tonos, para que no suene a máquina):
-    // chasquido seco del talón, golpe sordo del cuerpo, toque de la punta y un leve roce. 8 variantes distintas.
+    // si estan los wav reales en Resources se usan esos, si no se arma el paso con ruido filtrado
     static AudioClip[] steps = new AudioClip[8]; static int lastStep = -1;
     public static AudioClip Step()
     {
         int v; do v = Random.Range(0, 6); while (v == lastStep); lastStep = v;
         if (steps[v] != null) return steps[v];
-        // pisadas reales de zapato sobre baldosa (Resources/FICCT/Paso0..5, grabación de dominio público CC0)
+        // pisadas reales (CC0), suenan mejor que las sinteticas
         if (v < 6) { AudioClip real = Resources.Load<AudioClip>("FICCT/Paso" + v); if (real != null) { steps[v] = real; return real; } }
         int sr = 22050; int n = (int)(sr * 0.28f); float[] d = new float[n]; var rnd = new System.Random(300 + v * 31);
-        float heelLP = 0.10f + 0.08f * (float)rnd.NextDouble();      // qué tan sordo es el golpe del talón
-        float click = 0.5f + 0.5f * (float)rnd.NextDouble();         // fuerza del chasquido
-        float tipAt = 0.07f + 0.04f * (float)rnd.NextDouble();       // cuándo cae la punta
+        float heelLP = 0.10f + 0.08f * (float)rnd.NextDouble();
+        float click = 0.5f + 0.5f * (float)rnd.NextDouble();
+        float tipAt = 0.07f + 0.04f * (float)rnd.NextDouble();
         float tipAmp = 0.35f + 0.3f * (float)rnd.NextDouble();
         float lpA = 0f, lpB = 0f, lpC = 0f, prev = 0f, scuff = 0f;
         for (int i = 0; i < n; i++)
         {
             float t = (float)i / sr;
             float nz = (float)rnd.NextDouble() * 2f - 1f;
-            lpA += (nz - lpA) * heelLP;                  // golpe sordo
-            lpB += (lpA - lpB) * heelLP;                 // aún más sordo
-            float hi = nz - prev; prev = nz;             // agudos para el chasquido
+            lpA += (nz - lpA) * heelLP;
+            lpB += (lpA - lpB) * heelLP;
+            float hi = nz - prev; prev = nz;  // agudos para el chasquido
             lpC += (hi - lpC) * 0.45f;
             float heel = lpB * 7f * Mathf.Exp(-t * 38f) + lpC * click * 1.6f * Mathf.Exp(-t * 170f);
             float tt = t - tipAt;
@@ -180,7 +170,6 @@ public static class Fx
         steps[v] = AudioClip.Create("Paso" + v, n, 1, sr, false); steps[v].SetData(d, 0); return steps[v];
     }
 
-    // Estrépito de algo que cae o choca: ruido con golpe grave y rebotes.
     public static AudioClip Crash()
     {
         if (crash != null) return crash;
@@ -196,13 +185,12 @@ public static class Fx
 
     static AudioClip murmur, crackle;
 
-    // Murmullo de gente conversando: varias voces (pulsos glóticos pasados por formantes de vocales) que hablan a ratos,
-    // con ruido de sala de fondo. Es un bucle de 10 s.
+    // murmullo de gente: varias voces con formantes de vocales, bucle de 10 s
     public static AudioClip Murmur()
     {
         if (murmur != null) return murmur;
         int sr = 16000; int n = sr * 10; float[] d = new float[n]; var rnd = new System.Random(21);
-        // vocales: formantes F1, F2, F3 (Hz)
+        // formantes F1, F2, F3 en Hz
         float[][] vow = { new[] { 730f, 1090f, 2440f }, new[] { 530f, 1840f, 2480f }, new[] { 270f, 2290f, 3010f }, new[] { 570f, 840f, 2410f }, new[] { 300f, 870f, 2240f } };
         for (int v = 0; v < 7; v++)
         {
@@ -211,22 +199,21 @@ public static class Fx
             int pos = (int)(rnd.NextDouble() * sr);
             while (pos < n)
             {
-                int phraseLen = (int)(sr * (0.8f + rnd.NextDouble() * 2.2));     // frase
+                int phraseLen = (int)(sr * (0.8f + rnd.NextDouble() * 2.2));
                 int syl = 0; int end = Mathf.Min(n, pos + phraseLen);
                 while (pos < end)
                 {
-                    int sylLen = (int)(sr * (0.11f + rnd.NextDouble() * 0.14));   // sílaba
+                    int sylLen = (int)(sr * (0.11f + rnd.NextDouble() * 0.14));
                     float[] fm = vow[rnd.Next(vow.Length)];
                     float pm = pitch * (0.92f + (float)rnd.NextDouble() * 0.2f);
                     for (int k = 0; k < sylLen && pos + k < n; k++)
                     {
                         float tt = (float)k / sylLen; float env = Mathf.Sin(Mathf.PI * tt); env *= env;
                         ph += pm * (1f + 0.03f * Mathf.Sin(k * 0.002f)) / sr; if (ph > 1f) ph -= 1f;
-                        float glot = (ph < 0.4f ? Mathf.Sin(ph / 0.4f * Mathf.PI) : 0f) - 0.2f;   // pulso glótico
+                        float glot = (ph < 0.4f ? Mathf.Sin(ph / 0.4f * Mathf.PI) : 0f) - 0.2f;  // pulso glotico
                         float x = glot * 0.5f + ((float)rnd.NextDouble() * 2f - 1f) * 0.06f;
                         float o = 0f;
                         float[] fs = fm; float[] bw = { 90f, 110f, 160f }; float[] gn = { 1f, 0.6f, 0.3f };
-                        // tres resonadores
                         float w, r, a1, a2, y;
                         w = 2f * Mathf.PI * fs[0] / sr; r = Mathf.Exp(-Mathf.PI * bw[0] / sr); a1 = 2f * r * Mathf.Cos(w); a2 = -r * r; y = x + a1 * y1a + a2 * y2a; y2a = y1a; y1a = y; o += y * (1f - r) * gn[0];
                         w = 2f * Mathf.PI * fs[1] / sr; r = Mathf.Exp(-Mathf.PI * bw[1] / sr); a1 = 2f * r * Mathf.Cos(w); a2 = -r * r; y = x + a1 * y1b + a2 * y2b; y2b = y1b; y1b = y; o += y * (1f - r) * gn[1];
@@ -235,21 +222,20 @@ public static class Fx
                     }
                     pos += sylLen; syl++;
                 }
-                pos += (int)(sr * (0.6f + rnd.NextDouble() * 2.5));                // pausa
+                pos += (int)(sr * (0.6f + rnd.NextDouble() * 2.5));
             }
         }
-        // ruido de sala (grave, muy suave) y normalización
+        // ruido de sala suave y normalizar
         float lp = 0f, peak = 0.0001f;
         for (int i = 0; i < n; i++) { lp += ((float)rnd.NextDouble() * 2f - 1f - lp) * 0.03f; d[i] += lp * 0.12f; peak = Mathf.Max(peak, Mathf.Abs(d[i])); }
         for (int i = 0; i < n; i++) d[i] = d[i] / peak * 0.8f;
-        // cierre del bucle: mezcla el final con el principio
+        // mezclo el final con el principio para que el bucle no corte
         int f = sr / 2; float[] o2 = new float[n - f];
         for (int i = 0; i < n - f; i++) o2[i] = d[i];
         for (int i = 0; i < f; i++) { float k = (float)i / f; o2[i] = d[i] * k + d[n - f + i] * (1f - k); }
         murmur = AudioClip.Create("Murmullo", n - f, 1, sr, false); murmur.SetData(o2, 0); return murmur;
     }
 
-    // Crepitar del fuego: ruido suave con chasquidos al azar, en bucle.
     public static AudioClip Crackle()
     {
         if (crackle != null) return crackle;
@@ -262,14 +248,13 @@ public static class Fx
             pop *= 0.985f;
             d[i] = lp * 0.9f + ((float)rnd.NextDouble() * 2f - 1f) * pop * 0.6f;
         }
-        // une el final con el principio para que no se corte al repetir
+        // igual, junto las puntas para que no se corte al repetir
         int f = sr / 20; for (int i = 0; i < f; i++) { float k = (float)i / f; d[i] = d[i] * k + d[n - f + i] * (1f - k); }
         crackle = AudioClip.Create("Fuego", n - f, 1, sr, false); float[] o = new float[n - f]; System.Array.Copy(d, o, n - f); crackle.SetData(o, 0); return crackle;
     }
 
     public static void PlayAt(AudioClip c, Vector3 pos, float vol) { AudioSource.PlayClipAtPoint(c, pos, vol); }
 
-    // Reproduce un pitido en una posición (se usa al cumplir misiones o recoger el extintor).
     public static void PlayBeep(Vector3 pos, float freq = 880f)
     {
         AudioSource.PlayClipAtPoint(Beep(freq, 0.12f), pos, 0.8f);
