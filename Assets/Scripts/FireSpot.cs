@@ -17,7 +17,7 @@ public class FireSpot : MonoBehaviour
     // Vida del fuego (el extintor la baja) y partes visuales: llamas, humo, luz y obstáculo para las personas.
     // Densidad del fuego: 1 normal; sube cuando le caen CPU (más llamas y más humo).
     public float density = 1f;
-    float hp = 1f, age; bool dying; Light lamp; ParticleSystem flames, smoke; NavMeshObstacle obs;
+    float hp = 1f, age; bool dying; Light lamp; ParticleSystem flames, smoke; NavMeshObstacle obs; AudioSource crackle;
 
     // Crea todo por código: zona de contacto, llamas, humo y una luz naranja. Crece en 36-48 s.
     void Awake()
@@ -27,6 +27,9 @@ public class FireSpot : MonoBehaviour
         flames = Fx.Fire(transform); smoke = Fx.Smoke(transform);
         GameObject lg = new GameObject("Luz"); lg.transform.SetParent(transform, false); lg.transform.localPosition = Vector3.up * 1f;
         lamp = lg.AddComponent<Light>(); lamp.type = LightType.Point; lamp.color = new Color(1f, 0.5f, 0.15f); lamp.range = 7f; lamp.intensity = 2.5f;
+        crackle = gameObject.AddComponent<AudioSource>();
+        crackle.clip = Fx.Crackle(); crackle.loop = true; crackle.spatialBlend = 1f; crackle.minDistance = 2f; crackle.maxDistance = 22f;
+        crackle.rolloffMode = AudioRolloffMode.Linear; crackle.volume = 0.5f; crackle.time = Random.value * 2f; crackle.Play();
         All.Add(this); Scale();
     }
 

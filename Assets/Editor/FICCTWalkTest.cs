@@ -39,7 +39,7 @@ public static class FICCTWalkTest
         PlayerController pc = Object.FindFirstObjectByType<PlayerController>();
         pc.enabled = false;
         CharacterController cc = pc.GetComponent<CharacterController>();
-        float SXE = -5.5f, SXL1 = -8.2f, SXL0 = -10.6f, SZ0 = 6.1f, SZ1 = 8.7f, SZ2 = 9.6f, SZ3 = 12.2f;
+        float SXE = -5.5f, SXL1 = -8.2f, SXL0 = -10.6f, SZ0 = 6.1f, SZ1 = 9.5f, SZ2 = 10.3f, SZ3 = 13.7f;
         float zA = (SZ0 + SZ1) / 2f, zB = (SZ2 + SZ3) / 2f;
         foreach (float zoff in new[] { 0f, -0.8f, 0.8f })
             for (int f = 4; f >= 1; f--)

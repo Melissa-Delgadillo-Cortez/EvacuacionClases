@@ -119,7 +119,19 @@ public class PlayerController : MonoBehaviour
         if (cc.isGrounded && Input.GetKeyDown(KeyCode.Space) && !crouching) vy = jumpSpeed;
         vy += gravity * Time.deltaTime;
         cc.Move((dir * speed + Vector3.up * vy) * Time.deltaTime);
+        // pasos suaves al caminar (más seguidos al correr, más bajitos al agacharse)
+        if (cc.isGrounded && dir.sqrMagnitude > 0.01f && Time.timeScale > 0f)
+        {
+            stepT -= Time.deltaTime;
+            if (stepT <= 0f)
+            {
+                if (stepSrc == null) { stepSrc = gameObject.AddComponent<AudioSource>(); stepSrc.spatialBlend = 0f; }
+                stepSrc.pitch = Random.Range(0.9f, 1.1f); stepSrc.PlayOneShot(Fx.Step(), crouching ? 0.2f : 0.45f);
+                stepT = 1.7f / Mathf.Max(speed, 1f);   // una pisada cada ~1,7 m recorridos: caminando ~0,47 s, corriendo ~0,27 s, agachado ~0,95 s
+            }
+        }
     }
+    AudioSource stepSrc; float stepT;
 
     // Mide el humo a la altura de la cabeza: oscurece la pantalla y quita vida.
     void Smoke()

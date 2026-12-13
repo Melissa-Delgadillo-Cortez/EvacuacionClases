@@ -104,6 +104,8 @@ public class GameManager : MonoBehaviour
     {
         if (phase != Phase.Inicio) return;
         phase = Phase.Normal;
+        AudioSource mm = gameObject.AddComponent<AudioSource>();   // murmullo de gente de fondo
+        mm.clip = Fx.Murmur(); mm.loop = true; mm.volume = 0.25f; mm.spatialBlend = 0f; mm.Play();
         Hud.I.HideStart();
         Hud.I.Msg("Simulacro de incendio FICCT. Explora con calma... pero mantente atento.", 6f);
     }

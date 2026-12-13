@@ -28,9 +28,17 @@ public class Knockable : MonoBehaviour
     }
 
     // Solo reacciona si está quieto (kinemático) y lo golpea un cuerpo con física, lo bastante rápido.
+    float lastThud;
     void OnCollisionEnter(Collision c)
     {
-        if (rb == null || !rb.isKinematic) return;
+        if (rb == null) return;
+        // ya cayendo: cada golpe fuerte contra el piso u otro objeto suena
+        if (!rb.isKinematic)
+        {
+            if (c.relativeVelocity.magnitude > 1.5f && Time.time - lastThud > 0.25f)
+            { lastThud = Time.time; Fx.PlayAt(Fx.Crash(), transform.position, Mathf.Clamp01(c.relativeVelocity.magnitude / 6f)); }
+            return;
+        }
         Rigidbody o = c.rigidbody;
         if (o == null || o.isKinematic) return;
         float speed = c.relativeVelocity.magnitude;
@@ -50,7 +58,7 @@ public class Knockable : MonoBehaviour
         rb.isKinematic = false; rb.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative; rb.WakeUp();
         rb.linearVelocity = vel;
         rb.angularVelocity = Vector3.Cross(Vector3.up, dir) * tip + Random.insideUnitSphere * 0.4f;
-        if (sound) Fx.PlayBeep(b.center, 220f);
+        if (sound) { lastThud = Time.time; Fx.PlayAt(Fx.Crash(), b.center, 1f); }
         if (!carries) return;
         // suelta todo lo que estaba apoyado encima de la mesa (monitores, CPU...): cae junto con ella
         Collider[] hits = Physics.OverlapBox(new Vector3(b.center.x, b.max.y + 0.3f, b.center.z), new Vector3(b.extents.x, 0.3f, b.extents.z), Quaternion.identity, ~0, QueryTriggerInteraction.Ignore);

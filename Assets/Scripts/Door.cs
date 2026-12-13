@@ -9,7 +9,7 @@ public class Door : Interactable
     public bool startOpen = true, fireDoor;
     public string roomName = "";
     // Estado (abierta/cerrada) y ángulo actual de la hoja (0 a 100 grados).
-    bool open; float cur;
+    bool open; float cur; bool wasMoving;
     // Otros scripts (humo, fuego) preguntan si está cerrada.
     public bool IsClosed { get { return !open; } }
 
@@ -23,7 +23,8 @@ public class Door : Interactable
     void Update()
     {
         float tgt = open ? 100f : 0f;
-        if (Mathf.Abs(cur - tgt) > 0.01f) { cur = Mathf.MoveTowards(cur, tgt, 240f * Time.deltaTime); Apply(); }
+        if (Mathf.Abs(cur - tgt) > 0.01f) { cur = Mathf.MoveTowards(cur, tgt, 240f * Time.deltaTime); Apply(); wasMoving = true; }
+        else if (wasMoving) { wasMoving = false; if (!open && Time.timeSinceLevelLoad > 1f) Fx.PlayAt(Fx.Slam(), leaf != null ? leaf.position : transform.position, 1f); }
     }
 
     // Texto al mirarla: abrir o cerrar según su estado.

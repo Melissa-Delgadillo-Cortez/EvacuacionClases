@@ -86,14 +86,14 @@ public static partial class FICCTBuilder
     }
 
     // ---------------------------------------------------------------- escalera principal (en U, dos tramos uno al lado del otro)
-    // Cada tramo mide 2,6 m de ancho (SZ0-SZ1 el A, SZ2-SZ3 el B), con 0,9 m de vacío entre ambos.
+    // Cada tramo mide 3,4 m de ancho (SZ0-SZ1 el A, SZ2-SZ3 el B), con 0,8 m de vacío entre ambos.
     // La losa se abre MÁS que los peldaños (margen de 0,3 m) para que la cabeza no roce el canto al caminar cerca de un borde.
     // Cada piso (4 m) se sube con dos tramos de 10 contrahuellas (0,20 m) unidos por un descanso a media altura (2 m):
     //  - Tramo A: nace en el lobby (x=SXE) y sube hacia el oeste, del lado frontal (z entre SZ0 y SZ1).
     //  - Descanso: al fondo (oeste), ocupa todo el ancho.
     //  - Tramo B: vuelve hacia el este por el lado de atrás (z entre SZ2 y SZ3) y llega al piso siguiente en x=SXE.
     // Al bajar, la Sala de Docentes queda a la derecha (lado frontal). La losa de cada piso se abre sobre el descanso y el tramo B.
-    const float SXE = -5.5f, SXL1 = -8.2f, SXL0 = -10.6f, SXH = -7.0f, SZ0 = 6.1f, SZ1 = 8.7f, SZ2 = 9.6f, SZ3 = 12.2f, SRise = 0.2f, STread = 0.3f, SSide = 0.25f;
+    const float SXE = -5.5f, SXL1 = -8.2f, SXL0 = -10.6f, SXH = -7.0f, SZ0 = 6.1f, SZ1 = 9.5f, SZ2 = 10.3f, SZ3 = 13.7f, SRise = 0.2f, STread = 0.3f, SSide = 0.25f;
 
     /// <summary>Colisión invisible (para que nadie se caiga por los costados de la escalera o del hueco).</summary>
     static void InvisibleWall(Transform p, Vector3 topA, Vector3 topB, float height)
@@ -181,7 +181,7 @@ public static partial class FICCTBuilder
             StairRail(tr, new Vector3(SXE - 3f, yb + 2.9f, zBi), new Vector3(SXE, yb + 4.9f, zBi));
             // franja de granito en el borde de llegada del piso siguiente y puerta marrón bajo la escalera (planta baja)
             Box(tr, "BordeGranito", SXE, yb + 4f, SZ2, SXE + 0.3f, yb + 4.012f, SZ3, graniteM, false);
-            if (ground) Box(tr, "PuertaBajoEscalera", SXE - 0.02f, 0f, 10.2f, SXE + 0.03f, 2.0f, 11.6f, doorM, false);
+            if (ground) Box(tr, "PuertaBajoEscalera", SXE - 0.02f, 0f, 11.3f, SXE + 0.03f, 2.0f, 12.7f, doorM, false);
         }
         // piso 4: el hueco queda abierto (llega el último tramo): baranda por los lados, justo fuera del borde
         Transform tr4 = Group("Baranda_Hueco_P4", t); float yu = 16f; const float e = 0.05f;
@@ -197,22 +197,22 @@ public static partial class FICCTBuilder
     // Cuarto cerrado: ventanilla con mostrador y puerta hacia el lobby (cara este).
     static void KeyRoom(Transform fl, Transform fur, float y)
     {
-        const float xW = -11.0f, xE = -5.2f, zS = 12.9f, zN = 16.5f;
-        WallZ(fl, "Llaves_Este", xE, 0.2f, zS, zN, y, WH, wallM, new List<Gap> { new Gap(13.4f, 15.0f, 1.0f, 2.3f, false), new Gap(15.3f, 16.2f, 0f, 2.2f, false) });
-        MakeDoor(fl, "Llaves", xE, 15.3f, 16.2f, y, false, woodM, false);
+        const float xW = -11.0f, xE = -5.2f, zS = 14.6f, zN = 18.2f;
+        WallZ(fl, "Llaves_Este", xE, 0.2f, zS, zN, y, WH, wallM, new List<Gap> { new Gap(15.1f, 16.7f, 1.0f, 2.3f, false), new Gap(17.0f, 17.9f, 0f, 2.2f, false) });
+        MakeDoor(fl, "Llaves", xE, 17.0f, 17.9f, y, false, woodM, false);
         WallZ(fl, "Llaves_Oeste", xW, 0.2f, zS, zN, y, WH, wallM, null);
         WallX(fl, "Llaves_Sur", zS, 0.2f, xW, xE, y, WH, wallM, null);
         WallX(fl, "Llaves_Norte", zN, 0.2f, xW, xE, y, WH, wallM, null);
-        Panel(fl, -8.4f, y + WH, 14.7f);
-        PLight(fl, new Vector3(-8.4f, y + 3.2f, 14.7f), 8f, 4f, new Color(1f, 0.97f, 0.9f), false);
-        Label(fl, "LLAVES DE AULAS", new Vector3(xE + 0.17f, y + 2.7f, 14.7f), -90f, 0.05f, new Color(0.1f, 0.2f, 0.6f));
-        Box(fur, "MostradorLlaves", xE + 0.1f, y, 13.3f, xE + 0.7f, y + 1.0f, 15.1f, woodM);
-        Box(fur, "TableroLlaves", xW + 0.1f, y + 0.9f, 13.1f, xW + 0.17f, y + 2.0f, 16.2f, darkM, false);
+        Panel(fl, -8.4f, y + WH, 16.4f);
+        PLight(fl, new Vector3(-8.4f, y + 3.2f, 16.4f), 8f, 4f, new Color(1f, 0.97f, 0.9f), false);
+        Label(fl, "LLAVES DE AULAS", new Vector3(xE + 0.17f, y + 2.7f, 16.4f), -90f, 0.05f, new Color(0.1f, 0.2f, 0.6f));
+        Box(fur, "MostradorLlaves", xE + 0.1f, y, 15.0f, xE + 0.7f, y + 1.0f, 16.8f, woodM);
+        Box(fur, "TableroLlaves", xW + 0.1f, y + 0.9f, 14.8f, xW + 0.17f, y + 2.0f, 17.9f, darkM, false);
         for (int r = 0; r < 4; r++) for (int i = 0; i < 14; i++)
-                Box(fur, "Llave", xW + 0.17f, y + 1.1f + 0.22f * r, 13.2f + 0.21f * i, xW + 0.22f, y + 1.18f + 0.22f * r, 13.26f + 0.21f * i, yellowM, false);
-        Box(fur, "EscritorioLlaves", -9.6f, y, 13.5f, -8.4f, y + 0.75f, 15.5f, woodM);
-        Box(fur, "SillaLlaves", -7.8f, y + 0.4f, 14.3f, -7.3f, y + 0.45f, 14.8f, chairM, false);
-        Box(fur, "CajaLlaves", -9.3f, y + 0.75f, 14.1f, -8.7f, y + 0.9f, 14.7f, darkM, false);
+                Box(fur, "Llave", xW + 0.17f, y + 1.1f + 0.22f * r, 14.9f + 0.21f * i, xW + 0.22f, y + 1.18f + 0.22f * r, 14.96f + 0.21f * i, yellowM, false);
+        Box(fur, "EscritorioLlaves", -9.6f, y, 15.2f, -8.4f, y + 0.75f, 17.2f, woodM);
+        Box(fur, "SillaLlaves", -7.8f, y + 0.4f, 16.0f, -7.3f, y + 0.45f, 16.5f, chairM, false);
+        Box(fur, "CajaLlaves", -9.3f, y + 0.75f, 15.8f, -8.7f, y + 0.9f, 16.4f, darkM, false);
     }
 
     static void BuildExteriorStairs(Transform b)

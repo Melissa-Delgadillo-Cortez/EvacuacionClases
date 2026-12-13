@@ -274,7 +274,7 @@ public static partial class FICCTBuilder
                 MakeNpc(root, Names[k % Names.Length], start.position, NpcAgent.Role.Wanderer, roam ? all.ToArray() : pts, 100 + k);
             }
         }
-        MakeNpc(root, "Don Mateo (llaves)", new Vector3(-8.0f, 0f, 14.2f), NpcAgent.Role.Keyholder, floorPts[0].ToArray(), 300);
+        MakeNpc(root, "Don Mateo (llaves)", new Vector3(-8.0f, 0f, 16.4f), NpcAgent.Role.Keyholder, floorPts[0].ToArray(), 300);
         MakeNpc(root, "Fernando", new Vector3(2f, 4f, 10f), NpcAgent.Role.Disoriented, floorPts[1].ToArray(), 301);
         MakeNpc(root, "Beatriz", new Vector3(0f, 16f, 28f), NpcAgent.Role.Disoriented, floorPts[4].ToArray(), 302);
         MakeNpc(root, "Ximena (herida)", new Vector3(9.5f, 8f, 37f), NpcAgent.Role.Trapped, null, 303);

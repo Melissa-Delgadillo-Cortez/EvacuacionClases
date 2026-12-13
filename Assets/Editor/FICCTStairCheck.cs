@@ -10,7 +10,7 @@ public static class FICCTStairCheck
         EditorSceneManager.OpenScene("Assets/Scenes/FICCT.unity");
         Physics.SyncTransforms();
         const float r = 0.3f, h = 1.8f;
-        float SXE = -5.5f, SXL1 = -8.2f, SXL0 = -10.6f, SZ0 = 6.1f, SZ1 = 8.7f, SZ2 = 9.6f, SZ3 = 12.2f;
+        float SXE = -5.5f, SXL1 = -8.2f, SXL0 = -10.6f, SZ0 = 6.1f, SZ1 = 9.5f, SZ2 = 10.3f, SZ3 = 13.7f;
         var args = System.Environment.GetCommandLineArgs();
         for (int i = 0; i < args.Length - 4; i++) if (args[i] == "-stair") { SXE = float.Parse(args[i + 1], System.Globalization.CultureInfo.InvariantCulture); SZ0 = float.Parse(args[i + 2], System.Globalization.CultureInfo.InvariantCulture); SZ1 = float.Parse(args[i + 3], System.Globalization.CultureInfo.InvariantCulture); SZ2 = float.Parse(args[i + 4], System.Globalization.CultureInfo.InvariantCulture); SZ3 = float.Parse(args[i + 5], System.Globalization.CultureInfo.InvariantCulture); SXL1 = SXE - 2.7f; SXL0 = SXL1 - 1.8f; }
         int hits = 0;

@@ -25,8 +25,8 @@ public static class FICCTVerify
         foreach (NpcAgent n in Object.FindObjectsByType<NpcAgent>(FindObjectsSortMode.None)) { tot++; if (!Path(n.transform.position, patio, n.name)) bad++; }
         Debug.Log("VERIFY personas sin ruta: " + bad + " de " + tot);
         Path(new Vector3(6.4f, 8.05f, 8.7f), patio, "jugador");
-        Path(new Vector3(6.4f, 8.05f, 7.0f), new Vector3(-8.0f, 0f, 14.2f), "jugador -> cuarto de llaves");
-        Path(new Vector3(-8.0f, 0f, 14.2f), patio, "Don Mateo -> patio");
+        Path(new Vector3(6.4f, 8.05f, 7.0f), new Vector3(-8.0f, 0f, 16.4f), "jugador -> cuarto de llaves");
+        Path(new Vector3(-8.0f, 0f, 16.4f), patio, "Don Mateo -> patio");
         Path(new Vector3(0, 16, 28), new Vector3(0, 12, 12), "P4 -> P3 lobby");
         Path(new Vector3(0, 16, 28), new Vector3(-13.2f, 0, 48), "P4 -> escalera emergencia pie");
         Path(new Vector3(0, 16, 28), new Vector3(0, 0, 4), "P4 -> hall principal");
