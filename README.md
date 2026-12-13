@@ -92,7 +92,7 @@ En la facultad hay dos gatos: **Ingeniero Kevin** (atigrado, con rayas oscuras) 
 - **Texturas con más detalle:** ahora son de 1024 px y tienen relieve (madera, metal, cielo raso, tela, concreto, cerámica, pintura). Hay texturas nuevas para la piel y para el jean.
 - **Detalles del edificio:** en los pasillos hay zócalos, una franja azul, marcos de madera en las puertas, apliques de luz, carteleras con avisos, un reloj, un dispensador de agua y plantas en maceta. Las ventanas tienen alféizar, la fachada tiene cornisas en cada piso y la azotea tiene un tanque de agua, aires acondicionados y un pararrayos.
 - **Planta baja abierta:** el hall es abierto hacia la calle, con columnas en el perímetro y bancas.
-- **Video de demostración:** `simulacro-ficct demostraccion - final.mp4` (en la raíz del proyecto) muestra cómo funciona el juego.
+- **Video de demostración:** `Demostraccion - simulacro FICCT.mp4` (en la raíz del proyecto) muestra cómo funciona el juego.
 
 ## Puntaje y penalizaciones
 
